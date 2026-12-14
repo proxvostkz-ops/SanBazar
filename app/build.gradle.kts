@@ -10,7 +10,9 @@ android {
     
     defaultConfig {
         val appId = providers.gradleProperty("SANBAZAR_ADMOB_APP").orNull
+            ?: "ca-app-pub-2340350968605616~9224215798"
         val unit = providers.gradleProperty("SANBAZAR_ADMOB_OPEN").orNull
+            ?: "ca-app-pub-2340350968605616/7911134129"
         val configured = !appId.isNullOrBlank() && !unit.isNullOrBlank()
         manifestPlaceholders["adsApp"] = if (configured) appId!! else "ca-app-pub-3940256099942544~3347511713"
         resValue("string","open_unit", if (configured) unit!! else "")

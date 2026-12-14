@@ -10,7 +10,7 @@ After pushing the repository, enable GitHub Pages for the root directory on the 
 
 Use JDK 21, SDK 36, Gradle 8.14.7 and Android Studio. `gradlew assembleDebug` builds a test APK. `gradlew bundleRelease` builds an Android App Bundle. The repository contains no release signing key. A Google Play submission needs a signed AAB created with your own upload key. Preserve the key and password for future updates.
 
-For release ads, configure both private Gradle properties, `SANBAZAR_ADMOB_APP` and `SANBAZAR_ADMOB_OPEN`. The debug build uses Google's test IDs. A release build with either property missing requests no ad. Set up consent messages in AdMob. Google chooses the format of the App Open creative.
+The release build uses the SanBazar AdMob App ID and App Open unit ID created for this project. The debug build uses Google's test IDs. The optional Gradle properties `SANBAZAR_ADMOB_APP` and `SANBAZAR_ADMOB_OPEN` override the release IDs; an empty override disables ad requests. Set up consent messages in AdMob. Google chooses the format of the App Open creative.
 
 ## Play Console
 
