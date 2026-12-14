@@ -17,3 +17,5 @@ For release ads, configure both private Gradle properties, `SANBAZAR_ADMOB_APP` 
 The package name is `kz.sanbazar.app`. Keep it unchanged after the first publication. The app is free and contains ads. Complete the privacy policy, ads, data safety, content rating and target audience declarations based on the final signed build. Add contact details, the store listing, icon and screenshots. Test on a real phone and use a Play testing track before production. Increase `versionCode` for each later upload.
 
 The `shared` and `ios-apple` directories are starting points. They are not part of the Android release. See `tests/all-amounts.cjs` and `tests/screens.cjs` for the gameplay and layout checks.
+
+For the browser checks, install Node.js and Chrome, then run `npm install` and `npm test` from the repository root. The screen test covers receipt assembly including 335525 and checks for overflow across seven phone and tablet viewport sizes.

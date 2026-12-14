@@ -1,0 +1,10 @@
+{
+  "name": "sanbazar-checks",
+  "private": true,
+  "scripts": {
+    "test": "node tests/all-amounts.cjs && node tests/screens.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
