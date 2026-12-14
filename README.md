@@ -1,6 +1,6 @@
 # SanBazar 1.2.0 · Android
 
-The project is being prepared for GitHub and Google Play. See [PUBLISHING.md](PUBLISHING.md) for release steps. All games are free. The Android app can request one Google App Open ad at a cold launch when production AdMob IDs are configured.
+This is the public Android source project. Google Play release preparation is described in [PUBLISHING.md](PUBLISHING.md). All games are free. The Android app can request one Google App Open ad at a cold launch when production AdMob IDs are configured.
 
 Все режимы бесплатны. Трофеи открываются за игровые монеты, покупок за деньги нет. Внутри занятий и при возврате из фона рекламы нет.
 
@@ -14,7 +14,7 @@ Android использует WebViewAssetLoader и файлы app/src/main/asset
 
 При первом открытии задаётся 335 525 ₸. В режиме сборки нужны две части. Первая — «үш жүз отыз бес мың», вторая — «бес жүз жиырма бес». Слово «теңге» добавляется в финальной фразе автоматически. Два «бес» во второй части взаимозаменяемы. При ошибке сохраняется верное начало ответа. Если остаток нулевой, второй шаг пропускается. Обе части получаются из единого форматирования полной суммы. Нажатие на выбранное слово удаляет его.
 
-Проверка генератора запускается из корня проекта командой `node tests/all-amounts.cjs`. Проверяются совпадение с форматированием приложения, уникальность идентификаторов и наличие требуемого количества плиток, включая повторы. Это не независимая лингвистическая экспертиза. Браузерный тест `node tests/screens.cjs` требует Playwright и установленный Chrome.
+Проверка генератора запускается из корня проекта командой `node tests/all-amounts.cjs`. Проверяются совпадение с форматированием приложения, уникальность идентификаторов и наличие требуемого количества плиток, включая повторы. Это не независимая лингвистическая экспертиза. Для браузерного теста нужен установленный Chrome: выполните `npm install`, затем `npm test`.
 
 ## Google AdMob
 
