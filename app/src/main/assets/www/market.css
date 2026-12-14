@@ -1,0 +1,81 @@
+body,#app{font-family:Roboto,"Segoe UI",Arial,sans-serif;background:#faf7ef;color:#1a3937}
+#app .ornament-bar{height:5px;background:repeating-linear-gradient(45deg,#14605a 0 10px,#ffcb65 10px 15px,#14605a 15px 19px,#e9a749 19px 25px)}
+#app header{background:#fffdf7;border:0;padding:8px 15px;box-shadow:0 1px 6px #342d1812}
+#app header>div{max-width:1060px;margin:auto}
+#app header>div>div:last-child{border:1px solid #eadaba;background:#fff6dd;box-shadow:none;min-height:38px}
+#app #btn-lang-pair{border:none;background:#e3f0eb;color:#11524d;box-shadow:none;min-height:40px}
+#app nav,#app aside{background:#fffdf8;border:0;box-shadow:0 -2px 14px #39271110;padding:7px 6px}
+#app aside{overflow:auto}
+#app .nav-btn{color:#586664;font-size:11px;min-height:54px;overflow-wrap:anywhere;line-height:1.25}
+#app .nav-btn[aria-current=page]{color:#10544f;background:#dfefe6}
+.nav-btn span:first-child{font-size:21px}
+#main-content{padding:14px 15px 22px}
+#main-content>div{max-width:980px;margin:auto}
+.market-hero{background-size:cover;background-position:center 52%;border-radius:23px;padding:18px 19px;color:white;box-shadow:0 4px 0 #163d3826}
+.market-hero small{font-weight:700;color:#ffdc93;font-size:12px}
+.market-hero h1,.ticket h1{font-size:clamp(23px,6.4vw,32px);letter-spacing:-.7px;font-weight:800;line-height:1.15;margin:6px 0 10px}
+.meter,.steps{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
+.meter i,.steps i{height:6px;width:19px;border-radius:8px;background:#ffffff57}
+.meter .filled{background:#ffca5c}
+.meter i:last-child{margin-right:5px}
+.market-hero button,.primary{min-height:43px;padding:0 21px;background:linear-gradient(#ffdb81,#ffc24e);box-shadow:0 3px 0 #cf872b,inset 0 1px 0 #fff9;color:#36240f;border-radius:14px;font-size:15px;font-weight:750;margin-top:14px}
+#app button:active:not(:disabled){transform:translateY(2px)}
+.market-title,.price-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:20px 2px 11px}
+.market-title h2{font-size:19px;letter-spacing:-.4px}
+.market-title span{font-size:13px;font-weight:700;color:#93591a}
+.locations,.choices{display:grid;gap:11px}
+.location{display:flex;align-items:center;gap:13px;background:#fffefa;padding:9px;border-radius:20px;border:1px solid #e8e1d4;box-shadow:0 3px 0 #e8e0d1,0 5px 12px #3b301109;width:100%;text-align:left}
+.location img{height:72px;width:72px;border-radius:14px;object-fit:cover}
+.location h2{font-size:16px;line-height:1.2;letter-spacing:-.2px}
+.location p{font-size:13px;color:#526361;line-height:1.25;margin:4px 0 2px}
+.stars{letter-spacing:2px;color:#df8b13;font-size:14px}
+.stars span{color:#ded8c9}
+.arrow{margin-left:auto;background:#e3f2ea;border-radius:50%;width:32px;text-align:center;line-height:31px;height:32px;flex:none;color:#106159;font-size:25px;font-weight:700}
+.location:nth-child(2) .arrow{background:#ffedd9;color:#974621}
+.location:nth-child(3) .arrow{background:#f7edce;color:#885510}
+.location:nth-child(4) .arrow{background:#e6ecff;color:#375181}
+#app .btn-green,.prices .primary{background:linear-gradient(#19816e,#10695d);border:1px solid #10584f;box-shadow:0 3px #0a463f;color:white}
+#app .btn-wood{background:linear-gradient(#fffaf0,#f5e8d0);border:1px solid #cfb589;box-shadow:0 3px #ba986a}
+#app .wood-panel{border-color:#dfc9a4;box-shadow:0 3px #e4d3b6}
+.shop-tools,.shop-tools>div{flex-wrap:wrap}
+#app [data-shop-range]{min-height:32px;padding:4px 7px}
+#app .word-tile{min-height:52px;font-size:16px}
+#app .review{display:block;width:100%;text-align:left;margin-top:13px;color:#904109;background:#ffedd2;padding:12px 15px;border-radius:14px;font-weight:700}
+#main-content .prices{max-width:560px;text-align:center}
+.price-top{margin:1px 0 12px;font-size:14px}
+.price-top button,.ticket button{min-height:42px;border-radius:13px;font-weight:700;padding:8px 12px;color:#12584e;background:#dfefe6}
+.steps i{flex:1;background:#e3dcca}
+.ticket{padding:24px 10px;border-radius:22px;background:radial-gradient(circle at 95% -40%,#43897b,transparent 65%),#124944;color:#fff;margin:16px 0;font-weight:600}
+.ticket h1{margin:19px auto 22px;max-width:94%;overflow-wrap:anywhere}
+.ticket button{margin:3px;background:#ffcf70;color:#35230a;font-size:14px}
+.ticket #ears{background:#ffffff20;color:white}
+.choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices button,.summary,.explain{background:#fffefa;border:1px solid #e2daca;box-shadow:0 3px #e2daca;border-radius:17px;padding:16px 4px;font-size:clamp(17px,5.2vw,24px);font-weight:700}
+.choices button:disabled{opacity:1}
+.choices .yes,.steps .yes{color:#0c563e;background:#bde9cd;border-color:#4baf80;box-shadow:0 2px #4baf80}
+.choices .no,.steps .no{color:#892914;background:#ffddd0;border-color:#e5896e;box-shadow:0 2px #e5896e}
+.explain{font-size:16px;line-height:1.45;margin-top:17px;padding:13px}
+.explain p{font-size:14px;font-weight:500}
+.prices .primary{width:100%;min-height:50px}
+.summary{display:flex;width:100%;align-items:center;text-align:left;margin:9px 0;font-size:14px;gap:10px;padding:12px}
+.summary b{flex:none;min-width:85px}
+#app [id^="modal-"]>div{max-height:90vh;overflow:auto}
+@media(max-width:365px){#main-content{padding:10px}.location{gap:9px}.location img{width:61px;height:65px}.location p{font-size:12px}.market-hero{padding:14px}.shop-tools>div{gap:4px}#app [data-shop-range]{padding:4px}#app .nav-btn{font-size:10px}}
+@media(min-width:670px){.locations{grid-template-columns:1fr 1fr}.market-hero{padding:26px 30px}.location img{width:86px;height:86px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#app .nav-btn{gap:4px;font-weight:650}
+#app .shelf{background:linear-gradient(135deg,#15534e,#103b39);border:0;color:white}
+#app .shelf [class*="flex-col"]{background:#fffaf0;color:#372211;border-color:#eedcb6}
+#app .shelf [class*="flex-col"]>div{color:#3f3526}
+#app .shelf [class*="flex-col"]>div:last-child{color:#126e51}
+#app .guide-tabs{grid-template-columns:1.9fr 1fr 1fr 1fr}
+#app [data-g-tab]{padding-inline:1px;min-height:39px;white-space:normal;overflow-wrap:anywhere}
+#app [data-g-mode],#app [data-g-speak],#app [data-ex-c]{min-height:34px}
+#app .mastery .flex{flex-wrap:wrap;overflow-wrap:anywhere}
+#app .mastery>div>.flex:last-child{gap:4px}
+@media(min-width:768px) and (max-width:920px){#app .mastery{grid-template-columns:1fr}}
+#app .price-top{gap:3px}
+#app .price-top button{padding-inline:9px}
+#app .ticket svg{display:inline-block;vertical-align:middle}
+#app button:focus-visible{outline:3px solid #2074c8;outline-offset:2px}

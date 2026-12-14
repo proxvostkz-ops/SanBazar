@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.SanBazar" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cream_bg</item>
+        <item name="android:statusBarColor">@color/cream_bg</item>
+        <item name="android:navigationBarColor">@color/wood_dark</item>
+    </style>
+</resources>

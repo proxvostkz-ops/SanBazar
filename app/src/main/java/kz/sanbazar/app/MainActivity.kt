@@ -1,0 +1,323 @@
+package kz.sanbazar.app
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.media.AudioAttributes
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
+import android.view.HapticFeedbackConstants
+import android.os.Vibrator
+import android.os.VibratorManager
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import android.webkit.JavascriptInterface
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.webkit.WebViewAssetLoader
+import android.speech.tts.Voice
+import org.json.JSONArray
+import java.util.Locale
+
+class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
+
+    private lateinit var webView: WebView
+    private var tts: TextToSpeech? = null
+    private var launchAd: LaunchAd? = null
+    private var ttsReady = false
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val insetsController = WindowInsetsControllerCompat(window, window.decorView)
+        insetsController.isAppearanceLightStatusBars = true
+        insetsController.isAppearanceLightNavigationBars = true
+
+        tts = TextToSpeech(this, this)
+
+        // Root container applies Android 15 (targetSdk 35) edge-to-edge safe insets
+        // so status bar, camera cutout, and 3-button / gesture nav bar NEVER overlap UI.
+        val rootLayout = FrameLayout(this).apply {
+            setBackgroundColor(ContextCompat.getColor(this@MainActivity, R.color.cream_bg))
+        }
+
+        webView = WebView(this)
+        rootLayout.addView(
+            webView,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+        setContentView(rootLayout)
+
+        ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, windowInsets ->
+            val bars = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            windowInsets
+        }
+
+        val assetLoader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+
+        webView.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            allowFileAccess = false
+            allowContentAccess = false
+            cacheMode = WebSettings.LOAD_DEFAULT
+            mediaPlaybackRequiresUserGesture = false
+            useWideViewPort = true
+            loadWithOverviewMode = true
+        }
+
+        webView.addJavascriptInterface(NativeBridge(), "NativeBridge")
+
+        webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView,
+                request: WebResourceRequest
+            ): WebResourceResponse? {
+                return assetLoader.shouldInterceptRequest(request.url)
+            }
+
+            override fun shouldOverrideUrlLoading(
+                view: WebView,
+                request: WebResourceRequest
+            ): Boolean {
+                val uri = request.url
+                if (uri.scheme == "mailto" || uri.host == "t.me") {
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, uri))
+                    } catch (_: Exception) {}
+                    return true
+                }
+                return uri.scheme != "https" || uri.host != "appassets.androidplatform.net"
+            }
+        }
+
+        if (savedInstanceState == null) launchAd = LaunchAd(this,rootLayout).also { it.start() }
+        webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                webView.evaluateJavascript(
+                    "(function(){ if(typeof window.handleNativeBack==='function'){ return window.handleNativeBack(); } return false; })()"
+                ) { handled ->
+                    if (handled != "true") {
+                        isEnabled = false
+                        onBackPressedDispatcher.onBackPressed()
+                    }
+                }
+            }
+        })
+    }
+
+    override fun onInit(status: Int) {
+        ttsReady = (status == TextToSpeech.SUCCESS)
+        if (ttsReady) {
+            tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                override fun onStart(utteranceId: String?) {}
+                override fun onDone(utteranceId: String?) {
+                    if (utteranceId == "sb_last") {
+                        runOnUiThread {
+                            webView.evaluateJavascript("window.onNativeSpeechDone && window.onNativeSpeechDone();", null)
+                        }
+                    }
+                }
+                @Deprecated("Deprecated in Java")
+                override fun onError(utteranceId: String?) {
+                    runOnUiThread {
+                        webView.evaluateJavascript("window.onNativeSpeechDone && window.onNativeSpeechDone();", null)
+                    }
+                }
+            })
+        }
+    }
+
+    override fun onPause() {
+        tts?.stop()
+        launchAd?.pause()
+        webView.onPause()
+        webView.pauseTimers()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        webView.onResume()
+        webView.resumeTimers()
+    }
+
+    override fun onDestroy() {
+        tts?.stop()
+        launchAd?.finish()
+        tts?.shutdown()
+        webView.stopLoading()
+        webView.destroy()
+        super.onDestroy()
+    }
+
+    private fun triggerNativeHaptic(type: String) {
+        runOnUiThread {
+            try {
+                // 1. UI-level haptic feedback (works even on strict One UI / HyperOS LRA motors)
+                val feedbackConst = when (type) {
+                    "ok", "coin" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY
+                    "err" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS
+                    else -> HapticFeedbackConstants.KEYBOARD_TAP
+                }
+                @Suppress("DEPRECATION")
+                webView.performHapticFeedback(feedbackConst, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING)
+
+                // 2. Direct Vibrator API with Android 13+ VibrationAttributes(USAGE_TOUCH)
+                val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    val vm = getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
+                    vm.defaultVibrator
+                } else {
+                    @Suppress("DEPRECATION")
+                    getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+                }
+                if (!vibrator.hasVibrator()) return@runOnUiThread
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    val effect = when (type) {
+                        "ok" -> VibrationEffect.createOneShot(45L, 230)
+                        "err" -> VibrationEffect.createWaveform(longArrayOf(0L, 45L, 45L, 60L), intArrayOf(0, 240, 0, 240), -1)
+                        "coin" -> VibrationEffect.createOneShot(35L, 220)
+                        else -> VibrationEffect.createOneShot(25L, 180)
+                    }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        val attrs = VibrationAttributes.Builder()
+                            .setUsage(VibrationAttributes.USAGE_TOUCH)
+                            .build()
+                        vibrator.vibrate(effect, attrs)
+                    } else {
+                        @Suppress("DEPRECATION")
+                        val audioAttrs = AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+                        @Suppress("DEPRECATION")
+                        vibrator.vibrate(effect, audioAttrs)
+                    }
+                } else {
+                    @Suppress("DEPRECATION")
+                    vibrator.vibrate(if (type == "err") 70L else 30L)
+                }
+            } catch (_: Exception) {}
+        }
+    }
+
+    inner class NativeBridge {
+        private fun selectNaturalFemaleVoice(locale: Locale) {
+            val engine = tts ?: return
+            engine.language = locale
+            val voices = try { engine.voices } catch (_: Exception) { null } ?: return
+            val candidates = voices.filter { it.locale.language.equals(locale.language, ignoreCase = true) }
+            if (candidates.isEmpty()) return
+
+            // Prefer high-quality neural/network female voices over robotic default voices
+            val femaleHints = listOf("female", "kza", "kzc", "aigul", "aru", "ruf", "rud", "sfg", "tpf", "network", "neural")
+            val maleHints = listOf("male", "kzb", "kzd", "daulet", "rum", "iom")
+
+            val best = candidates.maxByOrNull { v ->
+                val name = v.name.lowercase(Locale.ROOT)
+                var score = v.quality // QUALITY_VERY_HIGH (500) > QUALITY_HIGH (400) > QUALITY_NORMAL (300)
+                if (femaleHints.any { name.contains(it) }) score += 180
+                if (name.contains("network") || name.contains("neural")) score += 120
+                if (maleHints.any { name.contains(it) }) score -= 220
+                score
+            }
+            if (best != null) {
+                engine.voice = best
+            }
+        }
+
+        @JavascriptInterface
+        fun privacyChoices() {
+            runOnUiThread {
+                com.google.android.ump.UserMessagingPlatform.showPrivacyOptionsForm(this@MainActivity) {}
+            }
+        }
+
+        @JavascriptInterface
+        fun needsChoices(): Boolean {
+            return com.google.android.ump.UserMessagingPlatform.getConsentInformation(this@MainActivity)
+                .privacyOptionsRequirementStatus == com.google.android.ump.ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+        }
+
+        @JavascriptInterface
+        fun stopSpeech() {
+            runOnUiThread { tts?.stop() }
+        }
+
+        @JavascriptInterface
+        fun speak(text: String, langCode: String) {
+            speakWithMode(text, langCode, "slow", "[]")
+        }
+
+        @JavascriptInterface
+        fun speakWithMode(text: String, langCode: String, mode: String, chunksJson: String) {
+            if (!ttsReady) return
+            runOnUiThread {
+                val engine = tts ?: return@runOnUiThread
+                val locale = when (langCode) {
+                    "kk" -> Locale("kk", "KZ")
+                    "en" -> Locale.US
+                    else -> Locale("ru", "RU")
+                }
+                selectNaturalFemaleVoice(locale)
+                engine.setPitch(1.06f)
+                engine.stop()
+
+                if (mode == "slow") {
+                    engine.setSpeechRate(0.80f)
+                    val arr = try { JSONArray(chunksJson) } catch (_: Exception) { null }
+                    if (arr != null && arr.length() > 1) {
+                        for (i in 0 until arr.length()) {
+                            val chunk = arr.optString(i).trim()
+                            if (chunk.isNotEmpty()) {
+                                val qMode = if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+                                val uid = if (i == arr.length() - 1) "sb_last" else "sb_chunk_$i"
+                                engine.speak(chunk, qMode, null, uid)
+                                if (i < arr.length() - 1) {
+                                    engine.playSilentUtterance(220L, TextToSpeech.QUEUE_ADD, "sb_pause_$i")
+                                }
+                            }
+                        }
+                    } else {
+                        engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "sb_last")
+                    }
+                } else {
+                    // Fluent natural conversational speed ("Как в жизни")
+                    engine.setSpeechRate(1.12f)
+                    engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "sb_last")
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun haptic(type: String) {
+            triggerNativeHaptic(type)
+        }
+
+    
+    }
+}
