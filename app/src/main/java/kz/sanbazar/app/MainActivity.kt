@@ -2,9 +2,12 @@ package kz.sanbazar.app
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.os.PersistableBundle
 import android.media.AudioAttributes
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
@@ -20,6 +23,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -226,6 +230,20 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     inner class NativeBridge {
+        @JavascriptInterface
+        fun copySupportCard() {
+            runOnUiThread {
+                val clip = ClipData.newPlainText("Freedom Bank", "4002890056685054")
+                clip.description.extras = PersistableBundle().apply {
+                    putBoolean("android.content.extra.IS_SENSITIVE", true)
+                }
+                (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(clip)
+                if (Build.VERSION.SDK_INT < 33) {
+                    Toast.makeText(this@MainActivity, "Номер карты скопирован", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
         private fun selectNaturalFemaleVoice(locale: Locale) {
             val engine = tts ?: return
             engine.language = locale

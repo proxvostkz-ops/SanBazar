@@ -15,6 +15,13 @@ html,body,#app{height:100%;overflow:hidden;overscroll-behavior:none}
 #app .shelf span[class*="8BFF"]{color:#125f4f}
 #app .mastery{grid-template-columns:1fr 1fr}
 #app .mastery>div{min-width:0}
+.stats-info{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid #8a5328;background:#fff0d1;color:#6b4628;font-size:15px;font-weight:900;font-style:normal;line-height:1}
+.coffee-card{display:grid;gap:5px;padding:9px;border-radius:14px;border:1px solid #b9d3b8;background:#f2f8ed}
+.coffee-head{display:flex;align-items:center;gap:7px;color:#164b43;font-size:12px}
+.coffee-icon{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:6px;background:#62b946;color:white;font-size:16px;font-weight:900;font-style:italic}
+.coffee-action{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.coffee-action>span{font-size:13px;font-weight:900;white-space:nowrap;color:#164b43}
+.coffee-action button{min-width:0;overflow-wrap:anywhere}
 .history{display:grid;gap:5px}
 .turns button{min-height:28px}
 #app .word-tile{min-width:0;line-height:1.15;overflow-wrap:anywhere;padding:6px 4px;min-height:46px}

@@ -1,8 +1,10 @@
-# SanBazar 1.2.0 · Android
+# SanBazar 1.2.1 · Android
 
 This is the public Android source project. Google Play release preparation is described in [PUBLISHING.md](PUBLISHING.md). All games are free. The Android app can request one Google App Open ad at a cold launch when production AdMob IDs are configured.
 
 Все режимы бесплатны. Трофеи открываются за игровые монеты, покупок за деньги нет. Внутри занятий и при возврате из фона рекламы нет.
+
+В настройках есть необязательная кнопка «Угостить автора кофе»: она копирует номер карты Freedom Bank для прямого перевода автору. Перевод не открывает функций и не даёт игровых наград. На Android номер помечается как чувствительное содержимое буфера обмена.
 
 ## Проект
 

@@ -12,4 +12,6 @@ local.properties
 captures/
 *.log
 node_modules/
+.npm-cache/
+.android-user/
 tests/*.png

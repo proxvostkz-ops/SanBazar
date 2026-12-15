@@ -58,14 +58,25 @@ for(const [width,height] of [[320,520],[360,640],[390,780],[640,320],[740,360],[
     else {test('lesson');while(!$('.page-bar button:last-child').disabled){$('.page-bar button:last-child').click();test('lesson')}}
   }
   navigate('shop');test('shop');$('.profile-pages .page-bar button:last-child').click();test('stats');
+  $('#btn-stats-help').click();test('stats-help',$('#modal-stats-help'));
+  if(!$('#stats-help-body').textContent.includes('100%'))bad.add('stats-help-formula');
+  $('#btn-close-stats-help').click();
   for(const [fn,id] of [[openSettingsModal,'settings'],[openPairModal,'pair'],[openTourModal,'tour'],[openPrivacyModal,'privacy']]){
     fn();const modal=$('#modal-'+id);test(id,modal);
-    if(id==='settings'){modal.querySelector('.page-bar button:last-child').click();test('about',modal)}
+    if(id==='settings'){
+      modal.querySelector('.page-bar button:last-child').click();test('about',modal);
+      if(!$('#btn-copy-card')||!$('.coffee-head').textContent.includes('Freedom Bank'))bad.add('coffee-action');
+    }
     modal.classList.add('hidden');
   }
  }
  return [[...bad],Object.fromEntries(Object.entries(min).filter(x=>x[1]<.9))];
  });assert.deepEqual(report[0],[]);console.log(width,report);
+ if(width===390){
+   await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';navigate('shop');document.querySelector('.profile-pages .page-bar button:last-child').click();document.querySelector('#btn-stats-help').click()");await shot('stats-help390');
+   await ev("document.querySelector('#btn-close-stats-help').click();openSettingsModal();document.querySelector('#modal-settings .page-bar button:last-child').click();window.__nativeBridge=window.NativeBridge;window.NativeBridge={copySupportCard:()=>window.__copied=true};document.querySelector('#btn-copy-card').click()");
+   assert.equal(await ev('window.__copied'),true);await shot('about390');await ev('window.NativeBridge=window.__nativeBridge');
+ }
  if(width===320||width===640){await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';initReceiptRound(335525);navigate('receipt')");await shot('rc'+width);await ev("guideState.tab='kk';navigate('guide')");await shot('lesson'+width);await ev("navigate('map')");await shot('map'+width)}
 }
 console.log(errors);assert.equal(errors.length,0)

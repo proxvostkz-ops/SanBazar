@@ -63,17 +63,16 @@ function updateHistory(){
 // Measure the actual WebView after Android insets, text wrapping and keyboard changes.
 function fitPanel(host,child,padding){
   if(!child || !host.clientHeight)return;
-  const space=host.clientHeight-padding;
-  child.style.zoom='';
-  const h=child.offsetHeight;
-  if(h>space){
-    let scale=space/h;
-    child.style.zoom=scale.toFixed(4);
-    for(let i=0;i<3;i++){
-      const used=child.offsetHeight*scale;
-      if(used<=space+1)break;
-      scale*=space/(used+1);
+  const space=Math.max(1,host.clientHeight-padding);
+  child.style.zoom='1';
+  const height=child.getBoundingClientRect().height;
+  if(height>space){
+    let scale=Math.max(.45,Math.min(1,(space-2)/height));
+    for(let i=0;i<5;i++){
       child.style.zoom=scale.toFixed(4);
+      const used=child.getBoundingClientRect().height;
+      if(used<=space+1)break;
+      scale=Math.max(.45,scale*(space-2)/used);
     }
   }
   host.scrollTop=0;
@@ -92,6 +91,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   for(const modal of document.querySelectorAll('[id^=modal-]'))observer.observe(modal,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
   new ResizeObserver(layoutScreen).observe(document.getElementById('main-content'));
   window.addEventListener('resize',layoutScreen);
+  document.fonts?.ready.then(layoutScreen);
+  document.addEventListener('load',layoutScreen,true);
   layoutScreen();
 });
 

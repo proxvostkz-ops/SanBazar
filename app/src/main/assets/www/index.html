@@ -754,6 +754,16 @@
       </div>
     </div>
 
+    <div id="modal-stats-help" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="stats-help-title">
+      <div class="wood-panel w-full max-w-[420px] p-4 pop-in">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 id="stats-help-title" class="text-base font-black"></h3>
+          <button id="btn-close-stats-help" type="button" class="w-8 h-8 rounded-full bg-[#F3E2C3] font-black text-sm" aria-label="Закрыть">✕</button>
+        </div>
+        <div id="stats-help-body" class="text-sm font-bold text-[#5C3419] leading-relaxed space-y-2"></div>
+      </div>
+    </div>
+
     <!-- ONBOARDING TOUR MODAL -->
     <div id="modal-tour" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
       <div class="wood-panel w-full max-w-[400px] p-4 pop-in">
@@ -1139,6 +1149,14 @@
         guide_placeholder_phone: '777 777 77 77',
         shop_shelf_title: 'Моя лавка и трофеи',
         shop_mastery: 'Статистика и точность',
+        stats_help_title: 'Как считается точность',
+        stats_help_text: 'Зелёный ✓ — верные ответы, красный ✗ — ошибки. Точность = верные ответы ÷ (верные ответы + ошибки) × 100%. Например, 4 верных и 1 ошибка дают 80%. Процент округляется до целого. Пока ответов нет, показывается 0%. Каждая ошибка учитывается, даже если затем вы ответили правильно.',
+        stats_help_label: 'Как считается точность',
+        coffee_title: 'Угостить автора кофе',
+        coffee_note: 'По желанию. Все возможности приложения бесплатны.',
+        coffee_copy: 'Скопировать номер карты',
+        coffee_copied: 'Номер карты скопирован',
+        coffee_failed: 'Не удалось скопировать номер',
         cat_basic: '1–100',
         cat_years: 'Годы',
         cat_phones: 'Телефоны',
@@ -1176,7 +1194,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 1.2.0 · Алматы, Казахстан',
+        set_version: 'Версия 1.2.1 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1264,6 +1282,14 @@
         guide_placeholder_phone: '777 777 77 77',
         shop_shelf_title: 'Менің дүкенім мен олжаларым',
         shop_mastery: 'Статистика және дәлдік',
+        stats_help_title: 'Дәлдік қалай есептеледі',
+        stats_help_text: 'Жасыл ✓ — дұрыс жауаптар, қызыл ✗ — қателер. Дәлдік = дұрыс жауаптар ÷ (дұрыс жауаптар + қателер) × 100%. Мысалы, 4 дұрыс жауап пен 1 қате 80% береді. Пайыз бүтін санға дейін дөңгелектенеді. Жауап жоқ болса, 0% көрсетіледі. Кейін дұрыс жауап берсеңіз де, әр қате есепке алынады.',
+        stats_help_label: 'Дәлдік қалай есептеледі',
+        coffee_title: 'Авторға кофе алып беру',
+        coffee_note: 'Ерікті түрде. Қолданбаның барлық мүмкіндіктері тегін.',
+        coffee_copy: 'Карта нөмірін көшіру',
+        coffee_copied: 'Карта нөмірі көшірілді',
+        coffee_failed: 'Карта нөмірін көшіру мүмкін болмады',
         cat_basic: '1–100',
         cat_years: 'Жылдар',
         cat_phones: 'Телефондар',
@@ -1301,7 +1327,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '1.2.0 нұсқасы · Алматы, Қазақстан',
+        set_version: '1.2.1 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1389,6 +1415,14 @@
         guide_placeholder_phone: '777 777 77 77',
         shop_shelf_title: 'My Stall & Trophies',
         shop_mastery: 'Stats & Accuracy',
+        stats_help_title: 'How accuracy is calculated',
+        stats_help_text: 'Green ✓ counts correct answers and red ✗ counts mistakes. Accuracy = correct ÷ (correct + mistakes) × 100%. For example, 4 correct answers and 1 mistake give 80%. The percentage is rounded to a whole number. With no answers yet, it shows 0%. Each mistake counts even if you later answer correctly.',
+        stats_help_label: 'How accuracy is calculated',
+        coffee_title: 'Buy the author a coffee',
+        coffee_note: 'Optional. Every app feature is free.',
+        coffee_copy: 'Copy card number',
+        coffee_copied: 'Card number copied',
+        coffee_failed: 'Could not copy card number',
         cat_basic: '1–100',
         cat_years: 'Years',
         cat_phones: 'Phones',
@@ -1426,7 +1460,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 1.2.0 · Almaty, Kazakhstan',
+        set_version: 'Version 1.2.1 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -3732,7 +3766,10 @@
           <div class="space-y-2 md:col-span-5">
           <!-- Mastery Bars -->
           <div class="wood-panel p-3.5">
-            <h3 class="text-sm font-black mb-2.5">${t('shop_mastery')}</h3>
+            <div class="flex items-center gap-2 mb-2.5">
+              <h3 class="text-sm font-black">${t('shop_mastery')}</h3>
+              <button id="btn-stats-help" type="button" class="stats-info" aria-label="${t('stats_help_label')}" title="${t('stats_help_label')}">i</button>
+            </div>
             <div class="mastery grid grid-cols-2 gap-2.5">
               ${cats.map(c => {
                 const st = (state.stats && state.stats[c.key]) || { ok: 0, err: 0 };
@@ -3767,6 +3804,7 @@
         </div>
       `;
       pages(container.querySelector('.profile-pages'),[t('shop_shelf_title'),t('shop_mastery')]);
+      document.getElementById('btn-stats-help').addEventListener('click', openStatsHelpModal);
 
       container.querySelectorAll('[data-buy-trophy]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3905,6 +3943,12 @@
               <span>✈️</span><span>@proxvostkz</span>
             </a>
           </div>
+          <div class="coffee-card">
+            <div class="coffee-head"><span class="coffee-icon" aria-hidden="true">F</span><strong>Freedom Bank</strong></div>
+            <div class="text-xs font-black text-[#3B2314]">${t('coffee_title')}</div>
+            <div class="text-[11px] font-bold text-[#7A5538]">${t('coffee_note')}</div>
+            <div class="coffee-action"><span aria-label="Карта Freedom Bank, последние цифры 5054">•••• 5054</span><button id="btn-copy-card" type="button" class="btn-wood rounded-xl px-3 py-2 text-xs font-black">${t('coffee_copy')}</button></div>
+          </div>
         </div>
       `;
 
@@ -3948,8 +3992,30 @@
         document.getElementById('modal-settings').classList.add('hidden');
         openPrivacyModal();
       });
+      document.getElementById('btn-copy-card').addEventListener('click', copySupportCard);
       document.getElementById('modal-settings').classList.remove('hidden');
       pages(body,[t('settings_title'),t('set_about_title')]);
+    }
+
+    function openStatsHelpModal() {
+      document.getElementById('stats-help-title').textContent = t('stats_help_title');
+      document.getElementById('stats-help-body').textContent = t('stats_help_text');
+      document.getElementById('modal-stats-help').classList.remove('hidden');
+      document.getElementById('btn-close-stats-help').focus();
+    }
+
+    async function copySupportCard() {
+      const number = '4002890056685054';
+      try {
+        if (window.NativeBridge && typeof window.NativeBridge.copySupportCard === 'function') {
+          window.NativeBridge.copySupportCard();
+        } else {
+          await navigator.clipboard.writeText(number);
+          showToast(t('coffee_copied'));
+        }
+      } catch (_) {
+        showToast(t('coffee_failed'));
+      }
     }
 
 
@@ -4051,6 +4117,9 @@
       document.getElementById('btn-close-settings').addEventListener('click', () => {
         document.getElementById('modal-settings').classList.add('hidden');
       });
+      document.getElementById('btn-close-stats-help').addEventListener('click', () => {
+        document.getElementById('modal-stats-help').classList.add('hidden');
+      });
 
       // Sync UI language with the first language in the selected pair
       state.uiLang = state.srcLang || 'ru';
@@ -4067,7 +4136,7 @@
       });
 
       // Close modals on backdrop click
-      ['modal-pair', 'modal-privacy', 'modal-settings'].forEach(id => {
+      ['modal-pair', 'modal-privacy', 'modal-settings', 'modal-stats-help'].forEach(id => {
         document.getElementById(id).addEventListener('click', (e) => {
           if (e.target.id === id) document.getElementById(id).classList.add('hidden');
         });
@@ -4091,6 +4160,8 @@
       const m1 = document.getElementById('modal-pair');
       const m2 = document.getElementById('modal-privacy');
       const m3 = document.getElementById('modal-settings');
+      const m4 = document.getElementById('modal-stats-help');
+      if (m4 && !m4.classList.contains('hidden')) { m4.classList.add('hidden'); return true; }
       if (mt && !mt.classList.contains('hidden')) { mt.classList.add('hidden'); return true; }
       if (m2 && !m2.classList.contains('hidden')) { m2.classList.add('hidden'); return true; }
       if (m1 && !m1.classList.contains('hidden')) { m1.classList.add('hidden'); return true; }
