@@ -628,7 +628,7 @@
     }
   </style>
 <link rel="stylesheet" href="market.css"><script src="market.js"></script>
-<link rel="stylesheet" href="screen.css"><script src="screen.js"></script>
+<link rel="stylesheet" href="screen.css"><script src="screen.js"></script><script src="trophy-icons.js"></script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -742,7 +742,7 @@
 
     <!-- SETTINGS MODAL -->
     <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <div class="wood-panel w-full max-w-[420px] p-4 pop-in max-h-[90vh] overflow-y-auto">
+      <div class="wood-panel w-full max-w-[420px] p-4 pop-in">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
             <span class="w-7 h-7 rounded-full bg-[#F3E2C3] border border-[#C9A06B] flex items-center justify-center text-sm">⚙️</span>
@@ -1194,7 +1194,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 1.2.1 · Алматы, Казахстан',
+        set_version: 'Версия 1.2.2 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1327,7 +1327,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '1.2.1 нұсқасы · Алматы, Қазақстан',
+        set_version: '1.2.2 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1460,7 +1460,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 1.2.1 · Almaty, Kazakhstan',
+        set_version: 'Version 1.2.2 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -1500,12 +1500,12 @@
     ];
 
     const TROPHIES = [
-      { id: 'piala', icon: '🍵', price: 60, name: { ru: 'Пиала с узором', kk: 'Оюлы кесе', en: 'Patterned Piala' } },
-      { id: 'baursak', icon: '🥐', price: 100, name: { ru: 'Тарелка баурсаков', kk: 'Бауырсақтар', en: 'Golden Baursaks' } },
-      { id: 'asyk', icon: '🦴', price: 150, name: { ru: 'Золотой асык', kk: 'Алтын асық', en: 'Golden Asyk' } },
-      { id: 'dombra', icon: '🪕', price: 220, name: { ru: 'Мини-домбра', kk: 'Шағын домбыра', en: 'Mini Dombra' } },
-      { id: 'takiya', icon: '🧢', price: 280, name: { ru: 'Тюбетейка', kk: 'Тақия', en: 'Embroidered Takiya' } },
-      { id: 'shanyrak', icon: '☀️', price: 400, name: { ru: 'Золотой шаңырақ', kk: 'Алтын шаңырақ', en: 'Golden Shanyrak' } }
+      { id: 'piala', price: 60, name: { ru: 'Пиала с узором', kk: 'Оюлы кесе', en: 'Patterned Piala' } },
+      { id: 'baursak', price: 100, name: { ru: 'Тарелка баурсаков', kk: 'Бауырсақтар', en: 'Golden Baursaks' } },
+      { id: 'asyk', price: 150, name: { ru: 'Золотой асык', kk: 'Алтын асық', en: 'Golden Asyk' } },
+      { id: 'dombra', price: 220, name: { ru: 'Мини-домбра', kk: 'Шағын домбыра', en: 'Mini Dombra' } },
+      { id: 'takiya', price: 280, name: { ru: 'Тюбетейка', kk: 'Тақия', en: 'Embroidered Takiya' } },
+      { id: 'shanyrak', price: 400, name: { ru: 'Золотой шаңырақ', kk: 'Алтын шаңырақ', en: 'Golden Shanyrak' } }
     ];
 
     /* =========================================================================
@@ -3751,7 +3751,7 @@
                 const owned = state.trophies.includes(tr.id);
                 return `
                   <div class="rounded-2xl p-2.5 flex flex-col items-center text-center border-2 ${owned ? 'bg-[#8A5328] border-[#F5B73B]' : 'bg-[#422410]/80 border-[#6E4122]'}">
-                    <div class="text-3xl mb-1 ${owned ? '' : 'opacity-40 grayscale'}">${tr.icon}</div>
+                    <div class="trophy-icon ${owned ? '' : 'opacity-70'}" aria-hidden="true">${TROPHY_ART[tr.id]}</div>
                     <div class="text-xs font-black leading-tight mb-2 break-words">${tr.name[state.uiLang]}</div>
                     ${owned
                       ? `<span class="text-[11px] font-black text-[#8BFF9E]">${t('owned')}</span>`
@@ -3944,10 +3944,11 @@
             </a>
           </div>
           <div class="coffee-card">
-            <div class="coffee-head"><span class="coffee-icon" aria-hidden="true">F</span><strong>Freedom Bank</strong></div>
-            <div class="text-xs font-black text-[#3B2314]">${t('coffee_title')}</div>
-            <div class="text-[11px] font-bold text-[#7A5538]">${t('coffee_note')}</div>
-            <div class="coffee-action"><span aria-label="Карта Freedom Bank, последние цифры 5054">•••• 5054</span><button id="btn-copy-card" type="button" class="btn-wood rounded-xl px-3 py-2 text-xs font-black">${t('coffee_copy')}</button></div>
+            <div class="coffee-title">${t('coffee_title')}</div>
+            <div class="coffee-note">${t('coffee_note')}</div>
+            <div class="coffee-bank"><span class="coffee-icon" aria-hidden="true">F</span><strong>Freedom Bank</strong></div>
+            <div class="coffee-number" aria-label="Номер карты Freedom Bank">4002 8900 5668 5054</div>
+            <button id="btn-copy-card" type="button" class="btn-wood rounded-xl px-3 py-2 text-sm font-black">${t('coffee_copy')}</button>
           </div>
         </div>
       `;

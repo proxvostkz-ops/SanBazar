@@ -65,15 +65,17 @@ for(const [width,height] of [[320,520],[360,640],[390,780],[640,320],[740,360],[
     fn();const modal=$('#modal-'+id);test(id,modal);
     if(id==='settings'){
       modal.querySelector('.page-bar button:last-child').click();test('about',modal);
-      if(!$('#btn-copy-card')||!$('.coffee-head').textContent.includes('Freedom Bank'))bad.add('coffee-action');
+      if(!$('#btn-copy-card')||!$('.coffee-bank').textContent.includes('Freedom Bank'))bad.add('coffee-action');
     }
     modal.classList.add('hidden');
   }
  }
  return [[...bad],Object.fromEntries(Object.entries(min).filter(x=>x[1]<.9))];
- });assert.deepEqual(report[0],[]);console.log(width,report);
+ });console.log(width,report);assert.deepEqual(report[0],[]);
  if(width===390){
-   await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';navigate('shop');document.querySelector('.profile-pages .page-bar button:last-child').click();document.querySelector('#btn-stats-help').click()");await shot('stats-help390');
+   await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';navigate('shop')");await shot('trophies390');
+   await ev("document.querySelector('.profile-pages .page-bar button:last-child').click()");await shot('stats390');
+   await ev("document.querySelector('#btn-stats-help').click()");await shot('stats-help390');
    await ev("document.querySelector('#btn-close-stats-help').click();openSettingsModal();document.querySelector('#modal-settings .page-bar button:last-child').click();window.__nativeBridge=window.NativeBridge;window.NativeBridge={copySupportCard:()=>window.__copied=true};document.querySelector('#btn-copy-card').click()");
    assert.equal(await ev('window.__copied'),true);await shot('about390');await ev('window.NativeBridge=window.__nativeBridge');
  }

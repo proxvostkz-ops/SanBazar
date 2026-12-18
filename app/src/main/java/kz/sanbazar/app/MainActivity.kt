@@ -8,6 +8,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.PersistableBundle
+import android.os.SystemClock
 import android.media.AudioAttributes
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
@@ -23,6 +24,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
@@ -66,7 +68,19 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 FrameLayout.LayoutParams.MATCH_PARENT
             )
         )
+        val splashStart = SystemClock.uptimeMillis()
+        val splashOverlay = FrameLayout(this).apply {
+            setBackgroundColor(ContextCompat.getColor(this@MainActivity, R.color.cream_bg))
+            val logoSize = (280 * resources.displayMetrics.density).toInt()
+            addView(ImageView(this@MainActivity).apply {
+                setImageResource(R.mipmap.ic_launcher)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                contentDescription = "SanBazar"
+            }, FrameLayout.LayoutParams(logoSize, logoSize, android.view.Gravity.CENTER))
+        }
+        rootLayout.addView(splashOverlay, FrameLayout.LayoutParams(-1, -1))
         setContentView(rootLayout)
+        splashOverlay.postDelayed({ if (splashOverlay.parent != null) rootLayout.removeView(splashOverlay) }, 4000)
 
         ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, windowInsets ->
             val bars = windowInsets.getInsets(
@@ -94,6 +108,13 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         webView.addJavascriptInterface(NativeBridge(), "NativeBridge")
 
         webView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView, url: String?) {
+                if (url == "https://appassets.androidplatform.net/assets/www/index.html") {
+                    val remaining = (650L - (SystemClock.uptimeMillis() - splashStart)).coerceAtLeast(0L)
+                    splashOverlay.postDelayed({ if (splashOverlay.parent != null) rootLayout.removeView(splashOverlay) }, remaining)
+                }
+            }
+
             override fun shouldInterceptRequest(
                 view: WebView,
                 request: WebResourceRequest
