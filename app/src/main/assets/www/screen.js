@@ -9,8 +9,8 @@ function splitAmount(n,language){
 }
 function rcPrompt(){
   const n=receiptState.step===1?receiptState.triad1*1000:receiptState.triad2;
-  const action={ru:'Соберите',kk:'Құраңыз',en:'Build'}[state.uiLang];
-  return action+' · '+formatTenge(n);
+  const action={ru:'Соберите по порядку',kk:'Ретімен құраңыз',en:'Build in order'}[state.uiLang];
+  return action+' · '+formatTenge(n)+' · '+receiptState.picked.length+'/'+receiptState.targetParts.length;
 }
 function trimAnswer(game){
   const i=game.picked.findIndex((x,i)=>game.targetParts[i]?.text!==x.text);

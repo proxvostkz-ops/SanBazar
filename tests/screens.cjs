@@ -6,7 +6,7 @@ let shot=async name=>{await p.waitForTimeout(320);await p.screenshot({path:__dir
 p.setDefaultTimeout(12000);
 console.log(await p.evaluate(()=>{
  state.soundOn=false;state.vibrationOn=false;
- const cases=[335525,111111,555555,100101,101100,210000,301105,707007,909090,999999,210021,121121,300011,100000];
+ const cases=[335525,142850,215400,480920,125350,560740,279615,618290,111111,555555,301105,707007,999999,210000,121121,404040,505505,100101,909090,101100,210021,300011,100000];
  const trace=[];
  for(const lang of ['kk','ru','en']){
    state.dstLang=lang;
@@ -15,6 +15,8 @@ console.log(await p.evaluate(()=>{
      let line=[];
      for(let step=1;step<=2 && receiptState.step!==3;step++){
        if(receiptState.step!==step)throw Error('stage');
+       const wrong=[...document.querySelectorAll('[data-rc-pick]:not(:disabled)')].find(el=>el.textContent.trim()!==receiptState.targetParts[0].text);
+       if(wrong){wrong.click();if(receiptState.picked.length)throw Error('wrong tile accepted '+n+' '+lang)}
        for(const x of receiptState.targetParts){
          let btn=[...document.querySelectorAll('[data-rc-pick]:not(:disabled)')].find(el=>el.textContent.trim()===x.text);
          if(!btn)throw Error('missing '+n+' '+x.text);

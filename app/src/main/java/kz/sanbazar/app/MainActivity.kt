@@ -52,26 +52,16 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         insetsController.isAppearanceLightStatusBars = true
         insetsController.isAppearanceLightNavigationBars = true
 
-        tts = TextToSpeech(this, this)
-
         // Root container applies Android 15 (targetSdk 35) edge-to-edge safe insets
         // so status bar, camera cutout, and 3-button / gesture nav bar NEVER overlap UI.
         val rootLayout = FrameLayout(this).apply {
             setBackgroundColor(ContextCompat.getColor(this@MainActivity, R.color.cream_bg))
         }
 
-        webView = WebView(this)
-        rootLayout.addView(
-            webView,
-            FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT
-            )
-        )
         val splashStart = SystemClock.uptimeMillis()
         val splashOverlay = FrameLayout(this).apply {
             setBackgroundColor(ContextCompat.getColor(this@MainActivity, R.color.cream_bg))
-            val logoSize = (280 * resources.displayMetrics.density).toInt()
+            val logoSize = (320 * resources.displayMetrics.density).toInt()
             addView(ImageView(this@MainActivity).apply {
                 setImageResource(R.drawable.splash_logo)
                 scaleType = ImageView.ScaleType.FIT_CENTER
@@ -89,6 +79,20 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             windowInsets
         }
+
+        // Let the large branded frame render before constructing WebView and TTS.
+        rootLayout.postDelayed({
+            if (isFinishing || isDestroyed) return@postDelayed
+            tts = TextToSpeech(this, this)
+        webView = WebView(this)
+        rootLayout.addView(
+            webView,
+            0,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
 
         val assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -152,6 +156,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 }
             }
         })
+        }, 120)
     }
 
     override fun onInit(status: Int) {
@@ -162,7 +167,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 override fun onDone(utteranceId: String?) {
                     if (utteranceId == "sb_last") {
                         runOnUiThread {
-                            webView.evaluateJavascript("window.onNativeSpeechDone && window.onNativeSpeechDone();", null)
+                            if (::webView.isInitialized) webView.evaluateJavascript("window.onNativeSpeechDone && window.onNativeSpeechDone();", null)
                         }
                     }
                 }
@@ -179,23 +184,29 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     override fun onPause() {
         tts?.stop()
         launchAd?.pause()
-        webView.onPause()
-        webView.pauseTimers()
+        if (::webView.isInitialized) {
+            webView.onPause()
+            webView.pauseTimers()
+        }
         super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
-        webView.onResume()
-        webView.resumeTimers()
+        if (::webView.isInitialized) {
+            webView.onResume()
+            webView.resumeTimers()
+        }
     }
 
     override fun onDestroy() {
         tts?.stop()
         launchAd?.finish()
         tts?.shutdown()
-        webView.stopLoading()
-        webView.destroy()
+        if (::webView.isInitialized) {
+            webView.stopLoading()
+            webView.destroy()
+        }
         super.onDestroy()
     }
 

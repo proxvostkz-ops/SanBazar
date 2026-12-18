@@ -1194,7 +1194,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 1.2.4 · Алматы, Казахстан',
+        set_version: 'Версия 1.2.5 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1327,7 +1327,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '1.2.4 нұсқасы · Алматы, Қазақстан',
+        set_version: '1.2.5 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1460,7 +1460,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 1.2.4 · Almaty, Kazakhstan',
+        set_version: 'Version 1.2.5 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -2886,14 +2886,12 @@
                 ? `
                   <!-- Selected Chips (tap to remove) -->
                   <div id="rc-tray" class="h-[86px]  rounded-2xl bg-[#F3E2C5] border-2 border-dashed border-[#B08350] p-2 flex flex-wrap content-start items-start gap-1.5">
-                    ${receiptState.picked.length === 0
-                    ? `<span class="rc-instruction">${rcPrompt()}</span>`
-                      : receiptState.picked.map((item, idx) => `
-                          <button data-rc-rem="${idx}" type="button" class="px-2.5 py-1 rounded-xl bg-white border-2 border-[#8A5328] text-xs font-black">
-                            ${item.text} ×
-                          </button>
-                        `).join('')
-                    }
+                    <span class="rc-instruction w-full">${rcPrompt()}</span>
+                    ${receiptState.picked.map((item, idx) => `
+                      <button data-rc-rem="${idx}" type="button" class="px-2.5 py-1 rounded-xl bg-white border-2 border-[#8A5328] text-xs font-black">
+                        ${item.text} ×
+                      </button>
+                    `).join('')}
                   </div>
 
                   <!-- 2-Column Word Tiles -->
@@ -3005,6 +3003,12 @@
           const id = btn.getAttribute('data-rc-pick');
           const found = receiptState.options.find(o => o.id === id);
           if (receiptState.picked.length < receiptState.targetParts.length && found && !receiptState.picked.some(p => p.id === id)) {
+            const expected = receiptState.targetParts[receiptState.picked.length];
+            if (found.text !== expected.text) {
+              playTone('err');
+              showToast({ru:'Выберите слова по порядку',kk:'Сөздерді ретімен таңдаңыз',en:'Choose the words in order'}[state.uiLang]);
+              return;
+            }
             playTone('click');
             receiptState.picked.push(found);
             if (receiptState.hintTileId === id) receiptState.hintTileId = null;
