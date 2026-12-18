@@ -36,6 +36,14 @@ for(const [width,height] of [[320,520],[360,640],[390,780],[640,320],[740,360],[
    layoutScreen();let el=host.firstElementChild,r=host.getBoundingClientRect(),a=el.getBoundingClientRect();
    let z=+el.style.zoom||1;min[name]=Math.min(min[name]||1,z);
    if(a.bottom>r.bottom+1||a.right>r.right+1||host.scrollHeight>host.clientHeight+1||host.scrollWidth>host.clientWidth+1)bad.add(name+'-extent');
+   const lum=s=>{const rgb=s.match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/);if(!rgb||rgb[4]&&+rgb[4]<1)return null;const v=rgb.slice(1,4).map(x=>{const c=+x/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+   for(const button of host.querySelectorAll('button:not(:disabled)')){
+     if(!button.offsetWidth||!button.textContent.trim())continue;
+     const style=getComputedStyle(button);if(style.backgroundImage!=='none')continue;
+     const fg=lum(style.color),bg=lum(style.backgroundColor);if(fg===null||bg===null)continue;
+     const ratio=(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);
+     if(ratio<3)bad.add(name+'-contrast-'+(button.id||button.dataset.nav||button.textContent.trim().slice(0,12)));
+   }
    for(const x of host.querySelectorAll('button,input,img,span,p,h2,.wood-panel')){
     if(!x.offsetWidth)continue;
     let q=x.getBoundingClientRect();
@@ -78,6 +86,10 @@ for(const [width,height] of [[320,520],[360,640],[390,780],[640,320],[740,360],[
    await ev("document.querySelector('#btn-stats-help').click()");await shot('stats-help390');
    await ev("document.querySelector('#btn-close-stats-help').click();openSettingsModal();document.querySelector('#modal-settings .page-bar button:last-child').click();window.__nativeBridge=window.NativeBridge;window.NativeBridge={copySupportCard:()=>window.__copied=true};document.querySelector('#btn-copy-card').click()");
    assert.equal(await ev('window.__copied'),true);await shot('about390');await ev('window.NativeBridge=window.__nativeBridge');
+   await ev("document.querySelector('#modal-settings').classList.add('hidden');openSettingsModal()");await shot('settings390');await ev("document.querySelector('#modal-settings').classList.add('hidden')");
+   for(const [id,name] of [['shop_game','trainer-shop390'],['dalapay','trainer-dalapay390'],['receipt','trainer-receipt390'],['safe','trainer-safe390']]){
+     await ev(`navigate('map');document.querySelector('[data-open-game=${id}]').click()`);await shot(name);
+   }
  }
  if(width===320||width===640){await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';initReceiptRound(335525);navigate('receipt')");await shot('rc'+width);await ev("guideState.tab='kk';navigate('guide')");await shot('lesson'+width);await ev("navigate('map')");await shot('map'+width)}
 }

@@ -368,3 +368,35 @@ html,body,#app{height:100%;overflow:hidden;overscroll-behavior:none}
 #app nav .nav-btn.active,#app nav .nav-btn[aria-current=page]{background:linear-gradient(#dff5e9,#bee8d6);border-color:#8fc3a8;box-shadow:0 3px 0 #83baa0;color:#104e46}
 #app nav .nav-btn:active{box-shadow:none}
 @media(orientation:portrait) and (max-height:679px){#app nav .nav-btn{min-height:46px}#app nav .nav-btn svg{width:25px;height:25px}}
+
+/* Clear states and a restrained illustrated palette. */
+#app{background:#f7f3e9;color:#203e3b}
+#app .wood-panel:not(.shelf):not(.bg-gradient-to-r):not(.bg-gradient-to-br){background:#fffdf8;border-color:#d5bc91;box-shadow:0 3px 0 #d9c49e,0 8px 18px #5c3b1812}
+#app .btn-wood{background:linear-gradient(#fffdf7,#f4e8d1);border-color:#c8a573;box-shadow:0 3px #b99765;color:#3d2b1c}
+#app .btn-gold{background:linear-gradient(#ffe38e,#f2b741);border:1px solid #bd862b;box-shadow:0 3px #aa7026;color:#392710}
+#app .btn-green{background:linear-gradient(#208676,#0d675f);border:1px solid #0d594f;box-shadow:0 3px #07493f;color:#fff}
+#app .btn-green:disabled{opacity:1;background:#dce9e2;border-color:#a4c5b5;box-shadow:0 3px #b5cfc2;color:#355e55;cursor:not-allowed}
+#app .btn-wood:disabled{opacity:1;background:#f0ece3;border-color:#d5c5aa;box-shadow:0 3px #dbcfba;color:#70624c;cursor:not-allowed}
+#app .btn-terracotta{background:linear-gradient(#c95a3f,#a83925);border:1px solid #8f301d;box-shadow:0 3px #792818;color:#fff}
+#app .word-tile{border-radius:15px;box-shadow:0 3px 0 #794a2733}
+#app #btn-pace-slow,#app #btn-pace-fast{min-height:38px;background:#fffdf6;border-color:#b99868;color:#4c321c;box-shadow:0 2px #d8c7aa}
+#app #btn-pace-slow.text-white{background:#115e54;border-color:#0d5149;color:#fff;box-shadow:0 2px #083f39}
+#app #btn-pace-fast.text-white{background:#ad432b;border-color:#923921;color:#fff;box-shadow:0 2px #76301e}
+#app #settings-modal-body>.page-bar button:last-child:not([aria-pressed="true"]){position:relative;animation:about-invite 2.2s ease-in-out infinite;color:#155b52}
+@keyframes about-invite{0%,100%{background:#e4eee6;box-shadow:0 0 0 0 #e2b85b00}50%{background:#fff0bd;box-shadow:0 0 0 4px #e2b85b88}}
+@media(prefers-reduced-motion:reduce){#app #settings-modal-body>.page-bar button:last-child:not([aria-pressed="true"]){animation:none;background:#fff0bd;box-shadow:inset 0 0 0 2px #d7a947}}
+
+@media(orientation:portrait) and (min-height:680px){
+ #app #main-content[data-view=shop_game] .word-game,#app #main-content[data-view=receipt] .receipt-screen,#app #main-content[data-view=dalapay]>div,#app #main-content[data-view=safe]>div{height:100%;min-height:0;display:flex;flex-direction:column}
+ #app #main-content[data-view=shop_game] .word-game>div:nth-child(2),#app #main-content[data-view=dalapay]>div>div:nth-child(2){flex:1;min-height:0;display:flex;flex-direction:column}
+ #app #main-content[data-view=shop_game] .word-game>div:nth-child(2)>div:last-child,#app #main-content[data-view=dalapay]>div>div:nth-child(2)>div:last-child{flex:1;min-height:0;display:flex;flex-direction:column}
+ #app #main-content[data-view=shop_game] #shop-tray,#app #main-content[data-view=receipt] #rc-tray{min-height:96px;padding:12px;align-content:center}
+ #app #main-content[data-view=shop_game] .tile-bank,#app #main-content[data-view=receipt] .rc-grid{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);align-content:stretch;gap:10px}
+ #app #main-content[data-view=shop_game] .word-tile,#app #main-content[data-view=receipt] .word-tile{min-height:48px;font-size:17px;padding:8px}
+ #app #main-content[data-view=shop_game] .word-game>div:nth-child(2)>div:last-child>.grid:last-child button,#app #main-content[data-view=receipt] .receipt-screen>.grid:last-child button{min-height:48px;font-size:15px}
+ #app #main-content[data-view=dalapay] [data-dp-key],#app #main-content[data-view=safe] [data-sf-key],#app #main-content[data-view=receipt] [data-pos-key]{min-height:48px;font-size:19px}
+ #app #main-content[data-view=dalapay] [data-dp-key],#app #main-content[data-view=safe] [data-sf-key]{padding:8px}
+ #app #main-content[data-view=dalapay] .grid:has(>[data-dp-key]),#app #main-content[data-view=safe] .grid:has(>[data-sf-key]),#app #main-content[data-view=receipt] .grid:has(>[data-pos-key]){flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
+ #app #main-content[data-view=safe] .history{flex:none}
+ #app #main-content[data-view=safe] .history+div{margin-top:auto}
+}
