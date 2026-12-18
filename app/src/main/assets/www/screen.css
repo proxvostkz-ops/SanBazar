@@ -320,3 +320,51 @@ html,body,#app{height:100%;overflow:hidden;overscroll-behavior:none}
  #app .lesson-screen .lesson-pages .wood-panel>div+div{margin-top:2px}
  #app .lesson-screen .lesson-pages .page-bar button{min-height:30px}
 }
+
+/* Give the map and guide their available space on a phone. */
+@media(orientation:portrait) and (min-height:680px){
+ #app #main-content[data-view=map] .hub{height:100%;display:flex;flex-direction:column;min-height:0}
+ #app #main-content[data-view=map] .market-hero{flex:none;min-height:24%;padding:17px 20px}
+ #app #main-content[data-view=map] .market-hero h1{font-size:27px}
+ #app #main-content[data-view=map] .market-title{margin:11px 3px 9px}
+ #app #main-content[data-view=map] .market-title h2{font-size:19px}
+ #app #main-content[data-view=map] .locations{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));gap:10px}
+ #app #main-content[data-view=map] .location{padding:9px 11px;gap:13px}
+ #app #main-content[data-view=map] .location img{width:min(22vw,82px);height:min(22vw,82px)}
+ #app #main-content[data-view=map] .location h2{font-size:18px}
+ #app #main-content[data-view=map] .location p{font-size:13px;line-height:1.24}
+ #app #main-content[data-view=map] .location .arrow{width:38px;height:38px;line-height:36px}
+ #app #main-content[data-view=guide] .translator,#app #main-content[data-view=guide] .lesson-screen{height:100%;display:flex;flex-direction:column;min-height:0}
+ #app #main-content[data-view=guide] .guide-tabs{flex:none;margin-bottom:9px}
+ #app #main-content[data-view=guide] .guide-tabs button{min-height:46px;font-size:14px}
+ #app #main-content[data-view=guide] .translator .calc-wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+ #app #main-content[data-view=guide] .translator .calc-wrap>div:first-child{flex:none;min-height:39%;display:flex;flex-direction:column;justify-content:space-around;padding:14px}
+ #app #main-content[data-view=guide] .translator .calc-wrap h2{font-size:20px}
+ #app #main-content[data-view=guide] .translator .calc-wrap>div:first-child p{font-size:13px}
+ #app #main-content[data-view=guide] .translator [data-g-mode]{min-height:39px;font-size:13px}
+ #app #main-content[data-view=guide] .translator #inp-guide{min-height:48px;font-size:22px}
+ #app #main-content[data-view=guide] .translator [data-g-ex]{min-height:31px;font-size:13px}
+ #app #main-content[data-view=guide] .translator .calc-wrap>div:last-child{flex:1;min-height:0;display:flex;flex-direction:column}
+ #app #main-content[data-view=guide] .translator .calc-wrap>div:last-child>.wood-panel{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:15px}
+ #app #main-content[data-view=guide] .translator .calc-wrap>div:last-child>.wood-panel .flex:first-child>span{font-size:14px}
+ #app #main-content[data-view=guide] .translator .calc-wrap>div:last-child>.wood-panel>div:last-child{font-size:20px;line-height:1.35}
+ #app #main-content[data-view=guide] .translator [data-g-speak]{min-height:34px;font-size:12px}
+ #app #main-content[data-view=guide] .lesson-screen>div.space-y-3{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px}
+ #app #main-content[data-view=guide] .lesson-screen>div.space-y-3>.wood-panel{flex:none;padding:9px}
+ #app #main-content[data-view=guide] .lesson-screen .lesson-pages{flex:1;min-height:0;display:flex;flex-direction:column}
+ #app #main-content[data-view=guide] .lesson-screen .lesson-pages>.wood-panel{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:12px}
+ #app #main-content[data-view=guide] .lesson-screen .lesson-pages h2{font-size:17px}
+ #app #main-content[data-view=guide] .lesson-screen .lesson-pages h3{font-size:19px}
+ #app #main-content[data-view=guide] .lesson-screen .lesson-pages p{font-size:15px;line-height:1.38}
+ #app #main-content[data-view=guide] .lesson-screen .lesson-pages [class~="space-y-1.5"]>div{padding:7px}
+ #app #main-content[data-view=guide] .lesson-screen .lesson-pages [class~="space-y-1.5"] span{font-size:14px}
+ #app #main-content[data-view=guide] .lesson-screen .lesson-pages [data-ex-c]{min-height:34px;font-size:12px}
+}
+
+/* Illustrated tabs echo the game's wood, mint and gold palette. */
+#app nav{background:#fff9ec;border-top:3px solid #d7aa60;box-shadow:0 -3px 12px #65451d15}
+#app nav .nav-btn{min-height:56px;gap:2px;border:1px solid transparent;border-radius:14px;color:#315651;font-size:11px;font-weight:900;line-height:1.05}
+#app nav .nav-btn svg{width:32px;height:32px;filter:drop-shadow(0 2px 1px #40251035)}
+#app nav .nav-btn.active,#app nav .nav-btn[aria-current=page]{background:linear-gradient(#dff5e9,#bee8d6);border-color:#8fc3a8;box-shadow:0 3px 0 #83baa0;color:#104e46}
+#app nav .nav-btn:active{box-shadow:none}
+@media(orientation:portrait) and (max-height:679px){#app nav .nav-btn{min-height:46px}#app nav .nav-btn svg{width:25px;height:25px}}

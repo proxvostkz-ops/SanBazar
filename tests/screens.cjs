@@ -71,7 +71,7 @@ for(const [width,height] of [[320,520],[360,640],[390,780],[640,320],[740,360],[
   }
  }
  return [[...bad],Object.fromEntries(Object.entries(min).filter(x=>x[1]<.9))];
- });console.log(width,report);assert.deepEqual(report[0],[]);
+ });console.log(width,report);if(width===390){await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';navigate('map')");await shot('map390');await ev("guideState.tab='calc';guideState.mode='num';guideState.value='335525';navigate('guide')");await shot('translator390');await ev("guideState.tab='kk';navigate('guide')");await shot('lesson390')}assert.deepEqual(report[0],[]);
  if(width===390){
    await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';navigate('shop')");await shot('trophies390');
    await ev("document.querySelector('.profile-pages .page-bar button:last-child').click()");await shot('stats390');

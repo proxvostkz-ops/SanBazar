@@ -73,7 +73,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             setBackgroundColor(ContextCompat.getColor(this@MainActivity, R.color.cream_bg))
             val logoSize = (280 * resources.displayMetrics.density).toInt()
             addView(ImageView(this@MainActivity).apply {
-                setImageResource(R.mipmap.ic_launcher)
+                setImageResource(R.drawable.splash_logo)
                 scaleType = ImageView.ScaleType.FIT_CENTER
                 contentDescription = "SanBazar"
             }, FrameLayout.LayoutParams(logoSize, logoSize, android.view.Gravity.CENTER))

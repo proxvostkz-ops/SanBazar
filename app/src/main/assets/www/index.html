@@ -628,7 +628,7 @@
     }
   </style>
 <link rel="stylesheet" href="market.css"><script src="market.js"></script>
-<link rel="stylesheet" href="screen.css"><script src="screen.js"></script><script src="trophy-icons.js"></script>
+<link rel="stylesheet" href="screen.css"><script src="screen.js"></script><script src="trophy-icons.js"></script><script src="nav-art.js"></script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -964,7 +964,7 @@
           }
         }
 
-        // === CARDINAL MODE (обычные числа и суммы в тенге) ===
+        // === CARDINAL MODE (обычные числа и суммы в теңге) ===
         const thousands = Math.floor(n / 1000);
         const rest = n % 1000;
         const result = [];
@@ -1097,7 +1097,7 @@
         loc_phone_title: 'ДалаПей',
         loc_phone_sub: 'Перевод по номеру (+7 777 777 77 77)',
         loc_receipt_title: 'Большой чек',
-        loc_receipt_sub: 'Сотни тысяч в тенге (335 525 ₸) по триадам',
+        loc_receipt_sub: 'Сотни тысяч в теңге (335 525 ₸) по триадам',
         loc_safe_title: 'Горный сейф',
         loc_safe_sub: 'Логика с барсом: угадай число по подсказкам',
         play: 'Играть',
@@ -1141,7 +1141,7 @@
         digits_label: 'цифр',
         phone_10_digits: 'Введи 10 цифр: 7777777777',
         guide_desc: 'Введи любое число, год или номер телефона — сразу увидишь разбор на 3 языках.',
-        guide_mode_num: 'Число / Тенге',
+        guide_mode_num: 'Число / Теңге',
         guide_mode_year: 'Год',
         guide_mode_phone: 'Телефон',
         guide_placeholder_num: 'Например: 335525',
@@ -1160,7 +1160,7 @@
         cat_basic: '1–100',
         cat_years: 'Годы',
         cat_phones: 'Телефоны',
-        cat_tenge: 'Тенге',
+        cat_tenge: 'Теңге',
         buy: 'Купить',
         owned: 'На полке ✓',
         not_enough: 'Мало монет!',
@@ -1194,7 +1194,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 1.2.2 · Алматы, Казахстан',
+        set_version: 'Версия 1.2.3 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1206,7 +1206,7 @@
         tour_next: 'Далее →',
         tour_start: 'Начать играть!',
         tour_s1_t: '4 логические мини-игры',
-        tour_s1_d: 'Собирай числа и годы (1979, 2026) в «Степной лавке», диктуй номера в «ДалаПей», считай сотни тысяч тенге в «Большом чеке» и открывай «Горный сейф» барса.',
+        tour_s1_d: 'Собирай числа и годы (1979, 2026) в «Степной лавке», диктуй номера в «ДалаПей», считай сотни тысяч теңге в «Большом чеке» и открывай «Горный сейф» барса.',
         tour_s2_t: 'Любая пара RU ⇄ KZ ⇄ EN',
         tour_s2_d: 'Переключай языки обучения сверху в один клик. А в «Шпаргалке» введи любое число, год или номер телефона — получишь разбор и озвучку на 3 языках.',
         tour_s3_t: 'Умные подсказки и трофеи',
@@ -1327,7 +1327,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '1.2.2 нұсқасы · Алматы, Қазақстан',
+        set_version: '1.2.3 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1460,7 +1460,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 1.2.2 · Almaty, Kazakhstan',
+        set_version: 'Version 1.2.3 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -2834,7 +2834,7 @@
     function renderReceiptGame() {
       const container = document.getElementById('main-content');
       const triad1Text=receiptState.groups[0].map(x=>x.text).join(' ');
-      const currencyWord = state.dstLang === 'kk' ? 'теңге' : (state.dstLang === 'ru' ? 'тенге' : 'tenge');
+      const currencyWord = state.dstLang === 'en' ? 'tenge' : 'теңге';
       const fullText = `${NumeralFormatter.format(receiptState.amount, state.dstLang, 'cardinal')} ${currencyWord}`;
       const tileColors = { th: 'tile-blue', hu: 'tile-mint', te: 'tile-amber', un: 'tile-coral' };
 
@@ -3344,7 +3344,7 @@
             ]
           },
           {
-            title: { ru: '4. Тенге и телефоны (ДалаПей)', kk: '4. Теңге және телефон нөмірлері', en: '4. Tenge Sums & Phone Numbers' },
+            title: { ru: '4. Теңге и телефоны (ДалаПей)', kk: '4. Теңге және телефон нөмірлері', en: '4. Tenge Sums & Phone Numbers' },
             text: {
               ru: 'После числа существительные не получают множественного числа — всегда просто «теңге». Номера диктуют блоками 3-3-2-2, а ведущий ноль звучит как «нөл».',
               kk: 'Сан есімнен кейін зат есімге көптік жалғау жалғанбайды — әрқашан «теңге». Нөмір 3-3-2-2 бөлікпен айтылады, бастапқы нөл — «нөл».',
@@ -3392,7 +3392,7 @@
             },
             examples: [
               { label: '21 000', phrase: 'двадцать одна тысяча', blocks: ['двадцать', 'одна тысяча'] },
-              { label: '335 525 ₸', phrase: 'триста тридцать пять тысяч пятьсот двадцать пять тенге', blocks: ['триста тридцать пять тысяч', 'пятьсот двадцать пять', 'тенге'] }
+              { label: '335 525 ₸', phrase: 'триста тридцать пять тысяч пятьсот двадцать пять теңге', blocks: ['триста тридцать пять тысяч', 'пятьсот двадцать пять', 'теңге'] }
             ]
           },
           {

@@ -98,22 +98,24 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 function lessonPages(host){
   const intro=host.previousElementSibling;
-  const card=document.createElement('div');
-  card.className='wood-panel p-3 space-y-2';
-  while(intro.children.length>1)card.append(intro.firstElementChild);
-  
-  // Split long example lists without losing their original audio indexes.
-  for(const rule of [...host.children]){
+  for(const [index,rule] of [...host.children].entries()){
+    const lead=rule.firstElementChild;
+    const cleanLead=lead.cloneNode(true);
     const examples=rule.lastElementChild;
+    const maxExamples=index===0?1:2;
+    const extras=[...examples.children].slice(maxExamples);
     let previous=rule;
-    for(const example of Array.from(examples.children).slice(1)){
+    for(let offset=0;offset<extras.length;offset+=2){
       const page=rule.cloneNode(false);
-      page.append(rule.firstElementChild.cloneNode(true));
+      page.append(cleanLead.cloneNode(true));
       const list=examples.cloneNode(false);
-      list.append(example);page.append(list);previous.after(page);previous=page;
+      extras.slice(offset,offset+2).forEach(example=>list.append(example));
+      page.append(list);
+      previous.after(page);
+      previous=page;
     }
+    if(index===0)lead.prepend(...[...intro.children].slice(0,-1));
   }
-  host.prepend(card);
   pages(host);
 }
 function translations(){
