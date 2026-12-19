@@ -128,7 +128,18 @@ function lessonPages(host){
       previous.after(page);
       previous=page;
     }
-    if(index===0)lead.prepend(...[...intro.children].slice(0,-1));
+    if(index===0){
+      // Keep one audio player and the current page when the window rotates.
+      const cover=document.createElement('section');
+      cover.className='lesson-cover';
+      cover.style.setProperty('--scene',"url('"+ASSETS.map+"')");
+      for(const node of [...intro.children].slice(0,-1)){
+        cover.append(node.cloneNode(true));
+        node.classList.add('lesson-intro');
+      }
+      lead.prepend(...[...intro.children].slice(0,-1));
+      intro.prepend(cover);
+    }
   }
   pages(host);
 }

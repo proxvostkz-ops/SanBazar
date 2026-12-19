@@ -1,4 +1,4 @@
-# SanBazar 1.2.6 · Android
+# SanBazar 1.2.7 · Android
 
 This is the public Android source project. Google Play release preparation is described in [PUBLISHING.md](PUBLISHING.md). All games are free. The Android app can request one Google App Open ad at a cold launch when production AdMob IDs are configured.
 
@@ -10,7 +10,7 @@ This is the public Android source project. Google Play release preparation is de
 
 Откройте папку с settings.gradle.kts в Android Studio. Сборка проверена с JDK 21, Gradle 8.14.7, Android Gradle Plugin 8.13.2, Kotlin 2.2.10 и SDK 36. Для локальной сборки в Windows запустите `gradlew.bat assembleDebug`. При первом запуске нужны зависимости из Google Maven и Maven Central. Персональные ключи подписи в архив не входят.
 
-Android использует WebViewAssetLoader и файлы app/src/main/assets/www. Страницы и раскладка находятся в screen.js и screen.css. Содержимое уроков, основной движок и словари находятся в index.html. Файлы shared и ios-apple оставлены из исходного архива и не входят в Android-сборку.
+Android использует WebViewAssetLoader и файлы app/src/main/assets/www. Страницы и раскладка находятся в screen.js и screen.css. Дополнительные стили tablet.css применяются по размеру доступного окна после вычета системных панелей. На широком экране задание и ответы расположены рядом, на высоком — друг под другом. Поворот и изменение размера окна не перезапускают раунд или урок. Содержимое уроков, основной движок и словари находятся в index.html. Файлы shared и ios-apple оставлены из исходного архива и не входят в Android-сборку.
 
 ## Большой чек
 

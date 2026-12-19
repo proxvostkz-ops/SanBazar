@@ -38,14 +38,41 @@ console.log(await p.evaluate(()=>{
  }
  return trace;
 }));
-for(const [width,height] of [[320,520],[360,640],[360,720],[390,780],[412,860],[640,320],[740,360],[768,1024],[1024,640]]){
+const phones=[[320,520],[360,640],[360,720],[390,780],[412,860],[640,320],[740,360]];
+const tablets=[[600,800],[600,960],[768,1024],[800,1280],[1024,1366],[800,500],[960,528],[960,600],[1024,640],[1024,768],[1280,800],[1366,1024]];
+const windows=[[480,800],[600,600],[600,759],[700,640],[800,600],[840,700],[1024,460]];
+for(const [width,height] of [...phones,...tablets,...windows]){
  await p.setViewportSize({width,height});
  const report=await p.evaluate(()=>{
  const $=s=>document.querySelector(s),main=$('main'),min={},bad=new Set(),sizes={};
+ const tablet=(innerWidth>=600&&innerHeight>=581)||(innerWidth>=800&&innerHeight>=500);
  function test(name,host=main){
    layoutScreen();let el=host.firstElementChild,r=host.getBoundingClientRect(),a=el.getBoundingClientRect();
    let z=+el.style.zoom||1;min[name]=Math.min(min[name]||1,z);
    if(a.bottom>r.bottom+1||a.right>r.right+1||host.scrollHeight>host.clientHeight+1||host.scrollWidth>host.clientWidth+1)bad.add(name+'-extent');
+   if(tablet&&host===main){
+     if([...document.querySelectorAll('nav,aside')].filter(el=>el.offsetWidth).length!==1)bad.add('navigation');
+     const rect=s=>host.querySelector(s)?.getBoundingClientRect();
+     const blocks=host.querySelectorAll('#dp-card .font-mono');
+     if(blocks.length&&blocks[0].offsetTop!==blocks[3].offsetTop)bad.add('wrapped-number');
+     const calc=rect('.calc-wrap'),entry=rect('.calc-wrap>div:first-child');
+     if(calc&&innerHeight>=760&&innerHeight>=innerWidth&&entry.width<calc.width-1)bad.add('narrow-translator');
+     const question=rect('.question'),art=rect('.question img'),ticket=rect('.ticket'),steps=rect('.steps');
+     if(art&&art.width<Math.min(96,innerHeight*.12))bad.add(name+'-tiny-image');
+     if(ticket&&Math.abs(ticket.top-steps.bottom)>30)bad.add(name+'-misplaced-ticket');
+     for(const key of host.querySelectorAll('.keypad button,.word-tile')){
+       const h=key.getBoundingClientRect().height;
+       if(h&&(h<39||h>130))bad.add(name+'-button-height-'+Math.round(h));
+     }
+     if(innerWidth>innerHeight){
+       const right=rect('.keypad,.rc-grid,.tile-bank,.choices');
+       const left=question||ticket;
+       if(right?.width&&left&&left.right>=right.left)bad.add(name+'-overlap');
+     }
+     for(const btn of host.querySelectorAll('button:not([hidden])')){
+       if(btn.offsetWidth&&btn.scrollWidth>btn.clientWidth+2)bad.add(name+'-cut-off-'+(btn.id||btn.classList[0]));
+     }
+   }
    if(innerWidth<=430&&innerHeight>=640){
      const measure=(selector,role,lo,hi)=>{
        for(const btn of host.querySelectorAll(selector)){
@@ -80,17 +107,40 @@ for(const [width,height] of [[320,520],[360,640],[360,720],[390,780],[412,860],[
  for(const pair of PAIRS){
   state.uiLang=state.srcLang=pair.src;state.dstLang=pair.dst;
   marketBook().run=null;marketBook().missed=[250];navigate('map');test('map');
-  startPrices();test('prices');document.querySelector('[data-price]').click();test('answered');
+  startPrices();test('prices');
+  const pricePositions=()=>[...main.querySelectorAll('[data-price]')].map(b=>b.offsetLeft);
+  const positions=pricePositions();
+  $('[data-price]').click();test('answered');
+  if(tablet){
+    if(pricePositions().some((left,i)=>left!==positions[i]))bad.add('moved-prices');
+    const run=marketBook().run;
+    for(const item of run.items)item.pick=item.n;
+    run.index=run.items.length;renderPrices();test('summary');
+    run.items=run.items.slice(0,1);run.index=1;renderPrices();test('single-summary');
+  }
   for(const id of ['shop_game','dalapay','receipt','safe']){navigate('map');$('[data-open-game='+id+']').click();test(id)}
   safeState.history=Array(9).fill({guess:77,dir:'higher'});safeState.tensHintShown=true;renderSafeGame();test('history');
   $('.history-turn:last-child').click();test('history-older');
   if(historyPage!==1)bad.add('history-navigation');
   $('.history-turn:first-child').click();
+  if(tablet){
+    safeState.status='won';renderSafeGame();test('safe-won');
+    safeState.status='lost';renderSafeGame();test('safe-lost');
+    initDalaPayRound();navigate('dalapay');dalaState.completed=true;renderDalaPayGame();test('dalapay-done');
+  }
   shopState.range='years';initShopRound();navigate('shop_game');shopState.picked=shopState.targetParts;renderShopGame();test('years');
   shopState.solved=true;renderShopGame();test('yearsDone');
+  if(tablet&&pair.dst==='ru'){
+    const parts=NumeralFormatter.formatParts(2000,'ru','year');
+    const options=[...parts,...NumeralFormatter.makeDistractors(parts,'ru',6-parts.length,'year')];
+    Object.assign(shopState,{targetNum:2000,targetParts:parts,options,picked:[],solved:false});
+    renderShopGame();test('year-2000');
+  }
   initReceiptRound(335525);navigate('receipt');receiptState.picked=receiptState.targetParts;renderReceiptGame();test('picked');
   receiptState.step=3;renderReceiptGame();test('receipt-done');initReceiptRound(335525);
-  receiptState.mode='pos';renderReceiptGame();test('pos');receiptState.mode='build';
+  receiptState.mode='pos';renderReceiptGame();test('pos');
+  if(tablet){receiptState.step=3;receiptState.posInput='335525';renderReceiptGame();test('pos-done')}
+  receiptState.mode='build';
   for(const tab of ['calc','kk','ru','en']){
     guideState.tab=tab;navigate('guide');
     if(tab==='calc'){for(const mode of ['num','year','phone']){guideState.mode=mode;guideState.value=mode==='num'?'999999':mode==='phone'?'7777777777':'1979';renderGuideView();test(mode)}}
@@ -115,7 +165,7 @@ for(const [width,height] of [[320,520],[360,640],[360,720],[390,780],[412,860],[
    if(Math.max(...heights)-Math.min(...heights)>4)bad.add(role+'-height-varies-'+Math.min(...heights)+'..'+Math.max(...heights));
  }
  return [[...bad],Object.fromEntries(Object.entries(min).filter(x=>x[1]<.9))];
- });console.log(width,report);if(width===390){await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';navigate('map')");await shot('map390');await ev("guideState.tab='calc';guideState.mode='num';guideState.value='335525';navigate('guide')");await shot('translator390');await ev("guideState.tab='kk';navigate('guide')");await shot('lesson390')}assert.deepEqual(report[0],[]);
+ });console.log(width,height,report);if(width===390){await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';navigate('map')");await shot('map390');await ev("guideState.tab='calc';guideState.mode='num';guideState.value='335525';navigate('guide')");await shot('translator390');await ev("guideState.tab='kk';navigate('guide')");await shot('lesson390')}assert.deepEqual(report[0],[]);
  if(width===390){
    await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';navigate('shop')");await shot('trophies390');
    await ev("document.querySelector('.profile-pages .page-bar button:last-child').click()");await shot('stats390');
@@ -128,6 +178,29 @@ for(const [width,height] of [[320,520],[360,640],[360,720],[390,780],[412,860],[
    }
  }
  if(width===320||width===640){await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';initReceiptRound(335525);navigate('receipt')");await shot('rc'+width);await ev("guideState.tab='kk';navigate('guide')");await shot('lesson'+width);await ev("navigate('map')");await shot('map'+width)}
+}
+// Rotate a live round in both directions, then resize the open lesson.
+await p.setViewportSize({width:800,height:1280});
+await ev("state.srcLang=state.uiLang='ru';state.dstLang='kk';receiptState.mode='build';initReceiptRound(335525);navigate('receipt')");
+const pick=async word=>p.locator('[data-rc-pick]:enabled').filter({hasText:new RegExp('^\\s*'+word+'\\s*$')}).first().click();
+for(const word of ['үш','жүз'])await pick(word);
+await p.setViewportSize({width:1280,height:800});
+assert.equal(await ev("receiptState.picked.map(x=>x.text).join(' ')"),'үш жүз');
+for(const word of ['отыз','бес','мың'])await pick(word);
+await click('#btn-rc-check');
+await p.setViewportSize({width:800,height:1280});
+for(const word of ['бес','жүз','жиырма','бес'])await pick(word);
+await click('#btn-rc-check');
+assert.equal(await ev('receiptState.step'),3);
+await ev("guideState.tab='kk';navigate('guide')");
+await click('.lesson-pages .page-bar button:last-child');
+const pageTitle=()=>p.locator('.lesson-pages h3:visible').innerText();
+const title=await pageTitle();
+for(const [width,height] of [[1024,768],[600,800],[480,800],[800,1280]]){
+  await p.setViewportSize({width,height});
+  assert.equal(await pageTitle(),title);
+  assert.equal(await p.locator('#btn-lp-play:visible').count(),1);
+  assert.equal(await p.locator('.lesson-cover:visible').count(),width>height||height>=1160?1:0);
 }
 // Simulate the reduced viewport above the Android keyboard. Typing must
 // preserve focus and the selected output, including repeated digits.
@@ -147,6 +220,21 @@ await p.locator('#inp-custom-phone').fill('7771230509');
 await p.setViewportSize({width:360,height:350});
 await click('#btn-set-custom-phone');
 assert.equal(await ev("dalaState.blocks.join('')"),'7771230509');
+// Tablet IME and multi-window resizing must leave the input usable.
+await p.setViewportSize({width:1280,height:800});
+await ev("initDalaPayRound();navigate('dalapay')");
+await p.locator('#inp-custom-phone').fill('7771230508');
+await p.setViewportSize({width:1280,height:460});
+await click('#btn-set-custom-phone');
+assert.equal(await ev("dalaState.blocks.join('')"),'7771230508');
+await p.setViewportSize({width:800,height:1280});
+await ev("guideState.tab='calc';guideState.mode='num';guideState.output='kk';navigate('guide')");
+await input.fill('');
+await p.setViewportSize({width:800,height:600});
+await input.pressSequentially('335525');
+assert.equal(await ev("document.activeElement.id"),'inp-guide');
+assert.equal(await input.inputValue(),'335525');
+assert.ok(await ev("document.querySelector('[data-output=kk]').getBoundingClientRect().bottom<=innerHeight"));
 console.log(errors);assert.equal(errors.length,0)
 
 }finally{await b.close()}})()
