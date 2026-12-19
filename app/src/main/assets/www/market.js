@@ -54,7 +54,7 @@ function renderPrices(){
  const score=r.items.filter(x=>x.pick===x.n).length;
  const back=`<div class="price-top"><button id="price-back">${t('back_map')}</button><strong>${mc(0)}</strong><span>${Math.min(r.index+1,r.items.length)} / ${r.items.length}</span></div>`;
  root.innerHTML=`<div class="prices">${back}<div class="steps">${r.items.map(x=>'<i class="'+(x.pick==null?'':x.pick===x.n?'yes':'no')+'"></i>').join('')}</div>`+
- (item?`<section class="ticket">
+ (item?`<section class="ticket" style="--scene:url('${ASSETS.map}')">
  <div>${mc(6)} · ${LANG_NAMES[state.dstLang].code}</div>
  <h1>${hidden?'♫　♪　♫':words(item.n)}</h1>
  <button id="listen" ${state.soundOn?'':'disabled'}><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg> &nbsp; ${mc(state.soundOn?7:15)}</button>

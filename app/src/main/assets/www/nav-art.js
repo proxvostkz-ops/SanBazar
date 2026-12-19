@@ -6,7 +6,7 @@ const NAV_ART = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('nav [data-nav]').forEach(button => {
+  document.querySelectorAll('.nav-btn[data-nav]').forEach(button => {
     const svg = button.querySelector('svg');
     if (!svg || !NAV_ART[button.dataset.nav]) return;
     svg.setAttribute('viewBox', '0 0 48 48');

@@ -1,402 +1,509 @@
+/* SanBazar UI. The WebView is already inset from the Android system bars. */
 html,body,#app{height:100%;overflow:hidden;overscroll-behavior:none}
+#app{
+  --ink:#173d3a;--muted:#576b65;--pine:#10665b;--mint:#e3f1e9;
+  --paper:#fffefa;--line:#e4d8c2;--depth:0 2px 0 #e5d8c1,0 5px 14px #52390c09;
+  --gap:clamp(7px,calc(1.75vh - 4px),14px);
+  --pad:clamp(8px,calc(2vh - 4px),16px);
+  --control:clamp(36px,6vh,44px);
+  --action:clamp(40px,7vh,50px);
+  --small:clamp(12px,3.5vw,14px);
+  --body:clamp(14px,3.9vw,16px);
+  --key:clamp(40px,calc(10vh - 20px),74px);
+  --tile:clamp(40px,calc(10vh - 21px),80px);
+  font-family:Roboto,"Segoe UI",Arial,sans-serif;
+  background:linear-gradient(#fcfaf3,#f7f2e7);color:var(--ink);
+}
 #app [hidden]{display:none!important}
-#app #main-content,#app aside,#app [id^=modal-]>div{overflow:hidden;max-height:none}
-#app #main-content{padding:9px 12px 10px;min-height:0}
-#app [id^=modal-]{padding:10px}
 #app .pop-in{animation:none}
-#app #toast{pointer-events:none;bottom:auto;top:8px;text-align:center;max-width:96%;white-space:normal;width:max-content}
-#app button{touch-action:manipulation}
-#app .page-bar,.turns{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:13px;color:#18534e}
-.page-bar{margin:0 0 9px}
-.page-bar button,.turns button{min-height:36px;flex:1;background:#e4eee6;border-radius:11px;color:#115449;font-size:19px;font-weight:700;padding:3px}
-.page-bar button[aria-pressed]{font-size:13px}
-.page-bar button[aria-pressed=true]{background:#116c61;color:white}
-.page-bar button:disabled,.turns button:disabled{opacity:.45}
-#app .shelf span[class*="8BFF"]{color:#125f4f}
-#app .mastery{grid-template-columns:1fr 1fr}
-#app .mastery>div{min-width:0}
-.trophy-icon{height:66px;margin-bottom:5px;display:flex;align-items:center;justify-content:center}
-.trophy-icon svg{width:66px;height:66px;filter:drop-shadow(0 2px 2px #3b23143d)}
-#app #main-content[data-view=shop]>div,#app #main-content[data-view=shop] .profile-pages{height:100%;min-height:0}
-#app #main-content[data-view=shop] .profile-pages{display:flex;flex-direction:column}
-#app #main-content[data-view=shop] .profile-pages>.wood-panel,#app #main-content[data-view=shop] .profile-pages>div.space-y-2{flex:1;min-height:0}
-#app #main-content[data-view=shop] .profile-pages>.shelf{display:flex;flex-direction:column;padding:13px}
-#app #main-content[data-view=shop] .shelf>div:last-child{flex:1;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr));gap:9px}
-#app #main-content[data-view=shop] .shelf>div:last-child>div{justify-content:center}
-#app #main-content[data-view=shop] .shelf h2{font-size:18px}
-#app #main-content[data-view=shop] .shelf .text-xs{font-size:14px}
-#app #main-content[data-view=shop] .profile-pages>div.space-y-2{display:flex;flex-direction:column}
-#app #main-content[data-view=shop] .profile-pages>div.space-y-2>.wood-panel{display:flex;flex-direction:column;flex:1;min-height:0;padding:14px}
-#app #main-content[data-view=shop] .mastery{flex:1;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
-#app #main-content[data-view=shop] .mastery>div{display:flex;flex-direction:column;justify-content:space-around;padding:14px}
-#app #main-content[data-view=shop] .mastery>div .flex:first-child{font-size:16px}
-#app #main-content[data-view=shop] .mastery>div .flex:last-child{display:grid;grid-template-columns:1fr;justify-content:start;font-size:14px;line-height:1.15}
-#app #main-content[data-view=shop] .mastery>div .h-2\.5{height:14px}
-#app #main-content[data-view=shop] .profile-pages>.page-bar button[aria-pressed]{font-size:16px;min-height:42px}
-#app #modal-settings>.wood-panel{height:min(88dvh,720px);max-height:calc(100dvh - 20px);display:flex;flex-direction:column}
-#app #settings-modal-body{display:flex;flex-direction:column;flex:1;min-height:0}
-#app #settings-modal-body>div:not(.page-bar){flex:1;min-height:0}
-#app #settings-modal-body>.page-bar+div{display:flex;flex-direction:column;justify-content:space-around}
-#app #settings-modal-body>div:last-child:not(.page-bar){display:flex;flex-direction:column;justify-content:flex-start}
-#app #settings-modal-body .page-bar button[aria-pressed]{font-size:14px;min-height:40px}
-.stats-info{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid #8a5328;background:#fff0d1;color:#6b4628;font-size:15px;font-weight:900;font-style:normal;line-height:1}
-.coffee-card{display:grid;gap:8px;padding:13px;border-radius:14px;border:1px solid #b9d3b8;background:#f2f8ed}
-#app #settings-modal-body .coffee-card{margin-top:auto}
-.coffee-title{font-size:18px;font-weight:900;line-height:1.15;color:#2b2416}
-.coffee-note{font-size:12px;font-weight:650;line-height:1.3;color:#73583b}
-.coffee-bank{display:flex;align-items:center;gap:8px;color:#164b43;font-size:16px}
-.coffee-icon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;background:#62b946;color:white;font-size:21px;font-weight:900;font-style:italic}
-.coffee-number{font-size:17px;font-weight:900;letter-spacing:.035em;white-space:nowrap;color:#164b43}
-.coffee-card button{width:100%;min-height:38px}
-@media(max-height:630px){#app #modal-settings>.wood-panel{height:auto;max-height:none}#app #settings-modal-body>div:not(.page-bar){flex:none}#app #settings-modal-body>div:last-child:not(.page-bar){justify-content:flex-start}#app .coffee-card{gap:4px;padding:7px}#app .coffee-title{font-size:15px}#app .coffee-note{font-size:11px}#app .coffee-bank{font-size:13px}#app .coffee-icon{width:24px;height:24px;font-size:17px}#app .coffee-number{font-size:14px}#app .coffee-card button{min-height:31px}#app #main-content[data-view=shop] .shelf .trophy-icon{height:32px;margin-bottom:2px}#app #main-content[data-view=shop] .shelf .trophy-icon svg{width:32px;height:32px}#app #main-content[data-view=shop] .shelf .text-xs{font-size:12px}#app #main-content[data-view=shop] .mastery>div{padding:6px}#app #main-content[data-view=shop] .mastery>div .flex:first-child{font-size:12px}#app #main-content[data-view=shop] .mastery>div .flex:last-child{font-size:11px}}
-.history{display:grid;gap:5px}
-.turns button{min-height:28px}
-#app .word-tile{min-width:0;line-height:1.15;overflow-wrap:anywhere;padding:6px 4px;min-height:46px}
-#app #rc-tray,#app #shop-tray{height:auto;min-height:64px;align-content:center;align-items:center;justify-content:center;overflow:visible;gap:4px;padding:5px}
-#app [data-rc-rem],#app [data-remove-picked]{font-size:13px;padding:5px 7px;overflow-wrap:anywhere;max-width:100%;border-width:1px}
-#app .rc-instruction{font-weight:650;font-size:14px;color:#77522c}
-.rc-number{display:flex;flex-direction:column;align-items:center;gap:3px}
-.rc-number small{font-size:12px;font-weight:650}
-.rc-number strong{font-size:25px;color:#10584f}
+#app #toast{pointer-events:none;bottom:auto;top:8px;text-align:center;max-width:96%;white-space:normal;width:max-content;background:#153e3b;font-size:14px}
+#main-content{padding:var(--gap) clamp(10px,3.4vw,22px) calc(var(--gap) + 3px);overflow:hidden;min-height:0}
+#main-content>div{max-width:820px;margin:auto}
+#app :is(button,a,input){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#app button{line-height:1.18;font-weight:700;transition:transform .09s,box-shadow .09s}
+#app :is(button,a):active:not(:disabled){transform:translateY(2px);box-shadow:none}
+#app :is(button,a,input):focus-visible{outline:3px solid #287aba;outline-offset:2px}
+#app .wood-panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--depth);padding:var(--pad)}
+#app :is(.btn-wood,.btn-green,.btn-gold,.btn-terracotta,.primary,.word-tile,.market-hero button,.choices button){
+  background:linear-gradient(var(--top,#fffefa),var(--bottom,#fff5df));color:var(--label,#553a22);
+  border:1px solid var(--edge,#d8be91);box-shadow:inset 0 1px #ffffff66,0 3px 0 var(--foot,#c8a775);border-radius:14px;
+}
+#app :is(.btn-green,.primary){--top:#148171;--bottom:#09665b;--label:white;--edge:#0c6458;--foot:#064f47}
+#app :is(.btn-gold,.market-hero button){--top:#ffe490;--bottom:#ffbf47;--label:#52320b;--edge:#e5a22f;--foot:#be7d21}
+#app .btn-terracotta{--top:#bf5035;--bottom:#9e3822;--label:white;--edge:#9f341d;--foot:#7b3220}
+#app :is(.btn-wood,.btn-green,.btn-gold):disabled{opacity:1;background:#e4ece6;border-color:#c0d3c8;box-shadow:0 2px #bacfc3;color:#49695e;cursor:default}
+#app .pv-word{max-width:100%;overflow-wrap:anywhere;margin-right:.23em}
+#app .pv-hu{color:#217447}
+#app .pv-te{color:#a14d08}
+#app .ornament-bar{height:4px;background:repeating-linear-gradient(45deg,#0f6259 0 10px,#ffd274 10px 15px,#167b6e 15px 20px,#e6a649 20px 25px)}
+#app header{background:#fffef9;border:0;padding:clamp(4px,1vh,9px) 14px;box-shadow:0 1px 0 #442e1114}
+.hud-icon{width:20px;height:20px;flex:none}
+#app header>div{max-width:960px;margin:auto}
+#app header>div>div:last-child{border:1px solid #ebd7ac;background:#fff6dc;box-shadow:none;height:var(--control);font-variant-numeric:tabular-nums}
+#app #btn-lang-pair{border:1px solid #c2dfd2;background:var(--mint);color:#0d594e;box-shadow:none;border-radius:24px;height:var(--control);font-size:14px}
+#app :is(nav,aside){background:#fffef8;border:0;box-shadow:0 -1px 0 #dbcca8,0 -4px 20px #51361908;padding:6px 8px 8px;overflow:hidden}
+#app .nav-btn{color:#4e605b;font-size:clamp(11px,3vw,13px);min-width:0;min-height:clamp(48px,7.45vh,64px);padding:4px 1px;gap:3px;border:1px solid transparent;border-radius:15px;font-weight:700}
+#app .nav-btn svg{width:clamp(24px,4vh,34px);height:clamp(24px,4vh,34px);flex:none;filter:drop-shadow(0 1px 1px #70360c25)}
+#app .nav-btn[aria-current=page]{background:linear-gradient(#e1f6eb,#c9ecdc);border-color:#aacfbf;box-shadow:0 2px #91c4af;color:#0e594f}
+#app aside{padding-top:14px}
+#app aside .nav-btn{min-height:68px}
+#app :is(.guide-tabs,.page-bar:has([aria-pressed]),div:has(>[data-g-mode]),div:has(>[data-rc-mode]),div:has(>[data-shop-range])){
+  background:#e9eee6;border:1px solid #d5e1d6;border-radius:15px;padding:3px;gap:3px;margin:0;
+}
+#app :is([data-g-tab],[data-g-mode],[data-rc-mode],[data-shop-range],.page-bar button){
+  background:transparent;color:#365c53;min-height:var(--control);border-radius:11px;
+  font-size:var(--small);white-space:normal;line-height:1.15;padding:3px 4px;min-width:0;
+}
+#app :is([data-g-tab],[data-g-mode],[data-rc-mode],[data-shop-range]).text-white,
+#app .page-bar button[aria-pressed=true]{background:#10695d;color:#fff;box-shadow:0 2px 3px #17453d26}
+.page-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--pine);font-variant-numeric:tabular-nums}
+.page-bar button{flex:1}
+#app :is(.page-bar button:not([aria-pressed])){background:var(--mint);color:#125c52;font-size:24px;line-height:1;padding:0}
+#app .page-bar button:disabled{background:#eeeee7;color:#899e96}
+#app :is(.page-bar button[aria-pressed],[data-g-tab]){font-size:clamp(13px,3.75vw,15px)}
+#app :is([data-ex-c],[data-g-speak],[id*="-speak-"],[id=btn-rc-speak],[data-sf-speak],[id*="-ans-"]){
+  min-width:var(--control);min-height:var(--control);font-size:var(--small);border-radius:12px;
+  padding:3px 6px;background:#fff2cf;border:1px solid #efc570;color:#704208;box-shadow:none;
+}
+#app :is([data-ex-pace=fast],[data-g-pace=fast],[id$="-speak-fast"],[id$="-ans-fast"]){background:#ffebe1;border-color:#f3af92;color:#87391f}
+#app :is([id*="-speak-"],[id=btn-rc-speak],[data-sf-speak]){font-size:17px}
+#app input[type=checkbox]{accent-color:var(--pine)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* Game headers, keyboards and tiles use the same sizing across activities.
+   Extra room belongs to the prompt and answer, not the individual keys. */
+.trainer,.game-body,.game-body>div,.prices,.translator,.lesson-screen,.lesson-screen>div:nth-child(2),.lesson-pages,.calc-wrap,.calc-wrap>div:last-child,.profile-pages{
+  display:flex;flex-direction:column;gap:var(--gap);min-width:0
+}
+#app :is(.game-body>div,.calc-wrap,.calc-wrap>div:last-child,.lesson-screen>div:nth-child(2))>*{margin:0;min-width:0}
+.trainer,.prices,.translator,.lesson-screen,#main-content[data-view=shop]>div,.hub{min-height:100%}
+#app :is(.game-body,.game-body>div:last-child,.calc-wrap,.calc-wrap>div:last-child,.lesson-screen>div:nth-child(2),.lesson-pages,.profile-pages){flex:1 0 auto}
+#app .trainer>div:first-child{gap:5px;flex-wrap:nowrap}
+#app .trainer>div:first-child>div{gap:6px;flex-wrap:nowrap;min-width:0}
+#app .trainer>div:first-child :is(button,label),#app #price-back{min-height:var(--control);padding:3px 10px;font-size:var(--small);display:flex;align-items:center;justify-content:center;border-radius:12px}
+#app .trainer>div:first-child :is([data-shop-range],[data-rc-mode]){min-height:calc(var(--control) - 8px);padding:3px clamp(5px,1.8vw,10px);border-radius:9px;white-space:nowrap}
+#app #btn-game-hint{min-width:var(--control);white-space:nowrap;padding-inline:8px;gap:3px}
+#app .trainer>div:first-child label{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+#app .trainer .question{gap:var(--pad);padding:var(--pad);min-height:clamp(72px,calc(15vh - 20px),148px)}
+#app .question img{width:clamp(54px,calc(14vh - 37px),108px);height:clamp(54px,calc(14vh - 37px),108px);border:1px solid #ab733858;border-radius:15px}
+#app .question>div>div:first-child>span{font-size:var(--small);color:#6a5438}
+#app .speech-bubble{overflow-wrap:anywhere;overflow:visible;line-height:1.32;font-size:clamp(16px,4.6vw,21px);min-height:0;padding:3px 0;font-weight:750}
+#app .word-game .game-body>div:first-child>div:last-child{gap:6px;min-height:28px}
+#app .word-game .game-body>div:first-child>div:last-child>*{font-size:var(--small);color:#4e605b;line-height:1.2}
+#app .word-game label{flex:none}
+#app .word-game .game-body>div:first-child{flex:.65 0 auto}
+#app .word-game .question{flex:1 0 auto}
+#app .receipt-screen:not(.finished) .rc-hero{flex:.45 0 auto}
+#app .phone-game .game-body>div:last-child{flex:none}
+#app .trainer .question{background:linear-gradient(115deg,var(--wash,#fff6df),var(--paper) 80%)}
+.safe-game{--wash:#e2effe}
+.phone-game{--wash:#fff0e4}
+.receipt-screen{--wash:#fff2da}
+#app .assembly{
+  flex:1 0 auto;min-height:clamp(70px,calc(15vh - 26px),140px);padding:5px;
+  align-content:center;align-items:center;justify-content:center;gap:5px;text-align:center;
+  background:#f6ecd9;border:1.5px dashed #c9a975;border-radius:17px;box-shadow:inset 0 2px 4px #79551f0a;
+}
+.slots{width:100%;display:flex;justify-content:center;gap:7px;margin:7px 0 2px}
+.slots i{width:clamp(26px,10vw,45px);height:9px;border-radius:8px;background:#dfcba6;box-shadow:inset 0 1px 1px #73542128}
+.slots i:first-child{background:#198577}
+#app :is(.rc-instruction,#shop-tray>span){font-size:var(--body);line-height:1.35;color:#71532d;font-weight:600}
+#app :is([data-remove-picked],[data-rc-rem]){min-height:34px;max-width:100%;padding:4px 7px;overflow-wrap:anywhere;font-size:var(--body);color:#164f47;background:var(--paper);border:1px solid #cbac7b;border-radius:11px;box-shadow:0 2px #dbbf90}
+#app :is(.tile-bank,.rc-grid,.answer-actions,.keypad,.choices){gap:clamp(8px,1.18vh,12px);flex:none}
+#app :is(.tile-bank,.rc-grid,.choices){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(var(--tile),auto)}
+#app .word-tile{min-width:0;overflow-wrap:anywhere;white-space:normal;padding:4px 6px;font-size:clamp(15px,4.5vw,19px);font-weight:750}
+.tile-blue{--top:#e2f4ff;--bottom:#c5e7fc;--edge:#83badd;--foot:#72aace;--label:#15476c}
+.tile-mint{--top:#e5f9ee;--bottom:#c1efd8;--edge:#88c8a6;--foot:#69af8e;--label:#155940}
+.tile-amber{--top:#fff2ca;--bottom:#ffe29a;--edge:#e3b146;--foot:#cd9836;--label:#654108}
+.tile-coral{--top:#ffebe1;--bottom:#ffd1bc;--edge:#e69779;--foot:#d57d60;--label:#782e1f}
+#app .word-tile:disabled{background:#e9ece6;color:#62736e;box-shadow:none;border-color:#ccd6cb;transform:none;opacity:1}
+#app .keypad{grid-auto-rows:minmax(var(--key),auto);font-variant-numeric:tabular-nums}
+#app .keypad button{padding:3px;font-size:clamp(20px,5.7vw,25px)}
+#app .keypad [data-sf-key=ok]{font-size:var(--body)}
+#app :is(.answer-actions button,.trainer [id$="-next"],#btn-sf-new,.prices .primary,#btn-tour-next,#btn-tour-prev,#btn-copy-card){padding:6px;min-height:var(--action);font-size:clamp(14px,4vw,17px)}
+#app .rc-number{text-align:center}
+.rc-number small{display:block;font-weight:650;font-size:var(--body);color:var(--muted);margin-bottom:2px}
+.rc-number strong{font-size:clamp(24px,7.3vw,34px);color:#105b50;font-variant-numeric:tabular-nums}
 .segments{display:flex;gap:8px}
-.segments>div{flex:1;padding:8px;background:#efe9de;color:#665d50;border:1px solid #d5cdbd;border-radius:14px;display:grid;gap:3px}
-.segments .active{background:#fff2c9;border-color:#d69723;color:#734811}
+.segments>div{flex:1;padding:calc(var(--pad) * .72) var(--pad);background:#eeeae0;color:#655f50;border:1px solid #ded7c8;border-radius:14px;display:grid;gap:4px;align-content:center}
+.segments .active{background:#fff2ca;border-color:#e9b042;color:#714504}
 .segments .passed{background:#dcf2e7;color:#135948;border-color:#88bda4}
-.segments b{font-size:14px}
-.segments small{font-size:12px;font-weight:600}
-#app .receipt-screen .rc-grid{gap:9px}
-#app .receipt-screen>div:first-child>div,#app .shop-tools>div{min-width:0;gap:4px}
-#app [data-rc-mode]{min-height:32px;padding:3px 8px}
-#app .guide-tabs{margin-bottom:7px}
-#app .translator .wood-panel,#app .lesson-screen .wood-panel{padding:10px}
-#app .lesson-screen .lesson-pages>div:not(.page-bar){margin:0}
-#app .lesson-screen button[data-ex-c]{padding:3px 7px}
-#app .lesson-screen .truncate{white-space:normal;line-height:1.14}
-#app .translator #inp-guide{padding:6px 12px}
-#app .translator [data-g-speak]{min-height:30px}
-#app [id^=modal-] .wood-panel{padding:13px}
-#app #settings-modal-body>div{margin-bottom:0}
-#app #settings-modal-body>div+div{margin-top:10px}
-#app #settings-modal-body label{padding:9px}
-#app .hub .location{min-width:0}
-#app .word-game .word-tile:disabled{pointer-events:none}
-#app .speech-bubble{overflow-wrap:anywhere;overflow:visible}
-#app .pv-word{max-width:100%}
-#app .nav-btn{min-width:0}
-@media(max-height:760px){
- #app .ornament-bar{height:3px}
- #app header{padding:4px 11px}
- #app nav{padding:4px 6px}
- #app .nav-btn{min-height:46px;gap:2px}
- #app .nav-btn svg{width:20px;height:20px}
- #app .market-hero{padding:12px 15px}
- #app .market-hero h1{margin:3px 0 6px;font-size:23px}
- #app .market-hero button{margin-top:9px;min-height:37px}
- #app .market-title{margin:11px 2px 6px}
- #app .market-title h2{font-size:17px}
- #app .locations{gap:8px}
- #app .location{gap:9px;padding:6px}
- #app .location img{width:58px;height:60px}
- #app .location h2{font-size:15px}
- #app .location p{font-size:12px;margin:1px 0}
- #app .location .stars{font-size:12px}
- #app .review{margin-top:8px;padding:7px 12px;font-size:14px}
- #app .word-tile{min-height:40px;font-size:15px}
- #app #main-content .wood-panel img{width:53px;height:53px}
- #app .speech-bubble{min-height:35px;padding:5px}
- #app .wood-panel{padding:6px}
- #app .segments>div{padding:5px 7px}
- #app #rc-tray,#app #shop-tray{min-height:50px}
- #app .rc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- #app .rc-grid button{min-height:45px;font-size:14px}
- #app .ticket{padding:13px 7px;margin:9px 0}
- #app .ticket h1{margin:9px auto 12px}
- #app .summary{margin:7px 0;padding:8px}
- #app .price-top{margin:0 0 6px}
- #app .choices button{padding:12px 4px}
- #app .explain{padding:8px;margin-top:10px}
- #app .prices .primary{min-height:42px;margin-top:9px}
- #app .translator .wood-panel,#app .lesson-screen .wood-panel{padding:7px}
- #app .translator .space-y-3>*+*,#app .lesson-screen .space-y-3>*+*{margin-top:6px}
- #app .translator .calc-wrap>div:first-child>div:first-child{display:none}
- #app .translator [data-g-speak]{min-height:26px}
- #app .translator .wood-panel .mb-1{margin-bottom:1px}
- #app .shelf>div:last-child>div{padding:7px}
- #app .shelf>div:last-child>div>div:first-child{font-size:24px;line-height:1.05}
- #app .shelf>div:last-child>div>div:nth-child(2){margin-bottom:3px}
- #app .word-game .word-tile{font-size:14px}
- #app [data-sf-key],#app [data-dp-key],#app [data-pos-key]{min-height:38px;padding:4px}
+.segments b{font-size:var(--body);display:flex;align-items:center;justify-content:space-between;gap:3px}
+.segments i,.segments small{font-weight:650;font-size:var(--small);font-style:normal}
+#app :is(.lock-display,#rc-pos-display){background:#123f3b;border:0;color:#ffe29b;display:flex;align-items:center;min-height:var(--action);padding:5px 14px;border-radius:15px}
+#app #rc-pos-display{justify-content:flex-end;font-size:25px}
+#app .lock-display>span:first-child{color:#d5f3ec;font-size:var(--body)}
+#app .receipt-screen:has(#rc-pos-display) .question,.phone-game .game-body>div:first-child,.safe-game .question{flex:1 0 auto}
+#app .phone-game .question{flex:1 0 auto}
+#app #dp-card{border-radius:17px;border:1px solid #be5537;box-shadow:0 2px #e5c4a2}
+#app #dp-card>div:first-child{background:linear-gradient(120deg,#b4492c,#9b3725)}
+#app #dp-card>div:last-child{padding:7px 4px}
+#app #dp-card .font-mono{font-size:clamp(16px,4.8vw,20px);padding:5px 7px}
+#app #btn-dp-listen-big{color:#9f361c}
+#app .phone-entry{padding:5px}
+#app .phone-entry :is(input,button){min-height:var(--control);font-size:var(--small)}
+#app .safe-game .question p{font-size:var(--body);color:var(--muted)}
+#app .safe-game .question .font-black{font-size:clamp(16px,4.5vw,20px)}
+.history{display:flex;align-items:center;gap:5px}
+.history>div{flex:1}
+#app .history>button{flex:none;width:var(--control);height:var(--control);border-radius:12px;background:var(--mint);font-size:23px;color:var(--pine)}
+#app .history>button:disabled{background:#eeeee7;color:#899e96}
+#app .history>div button{padding:0}
+#app .history>div>span{line-height:1.22}
+#app .history>div>span small{font-size:11px;display:block;color:#7e5d31}
+#app .safe-game .question p:has(.safe-hint){color:#79500e}
+#app .safe-game .question p{font-weight:550}
+
+#app .history>div{min-height:calc(var(--control) + 6px);font-size:var(--body);padding:2px 5px;align-content:center;border-width:1px}
+#app .history .clue{background:#fff2d6;border:1px solid #ecd3a2;color:#6b4316;border-radius:13px;padding:5px 5px 5px 10px;gap:3px;font-weight:650}
+#app .history .lower{background:#ffe9df;border-color:#efb6a3;color:#743825}
+#app .history .clue u{text-decoration:none;font-weight:750}
+#app .history .clue small{font-variant-numeric:tabular-nums;font-weight:600}
+#app .history .clue:has(span+span){padding-inline:10px}
+#app .history [data-sf-speak]{border:0;background:#fffdf8}
+#app .finished :is(.tile-bank,#shop-tray,#btn-shop-clear){display:none}
+#app .finished #btn-shop-next{grid-column:1/-1}
+#app .finished .answer-card{display:flex;flex:1 0 auto;flex-direction:column;justify-content:center;gap:var(--pad);background:linear-gradient(#f6fff9,#e1f5e9);border-color:#b7d7c0}
+#app .answer-card>div:not(.grid){font-size:clamp(18px,5vw,24px);line-height:1.45;color:#0b6453}
+#app .finished :is(.question,.game-body>div:first-child){flex:1 0 auto}
+#app .finished.phone-game .game-body>div:last-child{flex:none}
+
+
+/* Translator and lessons */
+.guide-tabs{grid-template-columns:1.95fr 1fr 1fr 1fr}
+#app .guide-tabs button{overflow:visible;text-overflow:clip;padding-inline:1px}
+#app .calc-wrap>div:first-child{display:flex;flex-direction:column;gap:var(--gap);justify-content:space-evenly;flex:.44 0 auto}
+#app .calc-wrap>div:first-child>*{margin:0}
+#app .calc-wrap h2{font-size:clamp(18px,5vw,22px);line-height:1.2}
+#app .calc-wrap p{color:var(--muted);font-size:var(--body);font-weight:500;line-height:1.35}
+#app #inp-guide{padding:5px 12px;font-size:clamp(21px,6vw,27px);height:calc(var(--action) + 6px);border:1.5px solid #8db9aa;color:#124f48;background:#f8fcf9}
+#app .calc-wrap .flex-wrap{flex-wrap:nowrap}
+#app [data-g-ex]{min-height:var(--control);padding:3px;font-size:var(--small);color:#674113;flex:1;background:#fff4d9;border:1px solid #ecd197;border-radius:12px}
+#app .calc-wrap>div:last-child>.wood-panel{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:var(--pad)}
+#app .calc-wrap>div:last-child>.wood-panel>div:first-child{display:contents}
+#app .calc-wrap>div:last-child>.wood-panel>div:first-child>span{font-size:var(--body);color:var(--muted)}
+#app .calc-wrap>div:last-child>.wood-panel>div:first-child>.flex{order:2;gap:9px}
+#app [data-g-speak]{flex:1;font-size:var(--body)}
+#app .calc-wrap>div:last-child>.wood-panel>div:last-child{font-size:clamp(18px,5.2vw,24px);line-height:1.4;overflow-wrap:anywhere}
+#app .translator .inline-block{max-width:100%;font-size:var(--body)}
+#app .lesson-screen>div:nth-child(2)>.wood-panel{border:none;box-shadow:none;background:transparent;padding:0}
+#app .lesson-screen>div:nth-child(2)>.wood-panel>div:last-child{border:1px solid #e5d6b9;background:#fffdf7;box-shadow:var(--depth);padding:var(--pad);margin:0}
+#app :is(#btn-lp-play,#btn-lp-stop){width:var(--control);height:var(--control);border-radius:50%}
+#btn-lp-play::after{content:"";border-left:13px solid #54320f;border-block:8px solid transparent;margin-left:3px}
+#btn-lp-play[data-playing=true]::after{border:solid #54320f;border-width:0 5px;width:14px;height:16px;margin:0}
+#btn-lp-stop::after{content:"";width:13px;height:13px;border-radius:3px;background:#604b36}
+#app .lesson-screen .truncate{font-size:var(--small);white-space:normal;line-height:1.1}
+#app #lp-time{font:600 12px Roboto,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+#app #lp-seek{height:22px;accent-color:var(--pine);display:block}
+#app .lesson-pages>.wood-panel{flex:1 0 auto;justify-content:space-evenly;gap:var(--pad);padding:clamp(11px,3.7vw,19px)}
+#app .lesson-pages>.wood-panel>div{margin:0;min-width:0}
+#app .lesson-pages :is(h2,h3){font-size:clamp(17px,4.7vw,21px);line-height:1.22;color:var(--ink);margin-bottom:6px}
+#app .lesson-pages h2{font-size:var(--body);color:var(--pine)}
+#app .lesson-pages p{font-size:var(--body);line-height:1.45;font-weight:500;color:#454d47}
+#app .lesson-pages p+h3{margin-top:var(--pad);border-top:1px solid var(--line);padding-top:var(--pad)}
+#app .lesson-pages .uppercase{display:none}
+#app .lesson-pages .pt-1{padding:0}
+#app .lesson-pages .pt-1>div{padding:var(--pad);border-radius:15px;background:#f9f5e9;border:1px solid var(--line)}
+#app .lesson-pages .pt-1 span{font-size:var(--body);line-height:1.25;overflow-wrap:anywhere}
+#app .lesson-pages .pt-1 .items-baseline{flex-wrap:wrap;gap:4px}
+#app [data-ex-c]{flex:1}
+#app .lesson-pages .pt-1 .justify-end{margin-top:var(--gap)}
+
+/* Trophies and statistics */
+#main-content[data-view=shop]>div,.profile-pages>div:not(.page-bar),.profile-pages .wood-panel{display:flex;flex-direction:column}
+#app .profile-pages>div:not(.page-bar),#app .profile-pages .wood-panel{flex:1 0 auto}
+#app .shelf{background:linear-gradient(145deg,#17665c,#103d3b);border-color:#154d46;color:#fff}
+#app .profile-pages :is(h2,h3){font-size:clamp(16px,4.6vw,20px);line-height:1.15}
+#app .profile-pages .wood-panel>div:first-child{gap:7px;margin-bottom:var(--gap)}
+#app .shelf>div:first-child>span{flex:none}
+#app :is(.shelf>.grid,.mastery){flex:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--gap)}
+#app .shelf>.grid>div{padding:clamp(6px,1.1vh,12px);background:#fffaf0;border:1px solid #ffdfa1;color:#3f301d;justify-content:center;gap:6px;min-width:0}
+.trophy-icon{display:flex;justify-content:center;align-items:center;flex:1;min-height:32px;width:100%;position:relative}
+.trophy-icon svg{position:absolute;height:100%;width:100%;max-height:96px;filter:drop-shadow(0 2px 2px #3b231425)}
+#app .shelf .text-xs{margin:0;font-size:clamp(12px,3.6vw,16px);line-height:1.15}
+#app :is([data-buy-trophy],.shelf>.grid>div>span){min-height:var(--control);font-size:var(--small);padding:3px 1px;display:flex;align-items:center;justify-content:center;border-radius:12px;width:100%;margin-bottom:2px}
+#app .shelf>.grid>div>span{background:var(--mint);color:#13594a}
+#app .stats-info{border-radius:50%;width:var(--control);height:var(--control);background:var(--mint);border:1px solid #abd4c3;color:var(--pine);font:bold 21px Georgia,serif;flex:none}
+#app .mastery>div{min-width:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:var(--pad);gap:6px;background:#faf7ee;border:1px solid var(--line);border-radius:15px}
+#app .mastery>div>div{margin:0}
+#app .mastery>div>.flex:first-child{font-size:clamp(14px,4vw,18px);gap:3px;flex-wrap:wrap;line-height:1.18;overflow-wrap:anywhere}
+#app .mastery>div>.flex:first-child>span:last-child{font-size:var(--small);color:var(--muted)}
+#app .mastery>div>.flex:nth-child(2){height:clamp(9px,1.6vh,14px);background:#e7dfce}
+#app .mastery>div>.flex:nth-child(2)>div:first-child{background:#239173}
+#app .mastery>div>.flex:nth-child(2)>div:last-child{background:#d76242}
+#app .mastery>div>.flex:last-child{flex-direction:column;align-items:start;font-size:var(--body);line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#app .mastery>div>.flex:last-child>span:first-child{color:#126649}
+#app .mastery>div>.flex:last-child>span:last-child{color:#a23420}
+
+
+/* Dialogs */
+#app [id^=modal-]{padding:12px;background:#102d2c80}
+#app [id^=modal-]>.wood-panel{max-height:none;overflow:visible;flex:none;padding:clamp(12px,3.8vw,18px);border-radius:23px;box-shadow:0 4px #d8c4a1,0 15px 50px #16382935}
+#app [id^=modal-] h3{font-size:clamp(17px,4.6vw,20px);line-height:1.2;color:var(--ink)}
+#app [id^=btn-close-]{width:var(--control);height:var(--control);font-size:16px;flex:none;background:#f0ecdf;color:#415751}
+#app [id^=modal-] :is(p,#privacy-modal-body,#stats-help-body){font-size:var(--body);line-height:1.45;color:#495953;font-weight:500}
+#app #pair-options button{padding:var(--pad);border-width:1px}
+#app #pair-options button:has(>span){background:var(--mint);color:var(--pine);border-color:#84b7a3}
+#app #tour-body img{width:clamp(112px,21vh,172px);height:clamp(112px,21vh,172px);border:none}
+#app #btn-tour-close{min-height:var(--control);font-size:var(--small)}
+#app #settings-modal-body,#app #settings-modal-body>div:not(.page-bar){display:flex;flex-direction:column;gap:var(--gap)}
+#app #settings-modal-body>div,#app #settings-modal-body>div>*{margin:0}
+#app #settings-modal-body>.page-bar button:last-child:not([aria-pressed=true]){animation:about-invite 2.4s ease-in-out infinite}
+@keyframes about-invite{0%,100%{background:#e9eee6;box-shadow:0 0 0 0 #e2b85b00}50%{background:#ffedb8;box-shadow:0 0 0 3px #dfae4f80}}
+#app #settings-modal-body>.page-bar+div>:is(label,div){background:#faf7ee;border:1px solid var(--line);padding:var(--pad);gap:6px}
+#app #settings-modal-body>.page-bar+div div.text-xs{font-size:var(--body);line-height:1.2;color:var(--ink)}
+#app #settings-modal-body [class~="text-[11px]"]{font-size:var(--small);line-height:1.3;font-weight:500;color:#5c6355}
+#app #settings-modal-body input[type=checkbox]{appearance:none;display:block;width:42px;height:25px;padding:3px;border-radius:20px;background:#acb9b3}
+#app #settings-modal-body input[type=checkbox]::before{content:"";display:block;width:19px;height:19px;border-radius:50%;background:white;box-shadow:0 1px 3px #152e2a36}
+#app #settings-modal-body input:checked{background:var(--pine)}
+#app #settings-modal-body input:checked::before{transform:translateX(17px)}
+#app #settings-modal-body :is(button,a):not(.page-bar button){min-height:var(--control);font-size:var(--body);padding:5px}
+#app #settings-modal-body [id^=btn-pace]{color:#37564c;background:white;border:1px solid #c8d7cb;border-radius:12px}
+#app #settings-modal-body [id^=btn-pace].text-white{background:var(--pine);color:#fff;border-color:var(--pine)}
+#app #settings-modal-body>div:last-child{background:none;border:0;padding:0}
+#app #settings-modal-body>div:last-child>div:first-child{display:none}
+#app #settings-modal-body>div:last-child>div:nth-child(2){text-align:center;padding:var(--pad) 0 0}
+#app #settings-modal-body>div:last-child .text-sm{font-size:18px;line-height:1.5;color:var(--ink)}
+#app #settings-modal-body>div:last-child .grid{gap:var(--gap)}
+.coffee-card{display:grid;gap:var(--gap);padding:var(--pad);border-radius:16px;border:1px solid #c0dabc;background:#f1f8ee}
+.coffee-title{font-size:20px;font-weight:750;line-height:1.15;color:#164b43}
+.coffee-note{font-size:var(--body);font-weight:500;line-height:1.3;color:#516053}
+.coffee-bank{display:flex;align-items:center;gap:8px;color:#164b43;font-size:16px}
+.coffee-icon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;background:#55ae3c;color:white;font-size:21px;font-weight:900;font-style:italic}
+.coffee-number{font-size:clamp(17px,5.1vw,21px);font-weight:750;letter-spacing:.035em;white-space:nowrap;color:#164b43;font-variant-numeric:tabular-nums}
+#app #settings-modal-body #btn-copy-card{min-height:var(--action);width:100%;background:var(--pine);color:white;border-color:var(--pine);box-shadow:0 2px #07493f}
+
+
+/* A short WebView can also be caused by the Android keyboard. */
+#app .year-tip{font-size:var(--small);font-weight:500;line-height:1.25;padding:7px}
+#app .calc-wrap:has(.year-tip)>div:first-child>div:first-child{display:none}
+#app .trainer .question:has(.speech-bubble){padding-block:7px}
+@media(max-width:374px){
+ #app .trainer>div:first-child :is(button,label){padding-inline:7px}
+ #app .trainer>div:first-child :is([data-shop-range],[data-rc-mode]){padding-inline:5px}
+ #app .trainer>div:first-child>div{gap:4px}
+ #app .trainer #btn-game-hint{padding-inline:5px}
+ #app .trainer>div:first-child [data-shop-range]{font-size:12px}
+ #app .word-game label{font-size:12px}
+ #app :is([data-remove-picked],[data-rc-rem]){padding-inline:5px;font-size:13px}
+ #app .phone-entry input{padding-inline:5px}
+ #app #dp-card .font-mono{padding-inline:5px}
+ #app #settings-modal-body :is(button,a):not(.page-bar button){font-size:13px}
 }
-@media(max-height:630px) and (orientation:portrait){
- #app #main-content{padding:6px 9px}
- #app .market-hero{padding:9px 13px;display:grid;grid-template-columns:1fr auto;align-items:center}
- #app .market-hero small{grid-column:1/-1}
- #app .market-hero button{grid-column:2;grid-row:2/4;margin:0;font-size:13px;padding:0 10px}
- #app .market-hero h1{font-size:20px}
- #app .location img{width:50px;height:53px}
- #app .location{padding:5px}
- #app .location h2{font-size:14px}
- #app .location p{font-size:11px}
- #app .location .arrow{width:25px;height:25px;line-height:23px}
- #app .market-title{margin:8px 2px 5px}
- #app .location .stars{line-height:1;display:block}
- #app .market-title h2{font-size:15px}
- #app .lesson-screen .wood-panel>div:first-child:has(+h2){display:none}
- #app .lesson-screen .wood-panel>h2{font-size:14px;margin:0}
- #app .guide-tabs button{min-height:31px}
- #app .translator [data-g-mode]{min-height:27px}
- #app .translator .wood-panel{padding:5px}
- #app [data-g-ex]{padding:2px 6px}
- #app .shelf>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
- #app .word-game .wood-panel img{display:none}
- #app .shop-tools>div{flex-wrap:nowrap}
- #app .shop-tools{flex-wrap:nowrap;gap:3px}
- #app .shop-tools button{padding-inline:5px}
- #app [data-rc-mode]{padding:3px 5px}
+@media(max-height:670px){
+ #app .trainer .question{min-height:0;padding-block:6px;gap:8px}
+ #app .trainer .question img{max-width:56px;max-height:56px}
+ #app .trainer .speech-bubble{font-size:15px;line-height:1.21;padding-block:0}
+ #app .trainer .safe-hint{font-size:13px}
+ #app .trainer .question .mb-1{margin-bottom:2px}
+ #app .trainer .word-tile{padding-block:3px}
+ #app .phone-entry{padding:4px}
+ #app #dp-card>div:first-child{padding-block:3px}
+ #app #dp-card>div:last-child{padding-block:5px}
+ #app .lock-display{padding-block:3px}
+ #app .calc-wrap>div:first-child>div:first-child{display:none}
+ #app .lesson-pages>.wood-panel{gap:7px;padding:10px}
+ #app .lesson-pages p{line-height:1.32}
+ #app .lesson-pages p+h3{padding-top:6px;margin-top:6px}
+ #app .lesson-pages :is(h2,h3){margin-bottom:3px}
+ #app .lesson-pages .pt-1>div{padding:6px}
+ #app #settings-modal-body>.page-bar+div>:is(label,div){padding:7px}
+ #app .shelf>.grid>div{gap:3px;padding:5px}
 }
-@media(orientation:landscape) and (max-height:580px){
- #app header{position:absolute;top:3px;left:0;width:96px;padding:4px;background:none;box-shadow:none}
+@media(max-height:590px) and (orientation:portrait){
+ #app{--gap:6px;--pad:6px;--small:12px;--body:13px;--control:36px;--action:40px;--key:38px;--tile:40px}
+ #app header{padding-block:3px}
+ #app nav{padding-block:3px 5px}
+ #app #main-content{padding:5px 9px 8px}
+ #app .nav-btn{padding-block:2px}
+ #app .slots{margin-top:1px}
+ #app .trainer .question{padding:4px 7px}
+ #app .trainer .question img{width:46px;height:46px}
+ #app .word-game .game-body>div:first-child>div:last-child{min-height:20px}
+ #app .trainer .question .speech-bubble{font-size:14px}
+ #app .trainer .question .mb-1{margin:0}
+ #app :is(.segments>div,.lesson-pages .pt-1>div){padding:4px 6px}
+ #app :is(#rc-tray,#shop-tray){min-height:55px;gap:3px;padding:4px}
+ #app :is([data-rc-rem],[data-remove-picked]){min-height:27px;padding:3px 5px}
+ #app .trainer .rc-instruction{font-size:12px;line-height:1.1}
+ #app .keypad{gap:6px}
+ #app .phone-game #dp-card>div:first-child{padding-block:1px}
+ #app #dp-card .font-mono{padding-block:2px}
+ #app .phone-entry{border:none;padding:0;box-shadow:none}
+ #app .profile-pages .wood-panel{padding:7px}
+ #app .shelf>.grid>div{padding:4px;gap:3px}
+ .trophy-icon{min-height:26px}
+ #app .mastery>div{gap:3px}
+ #app .mastery>div>.flex:last-child{flex-direction:row;flex-wrap:wrap;font-size:12px}
+ #app .lesson-pages :is(h2,h3){font-size:14px}
+ #app .lesson-pages p{font-size:13px;line-height:1.23}
+ #app .lesson-pages>.wood-panel{padding:7px;gap:5px}
+ #app .lesson-screen>div:nth-child(2)>.wood-panel>div:last-child{padding:6px}
+ #app .lesson-pages .pt-1 .justify-end{margin-top:3px}
+ #app .calc-wrap>div:last-child>.wood-panel>div:first-child>span{display:none}
+ #app .calc-wrap>div:last-child>.wood-panel>div:last-child{font-size:16px}
+ #app .calc-wrap #inp-guide{height:40px;font-size:19px}
+ #app .year-tip{line-height:1.16;padding:4px}
+ #app [id^=modal-]>.wood-panel{padding:9px}
+ #app #settings-modal-body>.page-bar+div>:is(label,div){padding:5px 7px}
+ #app #settings-modal-body [class~="text-[11px]"]{line-height:1.15}
+ #app #settings-modal-body label .gap-2\.5{gap:6px}
+ #app #settings-modal-body .coffee-card{padding:8px}
+ #app .summary{padding-block:4px}
+}
+
+
+/* Wide screens keep the prompt visible beside the controls. */
+@media (orientation:landscape) and (min-width:540px){
+ #app{--key:clamp(40px,14vh,78px);--tile:clamp(41px,15vh,82px);--small:clamp(12px,2vw,14px);--body:clamp(14px,2.2vw,17px)}
+ #app .hub{display:grid;grid-template-columns:34% 1fr;grid-template-rows:1fr auto auto;gap:var(--gap)}
+ .hub .market-hero{grid-row:1;background-position:65%;padding:var(--pad)}
+ .hub .market-title,.hub .review{margin:0}
+ .hub .market-title h2{font-size:16px}
+ .hub .locations{grid-column:2;grid-row:1/4}
+ .hub .location img{width:clamp(43px,15vh,90px)}
+ #app .location .arrow{display:none}
+ #app :is(.game-body,.calc-wrap,.lesson-screen>div:nth-child(2)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ #app :is(.game-body,.calc-wrap,.lesson-screen>div:nth-child(2))>div{grid-column:auto;min-width:0}
+ #app .game-body>div{justify-content:center}
+ #app .game-body>div:first-child{justify-content:space-evenly}
+ #app .word-game .game-body>div:first-child>.question{flex-direction:column;align-items:stretch}
+ #app .word-game .question img{margin:auto}
+ #app .receipt-screen,#app .safe-game,#main-content .prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr auto auto;max-width:900px}
+ #app :is(.receipt-screen,.safe-game,.prices)>*{grid-column:1}
+ #app :is(.receipt-screen,.safe-game,.prices)>div:first-child{grid-column:1/-1}
+ #app .receipt-screen .rc-grid,#app .safe-game .keypad,#app .receipt-screen .keypad{grid-column:2;grid-row:2/5;align-content:center}
+ #app .receipt-screen .rc-grid{grid-row:2/4;align-self:end}
+ #app .receipt-screen .answer-actions{align-self:start}
+ #app .receipt-screen :is(.answer-actions,#btn-rc-next){grid-column:2;grid-row:4}
+ #app .receipt-screen .answer-card{grid-column:2;grid-row:2/4}
+ #app .receipt-screen .rc-hero{grid-row:2;justify-content:center}
+ #app .safe-game .question{grid-row:2}
+ #app .safe-game.finished .history{grid-column:2;grid-row:2;align-self:center}
+ #app .safe-game.finished #btn-sf-new{grid-column:2;grid-row:3}
+ #app .prices{position:relative}
+ #app .prices .steps{grid-column:1;grid-row:2}
+ #app .prices .ticket{grid-column:1;grid-row:3/5}
+ #app .prices .choices{grid-column:2;grid-row:2/4;align-content:center}
+ #app .prices .explain{grid-column:2;grid-row:4}
+ #app .prices .primary{grid-column:1/-1}
+ #app .prices:has(.summary){grid-template-rows:auto repeat(5,1fr) auto}
+ #app .prices:has(.summary) .ticket{grid-row:3/7}
+ #app .prices .summary{grid-column:2;min-height:0;padding:4px}
+ #app .lesson-screen>div:nth-child(2){grid-template-columns:.75fr 1.25fr}
+ #app .lesson-screen>div:nth-child(2)>.wood-panel{align-self:center}
+ #app .lesson-screen .truncate{white-space:normal}
+ #app .lesson-screen .lesson-pages>.wood-panel{padding:8px}
+ #app .lesson-screen .lesson-pages .pt-1>div{padding:6px}
+ #app :is(.shelf>.grid,.mastery){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app .mastery>div>.flex:last-child{flex-direction:row;flex-wrap:wrap;font-size:var(--small)}
+}
+@media(orientation:landscape) and (max-height:580px) and (min-width:540px){
+ #app{--pad:7px;--gap:7px;--action:40px;--control:36px;--body:14px;--small:12px}
+ #app header{position:absolute;top:4px;left:0;width:90px;padding:4px;background:none;box-shadow:none}
  #app header>div,#app header>div>div:last-child{flex-direction:column;gap:2px}
- #app header>div>div:last-child{padding:1px 7px;border-radius:10px}
+ #app header>div>div:last-child{height:auto;padding:2px 7px;border-radius:10px}
  #app header>div>div:last-child>span,#app header>div>div:first-child>span{display:none}
- #app #btn-lang-pair{padding:4px;font-size:12px;min-height:31px}
+ #app #btn-lang-pair{padding:4px;font-size:12px;height:32px;width:80px}
  #app nav{display:none}
- #app aside{display:flex;width:96px;padding:102px 3px 3px;gap:1px}
- #app .nav-btn{padding:2px;min-height:0;flex:1}
- #app #main-content{padding:5px 9px}
- #app .locations{grid-template-columns:1fr 1fr}
- #app .hub{display:grid;grid-template-columns:32% 1fr;gap:8px}
- #app .hub .locations{grid-column:2;grid-row:1/4;grid-template-columns:1fr}
- #app .hub .market-hero{grid-row:1;display:flex;flex-direction:column;align-items:start;justify-content:center;padding:12px}
- #app .hub .market-title,#app .hub .review{margin:0}
- #app .hub .market-title h2{font-size:14px}
- #app .hub .location img{width:47px;height:49px}
- #app .hub .location{padding:4px}
- #app .hub .location p{font-size:11px}
- #app .hub .location .stars{display:block;line-height:1}
- #app .hub .location .arrow{display:none}
- #app .receipt-screen,.prices,#app .lesson-screen>div:nth-child(2){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:7px;align-content:start}
- #app .receipt-screen>*{margin:0;grid-column:1}
- #app .receipt-screen>div:first-child,.prices .price-top,.prices .steps{grid-column:1/-1}
- #app .receipt-screen .rc-grid,#app .receipt-screen .grid-cols-3:last-child,#app .receipt-screen .rc-grid+div{grid-column:2}
- #app .receipt-screen .rc-grid{grid-row:2/4;grid-template-columns:1fr 1fr}
- #app .receipt-screen .rc-grid+div{grid-row:4}
- #app .receipt-screen #rc-pos-display+div{grid-row:2/4}
- #app .prices .ticket{grid-column:1;grid-row:3/5;margin:0}
- #app .prices .choices{grid-column:2;grid-row:3}
- #app .prices .summary{grid-column:2;margin:0;padding:5px}
- #app .prices .explain{margin:0}
- #app .prices .primary{margin:0;grid-column:1/-1}
- #app .prices:has(.summary) .ticket{grid-row:3/8}
- #app .calc-wrap,#app .word-game>div:nth-child(2),#app [data-view=dalapay]>div>div:nth-child(2){display:grid;grid-template-columns:1fr 1fr;gap:8px}
- #app .calc-wrap>div,#app .word-game>div:nth-child(2)>div,#app [data-view=dalapay]>div>div:nth-child(2)>div{grid-column:auto;margin:0}
- #app .shelf>div:last-child{grid-template-columns:repeat(3,1fr)}
- #app .mastery{grid-template-columns:repeat(3,1fr)}
- #app .lesson-pages{margin:0}
- #app .lesson-pages .page-bar{margin:0 0 4px}
- #app .lesson-pages button[data-ex-c]{min-height:27px;padding:3px}
- #app #pair-options{grid-template-columns:1fr 1fr}
- #app [id^=modal-] .wood-panel{max-width:640px}
- #app #tour-body img{float:left;width:105px;height:105px;margin:0 12px 6px 0}
-}
-@media(max-height:365px){#app aside .nav-btn svg{display:none}#app .nav-btn{font-size:12px}}
-
-
-
-#app [id^=modal-]>.wood-panel{flex:none;height:auto;max-height:none;overflow:visible}
-#app #pair-options button{padding:9px}
-#app .guide-tabs button.text-white{background:#145d56}
-#app .lesson-pages>.wood-panel{min-width:0}
-#app .lesson-screen .wood-panel .space-y-1\.5{padding-block:4px}
-#app .lesson-screen .lesson-pages>div:not(.page-bar){padding:9px}
-#app .lesson-screen .lesson-pages h2{margin-bottom:9px}
-#app .lesson-screen .lesson-pages .page-bar{margin-bottom:6px}
-#app .lesson-screen .lesson-pages .space-y-1\.5>div{margin-top:4px}
-#app .translator .page-bar{gap:6px;margin:0 0 5px}
-#app .translator .page-bar button{min-height:31px}
-#app .translator .calc-wrap>div:last-child>.wood-panel{margin-top:0}
-#app .translator .inline-block{max-width:100%}
-#app .translator .pv-word{overflow-wrap:anywhere}
-#app .word-game.finished #shop-tray,#app .word-game.finished .tile-bank{display:none}
-#app .word-game.finished #btn-shop-clear{visibility:hidden}
-#app #rc-tray{min-height:78px}
-#app [data-rc-rem]{padding:4px 6px}
-#app .receipt-screen .segments b{display:flex;justify-content:space-between;gap:5px;white-space:nowrap}
-#app .receipt-screen .segments i{font-size:12px;font-style:normal;color:#77521a}
-#app .receipt-screen .segments .passed i{color:#116249}
-#app .history .turns{gap:8px}
-#app .history .turns button{font-size:16px}
-#app .history .turns b{font-size:11px}
-#app #settings-modal-body>.page-bar{margin-top:0}
-@media(max-height:760px){
- #app #rc-tray{min-height:72px}
- #app .lesson-pages .wood-panel>div>div>div.flex>button{padding:2px 6px;min-height:27px}
- #app .lesson-screen .lesson-pages>div:not(.page-bar){padding:6px}
- #app .lesson-screen .lesson-pages .space-y-1\.5>div{margin-top:2px}
- #app #pair-options{gap:5px}
- #app .word-game .word-tile{min-height:38px}
- #app .word-game #shop-tray{min-height:67px}
- #app .word-game [data-remove-picked]{padding:3px 6px}
- #app .word-game #btn-shop-check,#app .word-game #btn-shop-clear{padding-block:7px}
- #app .history>div:not(.turns){padding-block:3px}
- #app .history .turns{position:relative}
- #app [data-view=safe] .history+div{padding-block:3px}
- #app .guide-tabs{margin-bottom:5px}
-}
-@media(max-height:630px){
- #app .lesson-screen>.space-y-3>.wood-panel{padding:2px}
- #app .lesson-screen>.space-y-3>.wood-panel>div{padding:4px}
- #app .lesson-screen .lesson-pages>div:not(.page-bar){padding:5px}
- #app #settings-modal-body label,#app #settings-modal-body .p-3{padding:6px}
- #app #main-content .word-game .wood-panel{padding:4px}
- #app .rc-hero img{width:40px!important;height:40px!important}
- #app .rc-number{flex-direction:row;justify-content:space-around}
- #app .rc-number strong{font-size:20px}
- #app .segments>div{padding:4px}
- #app .segments b{font-size:13px}
- #app .rc-grid button{min-height:40px}
- #app .receipt-screen #btn-rc-check,#app .receipt-screen #btn-rc-clear{padding:7px 0}
- #app .ticket{padding:7px}
- #app .price-top button{min-height:33px}
- #app .ticket h1{font-size:21px}
- #app .prices .choices button{padding:9px 4px}
- #app .word-game .word-tile{min-height:34px;padding:4px 2px}
- #app .word-game .wood-panel .speech-bubble{font-size:12px;min-height:27px}
- #app .word-game .wood-panel img{display:none}
- #app [data-view=safe] .wood-panel{padding:4px}
- #app [data-view=safe] .wood-panel img{display:none}
- #app [data-view=safe] .history{gap:2px}
- #app [data-view=safe] [data-sf-key]{min-height:34px;padding:2px}
- #app [data-view=dalapay] .wood-panel{padding:4px}
- #app [data-view=dalapay] .wood-panel img{width:39px;height:39px}
-}
-@media(orientation:landscape) and (max-height:580px){
- #app [data-view=safe]>div{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
- #app [data-view=safe]>div>*{grid-column:1;margin:0}
- #app [data-view=safe]>div>div:first-child{grid-column:1/-1}
- #app [data-view=safe]>div>.history+div{grid-column:2;grid-row:2}
- #app [data-view=safe]>div>div.grid:last-child{grid-column:2;grid-row:3/6}
- #app .calc-wrap .wood-panel{padding:5px}
- #app .lesson-screen>div:nth-child(2){grid-template-columns:32% 1fr}
- #app .lesson-screen>div:nth-child(2)>.wood-panel{align-self:start}
- #app .lesson-screen>div:nth-child(2)>.wood-panel .flex{flex-wrap:wrap}
+ #app aside{display:flex;width:90px;padding:96px 4px 5px;gap:2px}
+ #app aside .nav-btn{padding:2px;min-height:0;flex:1;font-size:11px}
+ #app aside .nav-btn svg{height:22px;width:22px}
+ #main-content{padding:6px 9px 9px}
+ #app .location{padding:4px 7px}
+ #app .location p{margin:1px 0}
+ #app .location h2{font-size:15px}
+ #app .hub .market-title{flex-wrap:wrap}
+ #app .hub .market-hero h1{font-size:21px}
+ #app .market-hero button{padding:0 10px}
+ #app .hub .review{padding-inline:7px;font-size:13px}
+ #app :is(.safe-game,.receipt-screen) .question{flex-direction:column;align-items:stretch;justify-content:center}
+ #app .question img{margin-inline:auto}
+ #app .receipt-screen .question img,#app .safe-game .question img{display:none}
+ #app .receipt-screen .question .flex-1,#app .safe-game .question .flex-1{flex:none}
+ #app :is(#rc-tray,#shop-tray){min-height:45px;gap:3px;padding:4px}
+ #app :is([data-remove-picked],[data-rc-rem]){min-height:28px;font-size:12px;padding:2px 4px}
+ #app .rc-instruction{font-size:12px}
+ #app .trainer .word-tile{font-size:15px}
+ #app .trainer .keypad button{font-size:19px}
+ #app .trainer .keypad [data-sf-key=ok]{font-size:14px}
+ #app .phone-game .question img{display:none}
+ #app .phone-game #dp-card .font-mono{font-size:16px;padding-inline:5px}
+ #app .phone-game #dp-card .flex-wrap{gap:4px}
+ #app .word-game .game-body>div:first-child{display:contents}
+ #app .word-game .game-body>div:last-child{display:contents}
+ #app .word-game .question{grid-column:1;grid-row:1}
+ #app .word-game .game-body>div:first-child>div:last-child{grid-column:1;grid-row:2}
+ #app .word-game #shop-tray{grid-column:1;grid-row:3}
+ #app .word-game :is(.answer-card,.tile-bank){grid-column:2;grid-row:1/3;align-self:end}
+ #app .word-game .answer-actions{grid-column:2;grid-row:3;align-self:start}
+ #app .word-game .game-body .question{flex-direction:row;align-items:center}
+ #app .word-game .game-body{grid-template-rows:1fr auto auto}
+ #app .word-game .question img{display:none}
+ #app .word-game #shop-tray{min-height:70px}
+ #app .question .rc-number strong{font-size:25px}
+ #app .trainer .question .font-black{font-size:15px}
+ #app .trainer .answer-actions button{font-size:14px}
+ #app .game-body .phone-entry{padding:0}
+ #app .trainer .question .speech-bubble{font-size:14px}
+ #app .game-body .phone-entry input{padding:4px}
+ #app .receipt-screen .segments b{flex-wrap:wrap}
+ #app .prices{grid-template-rows:auto auto 1fr auto}
+ #app .prices .ticket h1{font-size:19px;margin:0}
+ #app .prices .ticket button{padding-inline:6px}
+ #app .prices .summary{font-size:12px;padding:2px 5px}
+ #app .prices .explain{padding:4px}
+ #app .calc-wrap #inp-guide{height:40px;font-size:20px}
+ #app .calc-wrap .year-tip{font-size:12px;padding:5px}
+ #app .calc-wrap>div:last-child>.wood-panel>div:last-child{font-size:16px}
+ #app .lesson-screen .lesson-pages :is(h2,h3){font-size:14px;margin-bottom:2px}
+ #app .lesson-screen .lesson-pages p{font-size:13px;line-height:1.22}
+ #app .lesson-screen .lesson-pages :is(.pt-1>div,h3){margin-top:2px;padding:3px}
+ #app .lesson-screen .lesson-pages .pt-1 .justify-end{margin-top:3px}
+ #app .lesson-screen .lesson-pages>.wood-panel{gap:2px}
+ #app .lesson-screen .lesson-pages .pt-1 span{font-size:13px}
+ #app .lesson-screen .lesson-pages [data-ex-c]{min-height:30px}
+ #app .lesson-screen>div:nth-child(2)>.wood-panel>div>div{flex-wrap:wrap;justify-content:center}
  #app .lesson-screen>div:nth-child(2)>.wood-panel .flex-1{flex-basis:100%}
- #app .lesson-screen .lesson-pages .space-y-1\.5>div{padding:2px}
- #app #settings-modal-body>div:nth-child(2){display:grid;grid-template-columns:1fr 1fr;gap:6px}
- #app #settings-modal-body>div:nth-child(2)>*{margin:0}
- #app .wood-panel .page-bar button{min-height:31px}
- #app .lesson-screen .lesson-pages .space-y-1\.5.pt-1{display:grid;grid-template-columns:1fr 1fr;gap:4px}
- #app .lesson-screen .lesson-pages .space-y-1\.5.pt-1 .flex{flex-wrap:wrap}
- #app .receipt-screen .rc-number{flex-direction:column}
- #app .receipt-screen .segments b{white-space:normal}
- #app .word-game .wood-panel img{display:none}
+ #app .shelf>.grid>div{display:grid;grid-template-columns:33% 1fr;grid-template-rows:1fr auto;gap:2px}
+ #app .shelf .trophy-icon{height:100%;grid-row:1/3;min-height:36px}
+ #app .shelf .text-xs{font-size:12px}
+ #app .shelf>.grid>div>:is(button,span){font-size:12px;min-height:32px}
+ #app [id^=modal-]>.wood-panel{max-width:720px;padding:9px}
+ #app [id^=modal-]>.wood-panel>div:first-child{margin-bottom:5px}
+ #app #pair-options{grid-template-columns:1fr 1fr;gap:5px}
+ #app #pair-options button{padding:4px 9px}
+ #app #tour-body img{float:left;width:110px;height:110px;margin:0 12px 6px 0}
+ #app #settings-modal-body>div:not(.page-bar){display:grid;grid-template-columns:1fr 1fr;align-content:start}
+ #app #settings-modal-body>.page-bar+div{grid-template-rows:auto auto auto}
+ #app #settings-modal-body>.page-bar+div>div{grid-row:1/2;grid-column:2;align-content:center}
+ #app #settings-modal-body>.page-bar+div>label:first-child{grid-row:1}
+ #app #settings-modal-body>.page-bar+div>label:nth-child(3){grid-column:1;grid-row:2}
+ #app #settings-modal-body>.page-bar+div>label:nth-child(4){grid-column:2;grid-row:2}
+ #app #settings-modal-body>.page-bar+div>:is(label,div){padding:5px}
+ #app #settings-modal-body>.page-bar+div>div>div:last-child{margin-top:4px}
+ #app #settings-modal-body>div:last-child .grid{grid-template-columns:1fr}
+ #app #settings-modal-body .coffee-card{grid-column:2;grid-row:1/3;gap:4px}
+ #app #settings-modal-body .coffee-title{font-size:17px}
+ #app #settings-modal-body .coffee-icon{width:23px;height:23px}
+ #app #settings-modal-body [class~="text-[11px]"]{line-height:1.12}
 }
-
-
-#app .word-tile:disabled{opacity:.37;box-shadow:none;filter:saturate(.5)}
-#app .receipt-screen .rc-grid [disabled]{transform:none}
-#app #rc-tray [data-rc-rem]{font-weight:650;min-height:27px}
-#app .nav-btn svg{flex-shrink:0}
-#app .lesson-screen .lesson-pages .space-y-1\.5.pt-1{display:block}
-#app .lesson-screen h2,#app .lesson-screen h3{line-height:1.25}
-#app .lesson-screen .lesson-pages p{font-size:13px;line-height:1.3}
-#app .lesson-screen .lesson-pages .wood-panel>div+div{margin-top:6px}
-#app .lesson-screen .lesson-pages .wood-panel>div>div>div.flex{flex-wrap:wrap}
-#app .lesson-screen .lesson-pages .wood-panel>div>div>div.flex>span:last-child{overflow-wrap:anywhere}
-#app .lesson-pages>div>div:first-child>div:first-child{display:flex}
-#app .meter{white-space:nowrap}
-#app .meter i{flex-shrink:1}
 @media(orientation:landscape) and (max-height:580px){
- #app aside{padding:102px 3px 3px}
- #app header>div{gap:2px}
- #app header{padding:4px}
- #app .receipt-screen .rc-grid button{min-height:37px}
- #app .receipt-screen .rc-hero img{display:none}
- #app .hub .market-hero{padding:9px}
- #app .hub .market-hero button{padding:4px 8px}
- #app .hub .market-hero h1{font-size:20px}
- #app .lesson-screen .lesson-pages p{font-size:12px}
- #app .lesson-screen .lesson-pages>div:not(.page-bar){padding:5px}
- #app .lesson-screen .lesson-pages .wood-panel>div+div{margin-top:2px}
- #app .lesson-screen .lesson-pages .page-bar button{min-height:30px}
+ #app .trainer .answer-card>div:not(.grid){font-size:17px;line-height:1.3}
+ #app .trainer .answer-actions button{font-size:14px}
+ #app .calc-wrap .inline-block{font-size:13px}
+ #app .lesson-screen .lesson-pages p{line-height:1.18}
+ #app .word-game .game-body .question>div{align-self:center}
+ #app .hub .market-hero{box-shadow:inset 0 0 0 400px #0c352f38;text-shadow:0 1px 2px #173c37}
 }
-
-/* Give the map and guide their available space on a phone. */
-@media(orientation:portrait) and (min-height:680px){
- #app #main-content[data-view=map] .hub{height:100%;display:flex;flex-direction:column;min-height:0}
- #app #main-content[data-view=map] .market-hero{flex:none;min-height:24%;padding:17px 20px}
- #app #main-content[data-view=map] .market-hero h1{font-size:27px}
- #app #main-content[data-view=map] .market-title{margin:11px 3px 9px}
- #app #main-content[data-view=map] .market-title h2{font-size:19px}
- #app #main-content[data-view=map] .locations{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));gap:10px}
- #app #main-content[data-view=map] .location{padding:9px 11px;gap:13px}
- #app #main-content[data-view=map] .location img{width:min(22vw,82px);height:min(22vw,82px)}
- #app #main-content[data-view=map] .location h2{font-size:18px}
- #app #main-content[data-view=map] .location p{font-size:13px;line-height:1.24}
- #app #main-content[data-view=map] .location .arrow{width:38px;height:38px;line-height:36px}
- #app #main-content[data-view=guide] .translator,#app #main-content[data-view=guide] .lesson-screen{height:100%;display:flex;flex-direction:column;min-height:0}
- #app #main-content[data-view=guide] .guide-tabs{flex:none;margin-bottom:9px}
- #app #main-content[data-view=guide] .guide-tabs button{min-height:46px;font-size:14px}
- #app #main-content[data-view=guide] .translator .calc-wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
- #app #main-content[data-view=guide] .translator .calc-wrap>div:first-child{flex:none;min-height:39%;display:flex;flex-direction:column;justify-content:space-around;padding:14px}
- #app #main-content[data-view=guide] .translator .calc-wrap h2{font-size:20px}
- #app #main-content[data-view=guide] .translator .calc-wrap>div:first-child p{font-size:13px}
- #app #main-content[data-view=guide] .translator [data-g-mode]{min-height:39px;font-size:13px}
- #app #main-content[data-view=guide] .translator #inp-guide{min-height:48px;font-size:22px}
- #app #main-content[data-view=guide] .translator [data-g-ex]{min-height:31px;font-size:13px}
- #app #main-content[data-view=guide] .translator .calc-wrap>div:last-child{flex:1;min-height:0;display:flex;flex-direction:column}
- #app #main-content[data-view=guide] .translator .calc-wrap>div:last-child>.wood-panel{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:15px}
- #app #main-content[data-view=guide] .translator .calc-wrap>div:last-child>.wood-panel .flex:first-child>span{font-size:14px}
- #app #main-content[data-view=guide] .translator .calc-wrap>div:last-child>.wood-panel>div:last-child{font-size:20px;line-height:1.35}
- #app #main-content[data-view=guide] .translator [data-g-speak]{min-height:34px;font-size:12px}
- #app #main-content[data-view=guide] .lesson-screen>div.space-y-3{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px}
- #app #main-content[data-view=guide] .lesson-screen>div.space-y-3>.wood-panel{flex:none;padding:9px}
- #app #main-content[data-view=guide] .lesson-screen .lesson-pages{flex:1;min-height:0;display:flex;flex-direction:column}
- #app #main-content[data-view=guide] .lesson-screen .lesson-pages>.wood-panel{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:12px}
- #app #main-content[data-view=guide] .lesson-screen .lesson-pages h2{font-size:17px}
- #app #main-content[data-view=guide] .lesson-screen .lesson-pages h3{font-size:19px}
- #app #main-content[data-view=guide] .lesson-screen .lesson-pages p{font-size:15px;line-height:1.38}
- #app #main-content[data-view=guide] .lesson-screen .lesson-pages [class~="space-y-1.5"]>div{padding:7px}
- #app #main-content[data-view=guide] .lesson-screen .lesson-pages [class~="space-y-1.5"] span{font-size:14px}
- #app #main-content[data-view=guide] .lesson-screen .lesson-pages [data-ex-c]{min-height:34px;font-size:12px}
-}
-
-/* Illustrated tabs echo the game's wood, mint and gold palette. */
-#app nav{background:#fff9ec;border-top:3px solid #d7aa60;box-shadow:0 -3px 12px #65451d15}
-#app nav .nav-btn{min-height:56px;gap:2px;border:1px solid transparent;border-radius:14px;color:#315651;font-size:11px;font-weight:900;line-height:1.05}
-#app nav .nav-btn svg{width:32px;height:32px;filter:drop-shadow(0 2px 1px #40251035)}
-#app nav .nav-btn.active,#app nav .nav-btn[aria-current=page]{background:linear-gradient(#dff5e9,#bee8d6);border-color:#8fc3a8;box-shadow:0 3px 0 #83baa0;color:#104e46}
-#app nav .nav-btn:active{box-shadow:none}
-@media(orientation:portrait) and (max-height:679px){#app nav .nav-btn{min-height:46px}#app nav .nav-btn svg{width:25px;height:25px}}
-
-/* Clear states and a restrained illustrated palette. */
-#app{background:#f7f3e9;color:#203e3b}
-#app .wood-panel:not(.shelf):not(.bg-gradient-to-r):not(.bg-gradient-to-br){background:#fffdf8;border-color:#d5bc91;box-shadow:0 3px 0 #d9c49e,0 8px 18px #5c3b1812}
-#app .btn-wood{background:linear-gradient(#fffdf7,#f4e8d1);border-color:#c8a573;box-shadow:0 3px #b99765;color:#3d2b1c}
-#app .btn-gold{background:linear-gradient(#ffe38e,#f2b741);border:1px solid #bd862b;box-shadow:0 3px #aa7026;color:#392710}
-#app .btn-green{background:linear-gradient(#208676,#0d675f);border:1px solid #0d594f;box-shadow:0 3px #07493f;color:#fff}
-#app .btn-green:disabled{opacity:1;background:#dce9e2;border-color:#a4c5b5;box-shadow:0 3px #b5cfc2;color:#355e55;cursor:not-allowed}
-#app .btn-wood:disabled{opacity:1;background:#f0ece3;border-color:#d5c5aa;box-shadow:0 3px #dbcfba;color:#70624c;cursor:not-allowed}
-#app .btn-terracotta{background:linear-gradient(#c95a3f,#a83925);border:1px solid #8f301d;box-shadow:0 3px #792818;color:#fff}
-#app .word-tile{border-radius:15px;box-shadow:0 3px 0 #794a2733}
-#app #btn-pace-slow,#app #btn-pace-fast{min-height:38px;background:#fffdf6;border-color:#b99868;color:#4c321c;box-shadow:0 2px #d8c7aa}
-#app #btn-pace-slow.text-white{background:#115e54;border-color:#0d5149;color:#fff;box-shadow:0 2px #083f39}
-#app #btn-pace-fast.text-white{background:#ad432b;border-color:#923921;color:#fff;box-shadow:0 2px #76301e}
-#app #settings-modal-body>.page-bar button:last-child:not([aria-pressed="true"]){position:relative;animation:about-invite 2.2s ease-in-out infinite;color:#155b52}
-@keyframes about-invite{0%,100%{background:#e4eee6;box-shadow:0 0 0 0 #e2b85b00}50%{background:#fff0bd;box-shadow:0 0 0 4px #e2b85b88}}
-@media(prefers-reduced-motion:reduce){#app #settings-modal-body>.page-bar button:last-child:not([aria-pressed="true"]){animation:none;background:#fff0bd;box-shadow:inset 0 0 0 2px #d7a947}}
-
-@media(orientation:portrait) and (min-height:680px){
- #app #main-content[data-view=shop_game] .word-game,#app #main-content[data-view=receipt] .receipt-screen,#app #main-content[data-view=dalapay]>div,#app #main-content[data-view=safe]>div{height:100%;min-height:0;display:flex;flex-direction:column}
- #app #main-content[data-view=shop_game] .word-game>div:nth-child(2),#app #main-content[data-view=dalapay]>div>div:nth-child(2){flex:1;min-height:0;display:flex;flex-direction:column}
- #app #main-content[data-view=shop_game] .word-game>div:nth-child(2)>div:last-child,#app #main-content[data-view=dalapay]>div>div:nth-child(2)>div:last-child{flex:1;min-height:0;display:flex;flex-direction:column}
- #app #main-content[data-view=shop_game] #shop-tray,#app #main-content[data-view=receipt] #rc-tray{min-height:96px;padding:12px;align-content:center}
- #app #main-content[data-view=shop_game] .tile-bank,#app #main-content[data-view=receipt] .rc-grid{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);align-content:stretch;gap:10px}
- #app #main-content[data-view=shop_game] .word-tile,#app #main-content[data-view=receipt] .word-tile{min-height:48px;font-size:17px;padding:8px}
- #app #main-content[data-view=shop_game] .word-game>div:nth-child(2)>div:last-child>.grid:last-child button,#app #main-content[data-view=receipt] .receipt-screen>.grid:last-child button{min-height:48px;font-size:15px}
- #app #main-content[data-view=dalapay] [data-dp-key],#app #main-content[data-view=safe] [data-sf-key],#app #main-content[data-view=receipt] [data-pos-key]{min-height:48px;font-size:19px}
- #app #main-content[data-view=dalapay] [data-dp-key],#app #main-content[data-view=safe] [data-sf-key]{padding:8px}
- #app #main-content[data-view=dalapay] .grid:has(>[data-dp-key]),#app #main-content[data-view=safe] .grid:has(>[data-sf-key]),#app #main-content[data-view=receipt] .grid:has(>[data-pos-key]){flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
- #app #main-content[data-view=safe] .history{flex:none}
- #app #main-content[data-view=safe] .history+div{margin-top:auto}
-}
+/* Keep the active input and its result or submit button above the IME. */
+#app[data-editing] :is(header,nav,aside,.ornament-bar,.guide-tabs,.game-body .keypad,.year-tip,.trainer>div:first-child),
+#app[data-editing] .calc-wrap>div:first-child>div{display:none}
+#app[data-editing] .calc-wrap,#app[data-editing] .game-body{display:flex;flex-direction:column}
+#app[data-editing] .calc-wrap>div:first-child{padding:5px;flex:none}
+#app[data-editing] .phone-entry{padding:6px}
+#app[data-editing] .phone-game .game-body{justify-content:center}
+#app[data-editing] .phone-game .game-body>div:first-child{flex:none}
+#app[data-editing] .phone-game #dp-card{display:none}
+#app[data-editing] #inp-custom-phone{font-size:16px}

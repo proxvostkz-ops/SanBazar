@@ -3,11 +3,6 @@ package kz.sanbazar.app
 import android.app.Activity
 import android.os.Handler
 import android.os.Looper
-import android.view.Gravity
-import android.view.View
-import android.widget.FrameLayout
-import android.widget.TextView
-import androidx.core.content.ContextCompat
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
@@ -19,29 +14,18 @@ import com.google.android.ump.UserMessagingPlatform
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** One opportunity per cold process launch. No retry, resume or navigation ads. */
-class LaunchAd(private val owner: Activity, private val root: FrameLayout) {
+class LaunchAd(private val owner: Activity, private var onFinished: (() -> Unit)?) {
     companion object { private val attempted = AtomicBoolean(false) }
     private val main = Handler(Looper.getMainLooper())
     private var loading = false
     private var showing = false
-    private var cover: View? = null
     private val timeout = Runnable { finish() }
 
     fun start() {
-        if (!attempted.compareAndSet(false,true)) return
+        if (!attempted.compareAndSet(false,true)) return finish()
         val unit = owner.getString(R.string.open_unit)
-        if (unit.isBlank()) return
+        if (unit.isBlank()) return finish()
         loading = true
-        cover = TextView(owner).apply {
-            text = "SanBazar"
-            textSize = 26f
-            gravity = Gravity.CENTER
-            setTextColor(0xff11584f.toInt())
-            setBackgroundColor(ContextCompat.getColor(owner,R.color.cream_bg))
-            isClickable = true
-            setCompoundDrawablesWithIntrinsicBounds(0,R.mipmap.ic_launcher,0,0)
-            root.addView(this, FrameLayout.LayoutParams(-1,-1))
-        }
         main.postDelayed(timeout, 2500)
         val consent = UserMessagingPlatform.getConsentInformation(owner)
         consent.requestConsentInfoUpdate(owner, ConsentRequestParameters.Builder().build(), {
@@ -85,7 +69,7 @@ class LaunchAd(private val owner: Activity, private val root: FrameLayout) {
         main.removeCallbacks(timeout)
         loading = false
         showing = false
-        cover?.let { root.removeView(it) }
-        cover = null
+        onFinished?.invoke()
+        onFinished = null
     }
 }

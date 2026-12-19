@@ -7,10 +7,13 @@ function splitAmount(n,language){
   }
   return blocks;
 }
+function emptySlots(game){
+  return '<div class="slots" aria-hidden="true">'+game.targetParts.map(()=>'<i></i>').join('')+'</div>';
+}
 function rcPrompt(){
   const n=receiptState.step===1?receiptState.triad1*1000:receiptState.triad2;
   const action={ru:'Соберите по порядку',kk:'Ретімен құраңыз',en:'Build in order'}[state.uiLang];
-  return action+' · '+formatTenge(n)+' · '+receiptState.picked.length+'/'+receiptState.targetParts.length;
+  return action+' · '+formatTenge(n);
 }
 function trimAnswer(game){
   const i=game.picked.findIndex((x,i)=>game.targetParts[i]?.text!==x.text);
@@ -49,24 +52,26 @@ function pages(host,names){
 }
 function updateHistory(){
   const history=document.querySelector('.history');
-  if(!history || history.querySelector('.turns') || safeState.history.length<=2)return;
-  const bar=document.createElement('div');
-  bar.className='turns';
-  const count=Math.ceil(safeState.history.length/2);
-  bar.innerHTML='<button>‹</button><b>'+(historyPage+1)+' / '+count+'</b><button>›</button>';
-  bar.firstChild.disabled=!historyPage;
-  bar.lastChild.disabled=historyPage===count-1;
-  bar.firstChild.onclick=()=>{historyPage--;renderSafeGame()};
-  bar.lastChild.onclick=()=>{historyPage++;renderSafeGame()};
-  history.prepend(bar);
+  if(!history || history.querySelector('.history-turn') || safeState.history.length<=1)return;
+  const newer=document.createElement('button'),older=document.createElement('button');
+  newer.className=older.className='history-turn';
+  newer.textContent='‹';older.textContent='›';
+  newer.disabled=!historyPage;
+  older.disabled=historyPage===safeState.history.length-1;
+  newer.ariaLabel={ru:'Новее',kk:'Жаңасы',en:'Newer'}[state.uiLang];
+  older.ariaLabel={ru:'Раньше',kk:'Бұрынғысы',en:'Older'}[state.uiLang];
+  newer.onclick=()=>{historyPage--;renderSafeGame()};
+  older.onclick=()=>{historyPage++;renderSafeGame()};
+  history.prepend(newer);
+  history.append(older);
 }
 // Measure the actual WebView after Android insets, text wrapping and keyboard changes.
 function fitPanel(host,child,padding){
   if(!child || !host.clientHeight)return;
   const space=Math.max(1,host.clientHeight-padding);
-  child.style.zoom='1';
+  if(child.style.zoom)child.style.removeProperty('zoom');
   const height=child.getBoundingClientRect().height;
-  if(height>space){
+  if(height>space+1){
     let scale=Math.max(.45,Math.min(1,(space-2)/height));
     for(let i=0;i<5;i++){
       child.style.zoom=scale.toFixed(4);
@@ -79,10 +84,16 @@ function fitPanel(host,child,padding){
 }
 function layoutScreen(){
   const main=document.getElementById('main-content');
-  main.dataset.view=currentView;
+  const app=document.getElementById('app');
+  const visible=Math.round(window.visualViewport?.height||innerHeight);
+  const editing=visible<490 && (visible<innerHeight-90 || innerWidth<540 || visible<250)
+    && document.activeElement.matches('#inp-guide,#inp-custom-phone,#btn-set-custom-phone');
+  app.toggleAttribute('data-editing',editing);
+  app.style.height=editing?visible+'px':'';
+  if(main.dataset.view!==currentView)main.dataset.view=currentView;
   updateHistory();
   const style=getComputedStyle(main);
-  fitPanel(main,main.firstElementChild,parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)+5);
+  fitPanel(main,main.firstElementChild,parseFloat(style.paddingTop)+parseFloat(style.paddingBottom));
   for(const modal of document.querySelectorAll('[id^=modal-]:not(.hidden)'))fitPanel(modal,modal.firstElementChild,24);
 }
 document.addEventListener('DOMContentLoaded',()=>{
@@ -91,6 +102,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   for(const modal of document.querySelectorAll('[id^=modal-]'))observer.observe(modal,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
   new ResizeObserver(layoutScreen).observe(document.getElementById('main-content'));
   window.addEventListener('resize',layoutScreen);
+  window.visualViewport?.addEventListener('resize',layoutScreen);
+  document.addEventListener('focusin',layoutScreen);
+  document.addEventListener('focusout',()=>requestAnimationFrame(layoutScreen));
   document.fonts?.ready.then(layoutScreen);
   document.addEventListener('load',layoutScreen,true);
   layoutScreen();

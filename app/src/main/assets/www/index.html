@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>SanBazar — Степная лавка числительных (KZ · RU · EN)</title>
   <style>
     /* Offline CSS Preflight & Compiled Utilities (Zero CDN dependency) */
@@ -107,9 +107,9 @@
     .focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}
     .focus\:ring-2:focus{box-shadow:0 0 0 2px var(--tw-ring-color,rgba(245,183,59,0.6))}
     .focus\:ring-\[\#F5B73B\]:focus{--tw-ring-color:#F5B73B}
-    .font-black{font-weight:900}
+    .font-black{font-weight:750}
     .font-bold{font-weight:700}
-    .font-extrabold{font-weight:800}
+    .font-extrabold{font-weight:700}
     .font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
     .from-\[\#3B2314\]\/85{--tw-from:rgba(59,35,20,0.85)}
     .from-\[\#6E4122\]{--tw-from:#6E4122}
@@ -422,135 +422,6 @@
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* Tactile cartoon buttons */
-    .btn-wood {
-      background: linear-gradient(180deg, #FBE3BA 0%, #ECC386 100%);
-      border: 2px solid #8A5328;
-      box-shadow: 0 4px 0 #8A5328;
-      color: #3B2314;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
-    }
-    .btn-wood:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #8A5328;
-    }
-    .btn-wood:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
-
-    .btn-green {
-      background: linear-gradient(180deg, #58CE6E 0%, #34A54C 100%);
-      border: 2px solid #216E32;
-      box-shadow: 0 4px 0 #216E32;
-      color: #FFFFFF;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-    .btn-green:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #216E32;
-    }
-    .btn-green:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-gold {
-      background: linear-gradient(180deg, #FFD666 0%, #F0A929 100%);
-      border: 2px solid #9A610C;
-      box-shadow: 0 4px 0 #9A610C;
-      color: #3B2314;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-    .btn-gold:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #9A610C;
-    }
-
-    .btn-terracotta {
-      background: linear-gradient(180deg, #EE7B54 0%, #D15331 100%);
-      border: 2px solid #8A2E17;
-      box-shadow: 0 4px 0 #8A2E17;
-      color: #FFFFFF;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-    .btn-terracotta:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #8A2E17;
-    }
-
-    /* Word tile safety: guaranteed fit, zero overflow */
-    .word-tile {
-      min-width: 0;
-      width: 100%;
-      min-height: 52px;
-      padding: 8px 10px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-weight: 900;
-      font-size: clamp(14.5px, 4vw, 17.5px);
-      line-height: 1.2;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-      overflow: hidden;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .tile-blue {
-      background: linear-gradient(180deg, #DDF2FF 0%, #B4E0FC 100%);
-      border: 2px solid #3578A6;
-      box-shadow: 0 4px 0 #3578A6;
-      color: #164466;
-    }
-    .tile-mint {
-      background: linear-gradient(180deg, #D9F7E4 0%, #ACECC4 100%);
-      border: 2px solid #2A7D4A;
-      box-shadow: 0 4px 0 #2A7D4A;
-      color: #144A29;
-    }
-    .tile-amber {
-      background: linear-gradient(180deg, #FFF0C2 0%, #FCD97E 100%);
-      border: 2px solid #A87014;
-      box-shadow: 0 4px 0 #A87014;
-      color: #543504;
-    }
-    .tile-coral {
-      background: linear-gradient(180deg, #FFE2D6 0%, #FBC2AD 100%);
-      border: 2px solid #B04A2B;
-      box-shadow: 0 4px 0 #B04A2B;
-      color: #5E210E;
-    }
-    .tile-lavender {
-      background: linear-gradient(180deg, #EFE2FF 0%, #D9BFFC 100%);
-      border: 2px solid #6F45A3;
-      box-shadow: 0 4px 0 #6F45A3;
-      color: #391D5C;
-    }
-    .word-tile:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
-    }
-
-    .wood-panel {
-      background: #FFFDF8;
-      border: 2px solid #D9B98C;
-      border-radius: 18px;
-      box-shadow: 0 3px 0 #E5CDA8;
-    }
-
-    .speech-bubble {
-      position: relative;
-      background: #FFFFFF;
-      border: 2.5px solid #8A5328;
-      border-radius: 18px;
-      box-shadow: 0 4px 0 rgba(138, 83, 40, 0.16);
-    }
-
     /* Color-coded place value highlights */
     .pv-word { display: inline-block; margin-right: 0.32em; }
     .pv-word:last-child { margin-right: 0; }
@@ -634,12 +505,12 @@
   <div id="app" class="app-shell">
     <div class="ornament-bar shrink-0"></div>
 
-    <!-- TOP HUD (spacious 3-part layout: Pair | Streak+Coins | Gemini Profile) -->
+    <!-- Language pair and progress -->
     <header class="shrink-0 z-30 bg-[#FFF7E8] border-b-2 border-[#E4C99E] px-3 md:px-5 py-2.5 safe-top">
       <div class="flex items-center justify-between gap-2 md:gap-4">
         <div class="flex items-center gap-2.5 shrink-0">
           <span class="hidden md:inline-flex items-center gap-1.5 font-black text-base text-[#5C3419]">
-            <span>⛺</span><span>SanBazar</span>
+            <span>SanBazar</span>
           </span>
           <!-- Larger Language Pair Switcher -->
           <button id="btn-lang-pair" type="button"
@@ -653,12 +524,12 @@
         <!-- Larger Unified Stats Capsule: Streak | Coins -->
         <div class="flex items-center bg-[#FFF2D4] border-2 border-[#DFB35C] rounded-full px-3 md:px-4 py-1.5 gap-2.5 shadow-inner shrink-0">
           <div class="flex items-center gap-1 text-sm font-black text-[#A35208]">
-            <span>🔥</span>
+            <svg viewBox="0 0 24 24" class="hud-icon" aria-hidden="true"><path d="M12 2c1 5-5 7-4 11q-2-1-2-4c-6 8 0 13 6 13 9 0 11-10 5-15q0 3-2 4c1-4-1-7-3-9Z" stroke="#bb480d" stroke-width="1.5" fill="#ff8b32"/><path d="M12 12c0 3-4 4-3 7q3 4 6 0c1-3-1-5-3-7Z" fill="#ffe896"/></svg>
             <span id="hud-streak">1</span>
           </div>
           <span class="w-[1.5px] h-4 bg-[#DFB35C]/75"></span>
           <div class="flex items-center gap-1 text-sm font-black text-[#7A5104]">
-            <span>🪙</span>
+            <svg viewBox="0 0 24 24" class="hud-icon" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffcb51" stroke="#be7513" stroke-width="1.5"/><circle cx="12" cy="12" r="7.5" fill="#ffd875" stroke="#ffefaa" stroke-width="1.4"/><path d="M8 9h8m-8 3h8m-4 0v5" fill="none" stroke="#955716" stroke-linecap="round" stroke-width="1.9"/></svg>
             <span id="hud-coins">0</span>
           </div>
         </div>
@@ -1113,11 +984,11 @@
         range_100: '1–99',
         range_999: '100–999',
         range_years: 'Годы',
-        shop_prompt: 'Собери это число на языке:',
-        shop_slot_empty: 'Нажимай на плитки снизу, чтобы собрать число',
+        shop_prompt: 'Язык ответа ·',
+        shop_slot_empty: 'Соберите число из плиток',
         phone_title: 'ДалаПей — Перевод по номеру',
-        phone_dictates: 'Сайгак диктует блок:',
-        phone_your_num: 'Тренировать свой номер',
+        phone_dictates: 'Диктовка ·',
+        phone_your_num: 'Свой номер',
         phone_your_placeholder: '7777777777',
         phone_apply: 'Задать',
         phone_done: 'Перевод отправлен! Номер набран без ошибок.',
@@ -1135,12 +1006,12 @@
         safe_lose: 'Замок заклинило! Было число:',
         safe_new: 'Новый сейф',
         safe_unlock: 'Открыть',
-        guide_title: 'Живая шпаргалка числительных',
+        guide_title: 'Числа прописью',
         guide_tab_calc: 'Переводчик',
-        guide_listen_lesson: 'Прослушать урок голосом',
+        guide_listen_lesson: 'Аудиоурок',
         digits_label: 'цифр',
         phone_10_digits: 'Введи 10 цифр: 7777777777',
-        guide_desc: 'Введи любое число, год или номер телефона — сразу увидишь разбор на 3 языках.',
+        guide_desc: 'Введите число или выберите пример.',
         guide_mode_num: 'Число / Теңге',
         guide_mode_year: 'Год',
         guide_mode_phone: 'Телефон',
@@ -1194,7 +1065,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 1.2.5 · Алматы, Казахстан',
+        set_version: 'Версия 1.2.6 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1246,11 +1117,11 @@
         range_100: '1–99',
         range_999: '100–999',
         range_years: 'Жылдар',
-        shop_prompt: 'Мына санды құрастыр:',
-        shop_slot_empty: 'Санды құрастыру үшін төмендегі тақтайшаларды бас',
+        shop_prompt: 'Жауап тілі ·',
+        shop_slot_empty: 'Санды тақтайшалардан құраңыз',
         phone_title: 'ДалаПей — Нөмір арқылы аударым',
-        phone_dictates: 'Ақбөкен айтқан бөлік:',
-        phone_your_num: 'Өз нөмірімді жаттықтыру',
+        phone_dictates: 'Диктант ·',
+        phone_your_num: 'Өз нөмірім',
         phone_your_placeholder: '7777777777',
         phone_apply: 'Қою',
         phone_done: 'Аударым жіберілді! Нөмір қатесіз терілді.',
@@ -1270,10 +1141,10 @@
         safe_unlock: 'Ашу',
         guide_title: 'Сан есімдер анықтамалығы',
         guide_tab_calc: 'Аудармашы',
-        guide_listen_lesson: 'Сабақты дауыспен тыңдау',
+        guide_listen_lesson: 'Аудиосабақ',
         digits_label: 'цифр',
         phone_10_digits: '10 цифр енгіз: 7777777777',
-        guide_desc: 'Кез келген санды, жылды немесе телефон нөмірін енгіз — 3 тілде бірден көр.',
+        guide_desc: 'Сан енгізіңіз немесе мысалды таңдаңыз.',
         guide_mode_num: 'Сан / Теңге',
         guide_mode_year: 'Жыл',
         guide_mode_phone: 'Телефон',
@@ -1327,7 +1198,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '1.2.5 нұсқасы · Алматы, Қазақстан',
+        set_version: '1.2.6 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1379,11 +1250,11 @@
         range_100: '1–99',
         range_999: '100–999',
         range_years: 'Years',
-        shop_prompt: 'Build this number in:',
-        shop_slot_empty: 'Tap the tiles below to assemble the number',
+        shop_prompt: 'Answer in',
+        shop_slot_empty: 'Build the number with the tiles',
         phone_title: 'DalaPay — Phone Transfer',
-        phone_dictates: 'Saiga dictates block:',
-        phone_your_num: 'Practice your own number',
+        phone_dictates: 'Dictation ·',
+        phone_your_num: 'Your phone number',
         phone_your_placeholder: '7777777777',
         phone_apply: 'Set',
         phone_done: 'Transfer sent! Number dialed with zero errors.',
@@ -1403,10 +1274,10 @@
         safe_unlock: 'Unlock',
         guide_title: 'Live Numeral Guide',
         guide_tab_calc: 'Translator',
-        guide_listen_lesson: 'Listen to lesson aloud',
+        guide_listen_lesson: 'Audio lesson',
         digits_label: 'digits',
         phone_10_digits: 'Enter 10 digits: 7777777777',
-        guide_desc: 'Type any number, year, or phone to see instant 3-language breakdown.',
+        guide_desc: 'Enter a number or select an example.',
         guide_mode_num: 'Number / ₸',
         guide_mode_year: 'Year',
         guide_mode_phone: 'Phone',
@@ -1460,7 +1331,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 1.2.5 · Almaty, Kazakhstan',
+        set_version: 'Version 1.2.6 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -1900,7 +1771,7 @@
       const timeEl = document.getElementById('lp-time');
       if (!btnPlay || !seek || !timeEl) return;
       const playing = lectureAudio && !lectureAudio.paused && !lectureAudio.ended;
-      btnPlay.textContent = playing ? '⏸️' : '▶️';
+      btnPlay.dataset.playing = String(!!playing);
       const cur = lectureAudio ? (lectureAudio.currentTime || 0) : 0;
       const dur = lectureAudio && isFinite(lectureAudio.duration) ? lectureAudio.duration : 0;
       seek.max = dur > 0 ? String(Math.floor(dur * 10)) : '100';
@@ -2070,11 +1941,12 @@
 
     function renderHintButtonHTML(disabled = false) {
       const hasBulb = (state.hints || 0) > 0;
-      const label = hasBulb ? `💡 ${state.hints}` : `💡 ${HINT_COST_COINS}🪙`;
+      const label = hasBulb ? state.hints : `${HINT_COST_COINS}🪙`;
       return `
         <button id="btn-game-hint" type="button" ${disabled ? 'disabled' : ''}
           class="btn-gold rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0 flex items-center gap-1 ${idleHintGlowing && !disabled ? 'hint-pulse' : ''}"
           title="${t('hint_btn')}">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="hud-icon"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9Z" fill="#fff5bd" stroke="#77460e" stroke-width="1.8"/><path d="M9 20h6m-5 2h4" stroke-linecap="round" stroke-width="1.8" stroke="#77460e"/><path d="m9 8 3 3 3-3m-3 3v6" stroke="#e69a18" fill="none" stroke-width="1.7"/></svg>
           <span>${label}</span>
         </button>
       `;
@@ -2309,7 +2181,7 @@
       const tileColors = { th: 'tile-blue', hu: 'tile-mint', te: 'tile-amber', un: 'tile-coral' };
 
       container.innerHTML = `
-        <div class="space-y-2 word-game ${shopState.solved?'finished':''}">
+        <div class="trainer word-game ${shopState.solved?'finished':''}">
           <!-- Subheader -->
           <div class="shop-tools flex items-center justify-between gap-1.5">
             <button id="btn-back-map" type="button" class="btn-wood rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0">${t('back_map')}</button>
@@ -2326,10 +2198,10 @@
             </div>
           </div>
 
-          <div class="space-y-2 md:space-y-0 md:grid md:grid-cols-12 md:gap-5 md:items-start">
+          <div class="game-body">
             <div class="space-y-2 md:col-span-5">
               <!-- Marmot Scene + Speech Bubble -->
-              <div class="wood-panel p-2 flex md:flex-col items-center md:items-stretch gap-2.5">
+              <div class="question wood-panel flex items-center">
                 <img src="${ASSETS.marmot}" alt="Сурок" class="w-20 h-20 md:w-32 md:h-32 md:mx-auto rounded-2xl object-cover border-2 border-[#8A5328] shrink-0" />
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-1 mb-1">
@@ -2357,9 +2229,9 @@
 
             <div class="space-y-2 md:col-span-7">
               <!-- Assembly Tray -->
-              <div id="shop-tray" class="h-[88px]  rounded-2xl bg-[#F3E2C5] border-2 border-dashed border-[#B08350] p-2 flex flex-wrap content-start items-start gap-1.5">
+              <div id="shop-tray" class="assembly flex flex-wrap">
             ${shopState.picked.length === 0
-              ? `<span class="text-xs font-bold text-[#946B43] w-full text-center">${t('shop_slot_empty')}</span>`
+              ? `<span class="text-xs font-bold text-[#946B43] w-full text-center">${t('shop_slot_empty')}</span>${emptySlots(shopState)}`
               : shopState.picked.map((item, idx) => `
                   <button data-remove-picked="${idx}" type="button"
                     class="px-2.5 py-1 rounded-xl bg-white border-2 border-[#8A5328] shadow-sm text-xs font-black text-[#3B2314] max-w-full break-words">
@@ -2369,7 +2241,7 @@
             }
           </div>
 
-          <div class="tile-bank grid grid-cols-2 gap-2">
+          <div class="tile-bank grid">
             ${shopState.options.map(opt => {
               const used = shopState.picked.some(p => p.id === opt.id);
               const eliminated = (shopState.eliminatedIds || []).includes(opt.id);
@@ -2385,7 +2257,7 @@
           </div>
 
               ${shopState.solved ? `
-                <div class="wood-panel p-2.5 bg-[#EBFBF0] border-[#38A852] space-y-2">
+                <div class="answer-card wood-panel">
                   <div class="text-xs font-black text-[#1E7A38] text-center break-words">
                     ✓ ${(s => s.charAt(0).toUpperCase() + s.slice(1))(shopState.targetParts.map(p => p.text).join(' '))}
                   </div>
@@ -2396,7 +2268,7 @@
                 </div>
               ` : ''}
               <!-- Action Buttons -->
-              <div class="grid grid-cols-3 gap-2 pt-1">
+              <div class="answer-actions grid grid-cols-3">
                 <button id="btn-shop-clear" type="button" class="btn-wood rounded-2xl py-3 text-xs sm:text-sm font-black">${t('clear')}</button>
                 ${shopState.solved
                   ? `<button id="btn-shop-next" type="button" ${isSpeakingAnswer ? 'disabled' : ''} class="col-span-2 btn-gold rounded-2xl py-3 text-sm font-black">${isSpeakingAnswer ? t('speaking_wait') : t('next')}</button>`
@@ -2576,7 +2448,7 @@
       const spokenPhrase = NumeralFormatter.formatPhoneBlock(activeBlock, dictLang);
 
       container.innerHTML = `
-        <div class="space-y-2 pop-in">
+        <div class="trainer phone-game ${dalaState.completed?'finished':''}">
           <div class="flex items-center justify-between gap-1.5">
             <button id="btn-dp-back" type="button" class="btn-wood rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0">${t('back_map')}</button>
             <div class="flex items-center gap-1.5">
@@ -2588,14 +2460,14 @@
             </div>
           </div>
 
-          <div class="space-y-2 md:space-y-0 md:grid md:grid-cols-12 md:gap-5 md:items-start">
+          <div class="game-body">
             <div class="space-y-2 md:col-span-6">
               <!-- Saiga + Speech Bubble -->
-              <div class="wood-panel p-2 flex items-center gap-2.5">
+              <div class="question wood-panel flex items-center">
             <img src="${ASSETS.saiga}" alt="Сайгак" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#8A5328] shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[11px] font-extrabold text-[#8A5328]">${t('phone_dictates')} (${LANG_NAMES[dictLang].code})</span>
+                <span class="text-[11px] font-extrabold text-[#8A5328]">${t('phone_dictates')} ${LANG_NAMES[dictLang].code}</span>
                 <div class="flex items-center gap-1">
                   <button id="btn-dp-speak-slow" type="button" class="px-2 py-0.5 rounded-full bg-[#FFF0D1] border border-[#D9A226] text-[11px] font-black" title="${t('speak_slow')}">🐢</button>
                   <button id="btn-dp-speak-fast" type="button" class="px-2 py-0.5 rounded-full bg-[#FFE2D6] border border-[#D9603B] text-[11px] font-black text-[#8A2E17]" title="${t('speak_fast')}">⚡</button>
@@ -2646,7 +2518,7 @@
           ${dalaState.completed
             ? `<button id="btn-dp-next" type="button" ${isSpeakingAnswer ? 'disabled' : ''} class="w-full btn-gold rounded-2xl py-3.5 text-base font-black">${isSpeakingAnswer ? t('speaking_wait') : t('next')}</button>`
             : `
-              <div class="grid grid-cols-3 gap-1.5">
+              <div class="keypad grid grid-cols-3">
                 ${['1','2','3','4','5','6','7','8','9'].map(d => `
                   <button data-dp-key="${d}" type="button" class="btn-wood rounded-xl py-2 text-lg font-black">${d}</button>
                 `).join('')}
@@ -2658,7 +2530,7 @@
           }
 
           <!-- Custom Own Number Practice (compact single-row fit) -->
-          <div class="wood-panel p-2 flex items-center gap-1.5">
+          <div class="phone-entry wood-panel flex items-center gap-1.5">
             <span class="text-sm shrink-0" title="${t('phone_your_num')}">⭐</span>
             <input id="inp-custom-phone" type="tel" value="${state.customPhone}" placeholder="${t('phone_your_num')}"
               class="flex-1 min-w-0 rounded-xl border-2 border-[#D9B98C] bg-[#FFFDF8] px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:border-[#8A5328]" />
@@ -2839,7 +2711,7 @@
       const tileColors = { th: 'tile-blue', hu: 'tile-mint', te: 'tile-amber', un: 'tile-coral' };
 
       container.innerHTML = `
-        <div class="receipt-screen space-y-2">
+        <div class="trainer receipt-screen ${receiptState.step===3?'finished':''}">
           <div class="flex items-center justify-between gap-1.5">
             <button id="btn-rc-back" type="button" class="btn-wood rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0">${t('back_map')}</button>
             <div class="flex items-center gap-1.5">
@@ -2852,7 +2724,7 @@
           </div>
 
           <!-- Corsac Fox + Receipt -->
-          <div class="rc-hero wood-panel p-2 flex items-center gap-2.5">
+          <div class="question rc-hero wood-panel flex items-center">
             <img src="${ASSETS.fox}" alt="Корсак" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#8A5328] shrink-0" />
             <div class="flex-1 min-w-0">
               ${receiptState.mode === 'build'
@@ -2884,9 +2756,10 @@
 
               ${receiptState.step < 3
                 ? `
-                  <!-- Selected Chips (tap to remove) -->
-                  <div id="rc-tray" class="h-[86px]  rounded-2xl bg-[#F3E2C5] border-2 border-dashed border-[#B08350] p-2 flex flex-wrap content-start items-start gap-1.5">
+                  <!-- Tap a word to undo from that point -->
+                  <div id="rc-tray" class="assembly flex flex-wrap">
                     <span class="rc-instruction w-full">${rcPrompt()}</span>
+                    ${receiptState.picked.length ? '' : emptySlots(receiptState)}
                     ${receiptState.picked.map((item, idx) => `
                       <button data-rc-rem="${idx}" type="button" class="px-2.5 py-1 rounded-xl bg-white border-2 border-[#8A5328] text-xs font-black">
                         ${item.text} ×
@@ -2894,8 +2767,8 @@
                     `).join('')}
                   </div>
 
-                  <!-- 2-Column Word Tiles -->
-                  <div class="rc-grid grid grid-cols-2 gap-2">
+                  <!-- Word tiles -->
+                  <div class="rc-grid grid">
                     ${receiptState.options.map(opt => {
                       const used = receiptState.picked.some(p => p.id === opt.id);
                       const eliminated = (receiptState.eliminatedIds || []).includes(opt.id);
@@ -2910,13 +2783,13 @@
                     }).join('')}
                   </div>
 
-                  <div class="grid grid-cols-3 gap-1.5">
+                  <div class="answer-actions grid grid-cols-3">
                     <button id="btn-rc-clear" type="button" class="btn-wood rounded-2xl py-3 text-xs font-black">${t('clear')}</button>
                     <button id="btn-rc-check" type="button" ${receiptState.picked.length !== receiptState.targetParts.length ? 'disabled' : ''} class="col-span-2 btn-green rounded-2xl py-3 text-sm font-black">${t('check')}</button>
                   </div>
                 `
                 : `
-                  <div class="wood-panel p-3 text-center bg-[#EBFBF0] border-[#38A852] space-y-2">
+                  <div class="answer-card wood-panel text-center">
                     <div class="text-sm font-black text-[#1E7A38]">✓ ${formatTenge(receiptState.amount)}</div>
                     <div class="text-xs font-bold text-[#3B2314] break-words">${fullText}</div>
                     <div class="grid grid-cols-2 gap-2 pt-1">
@@ -2936,7 +2809,7 @@
               ${receiptState.step === 3
                 ? `<button id="btn-rc-next" type="button" ${isSpeakingAnswer ? 'disabled' : ''} class="w-full btn-gold rounded-2xl py-3.5 text-sm font-black">${isSpeakingAnswer ? t('speaking_wait') : t('next')}</button>`
                 : `
-                  <div class="grid grid-cols-3 gap-1.5">
+                  <div class="keypad grid grid-cols-3">
                     ${['1','2','3','4','5','6','7','8','9'].map(d => `
                       <button data-pos-key="${d}" type="button" class="btn-wood rounded-xl py-2 text-lg font-black">${d}</button>
                     `).join('')}
@@ -3021,7 +2894,8 @@
       container.querySelectorAll('[data-rc-rem]').forEach(btn => {
         btn.addEventListener('click', () => {
           playTone('click');
-          receiptState.picked.splice(Number(btn.getAttribute('data-rc-rem')), 1);
+          // Retain a valid prefix so the next word can always be picked.
+          receiptState.picked.splice(Number(btn.getAttribute('data-rc-rem')));
           receiptState.hintTileId=null;
           renderReceiptGame();
         });
@@ -3134,9 +3008,15 @@
     function renderSafeGame() {
       const container = document.getElementById('main-content');
       const hintLang = state.dstLang;
+      const mid = safeState.minVal + 4;
+      const lo = safeState.secret <= mid ? safeState.minVal : mid + 1;
+      const hi = safeState.secret <= mid ? mid : safeState.maxVal;
+      const clue = safeState.tensHintShown
+        ? `<span class="safe-hint">💡 ${t('hint_safe_range')} ${lo}–${hi} (${NumeralFormatter.format(lo, hintLang)} – ${NumeralFormatter.format(hi, hintLang)})</span>`
+        : t('safe_intro').replace('{min}', safeState.minVal).replace('{max}', safeState.maxVal);
 
       container.innerHTML = `
-        <div class="space-y-2 pop-in">
+        <div class="trainer safe-game ${safeState.status!=='playing'?'finished':''}">
           <div class="flex items-center justify-between gap-1.5">
             <button id="btn-sf-back" type="button" class="btn-wood rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0">${t('back_map')}</button>
             <div class="flex items-center gap-1.5">
@@ -3148,7 +3028,7 @@
           </div>
 
           <!-- Snow Leopard + Safe Status -->
-          <div class="wood-panel p-2 flex items-center gap-2.5 bg-gradient-to-r from-[#EEF6FF] to-[#FFFDF8]">
+          <div class="question wood-panel flex items-center">
             <img src="${ASSETS.leopard}" alt="Снежный барс" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#3B8CC4] shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="font-black text-sm text-[#184E77]">${t('safe_title')}</div>
@@ -3157,27 +3037,19 @@
                   ? `🎉 ${t('safe_win')} (${safeState.secret} — ${NumeralFormatter.format(safeState.secret, hintLang)})`
                   : (safeState.status === 'lost'
                       ? `${t('safe_lose')} ${safeState.secret} (${NumeralFormatter.format(safeState.secret, hintLang)})`
-                      : t('safe_intro').replace('{min}', safeState.minVal).replace('{max}', safeState.maxVal))
+                      : clue)
                 }
               </p>
             </div>
           </div>
 
-          ${safeState.tensHintShown ? (() => {
-            const mid = safeState.minVal + 4;
-            const lo = safeState.secret <= mid ? safeState.minVal : mid + 1;
-            const hi = safeState.secret <= mid ? mid : safeState.maxVal;
-            return `<div class="rounded-xl bg-[#FFF3CC] border-2 border-[#E09F1F] px-3 py-2 text-xs font-black text-[#6B4400]">
-              💡 ${t('hint_safe_range')} ${lo}–${hi} (${NumeralFormatter.format(lo, hintLang)} – ${NumeralFormatter.format(hi, hintLang)})
-            </div>`;
-          })() : ''}
           <!-- Clues History -->
-          <div class="history">
+          <div class="history" aria-live="polite">
             ${safeState.history.length === 0
               ? `<div class="rounded-2xl bg-[#F3E9DC] p-3 text-center text-xs font-bold text-[#8A6746]">
                    ${LANG_NAMES[hintLang][state.uiLang]} · ${safeState.minVal}–${safeState.maxVal}
                  </div>`
-              : safeState.history.slice().reverse().slice(historyPage*2,historyPage*2+2).map(h => {
+              : safeState.history.slice().reverse().slice(historyPage,historyPage+1).map(h => {
                   const word = NumeralFormatter.format(h.guess, hintLang);
                   if (h.dir === 'ok') {
                     return `<div class="rounded-xl bg-[#D9F7E4] border-2 border-[#38A852] px-3 py-2 text-xs sm:text-sm font-black text-[#144A29] flex justify-between">
@@ -3185,8 +3057,8 @@
                     </div>`;
                   }
                   const isHigher = h.dir === 'higher';
-                  return `<div class="rounded-xl ${isHigher ? 'bg-[#FFF0C2] border-[#D99B26] text-[#6B4400]' : 'bg-[#FFE2D6] border-[#D9603B] text-[#7A230C]'} border-2 px-3 py-2 text-xs sm:text-sm font-black flex items-center justify-between gap-2">
-                    <span class="break-words">${isHigher ? '⬆️ ' + t('safe_higher') : '⬇️ ' + t('safe_lower')} <u>${word}</u></span>
+                  return `<div class="clue ${isHigher ? 'higher':'lower'} flex items-center justify-between">
+                    <span class="break-words"><small>${historyPage+1} / ${safeState.history.length}</small>${isHigher ? '↑ ' + t('safe_higher') : '↓ ' + t('safe_lower')} <u>${word}</u></span>
                     <button data-sf-speak="${word}" type="button" class="shrink-0 text-xs px-1.5 py-0.5 rounded bg-white/70">🔊</button>
                   </div>`;
                 }).join('')
@@ -3197,17 +3069,17 @@
           ${safeState.status !== 'playing'
             ? `<button id="btn-sf-new" type="button" ${isSpeakingAnswer ? 'disabled' : ''} class="w-full btn-gold rounded-2xl py-3.5 text-sm font-black">${isSpeakingAnswer ? t('speaking_wait') : t('safe_new')}</button>`
             : `
-              <div class="flex items-center justify-between gap-2 bg-[#233240] text-[#FFD666] rounded-2xl px-4 py-2.5 border-2 border-[#4B6B8A]">
+              <div class="lock-display flex items-center justify-between gap-2 bg-[#233240] text-[#FFD666] rounded-2xl px-4 py-2.5 border-2 border-[#4B6B8A]">
                 <span class="text-xs font-bold text-[#A5C3DE]">${safeState.input ? NumeralFormatter.format(Number(safeState.input), hintLang) : '...'}</span>
                 <span class="font-mono text-2xl font-black tracking-widest">${safeState.input.padEnd(2, '?')}</span>
               </div>
-              <div class="grid grid-cols-3 gap-1.5">
+              <div class="keypad grid grid-cols-3">
                 ${['1','2','3','4','5','6','7','8','9'].map(d => `
                   <button data-sf-key="${d}" type="button" class="btn-wood rounded-xl py-2 text-lg font-black">${d}</button>
                 `).join('')}
                 <button data-sf-key="back" type="button" class="btn-wood rounded-xl py-2 text-base font-black">⌫</button>
                 <button data-sf-key="0" type="button" class="btn-wood rounded-xl py-2 text-lg font-black">0</button>
-                <button data-sf-key="ok" type="button" class="btn-gold rounded-xl py-2 text-xs sm:text-sm font-black">🔓 ${t('safe_unlock')}</button>
+                <button data-sf-key="ok" type="button" class="btn-gold rounded-xl py-2 text-xs sm:text-sm font-black">${t('safe_unlock')}</button>
               </div>
             `
           }
@@ -3474,9 +3346,9 @@
       const tabBar = `
         <div class="guide-tabs grid grid-cols-4 gap-1 bg-[#EFE0C3] p-1 rounded-2xl border border-[#CFAF82] mb-3">
           <button data-g-tab="calc" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'calc' ? 'bg-[#8A5328] text-white' : 'text-[#6B4628]'}">🔎 ${t('guide_tab_calc')}</button>
-          <button data-g-tab="kk" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'kk' ? 'bg-[#3B8CC4] text-white' : 'text-[#6B4628]'}">🇰🇿 KZ</button>
-          <button data-g-tab="ru" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'ru' ? 'bg-[#D9603B] text-white' : 'text-[#6B4628]'}">🇷🇺 RU</button>
-          <button data-g-tab="en" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'en' ? 'bg-[#38A852] text-white' : 'text-[#6B4628]'}">🇬🇧 EN</button>
+          <button data-g-tab="kk" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'kk' ? 'bg-[#3B8CC4] text-white' : 'text-[#6B4628]'}">KZ</button>
+          <button data-g-tab="ru" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'ru' ? 'bg-[#D9603B] text-white' : 'text-[#6B4628]'}">RU</button>
+          <button data-g-tab="en" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'en' ? 'bg-[#38A852] text-white' : 'text-[#6B4628]'}">EN</button>
         </div>
       `;
 
@@ -3500,11 +3372,11 @@
                 <!-- Audio Lecture Player (Play/Pause, Stop, Seekbar) -->
                 <div class="rounded-2xl bg-[#FFF4DC] border-2 border-[#DFB35C] p-2.5 space-y-2">
                   <div class="flex items-center gap-2">
-                    <button id="btn-lp-play" type="button" class="btn-gold rounded-xl w-10 h-10 flex items-center justify-center text-base shrink-0" aria-label="Пуск/Пауза">▶️</button>
-                    <button id="btn-lp-stop" type="button" class="btn-wood rounded-xl w-10 h-10 flex items-center justify-center text-base shrink-0" aria-label="Стоп">⏹️</button>
+                    <button id="btn-lp-play" type="button" class="btn-gold rounded-xl w-10 h-10 flex items-center justify-center text-base shrink-0" aria-label="Пуск/Пауза"></button>
+                    <button id="btn-lp-stop" type="button" class="btn-wood rounded-xl w-10 h-10 flex items-center justify-center text-base shrink-0" aria-label="Стоп"></button>
                     <div class="flex-1 min-w-0">
                       <div class="flex items-center justify-between text-[11px] font-black text-[#6B4628] mb-1">
-                        <span class="truncate">🎧 ${t('guide_listen_lesson')}</span>
+                        <span class="truncate">${t('guide_listen_lesson')}</span>
                         <span id="lp-time" class="font-mono shrink-0 ml-2">0:00 / 0:00</span>
                       </div>
                       <input id="lp-seek" type="range" min="0" max="100" value="0"
@@ -3618,10 +3490,6 @@
         };
       }
 
-      const outKK = buildLangOutput('kk');
-      const outRU = buildLangOutput('ru');
-      const outEN = buildLangOutput('en');
-
       container.innerHTML = `
         <div class="translator">
           ${tabBar}
@@ -3647,7 +3515,7 @@
                 `).join('')}
               </div>
               ${guideState.mode === 'year' ? `
-                <div class="rounded-xl bg-[#FFF4DC] border border-[#DFC092] p-2.5 text-[11px] font-bold text-[#6B4628] leading-snug">
+                <div class="year-tip rounded-xl bg-[#FFF4DC] border border-[#DFC092] p-2.5 text-[11px] font-bold text-[#6B4628] leading-snug">
                   💡 ${state.uiLang === 'kk'
                     ? 'Қазақ тілінде жылдар реттік сан есіммен айтылады (-ыншы/-інші/-ншы/-нші + «жыл»), ал 1000–1999 жылдары «бір мың» қолданылады. Ерекшеліктер: жиырмасыншы, қырқыншы.'
                     : (state.uiLang === 'en'
@@ -3660,9 +3528,9 @@
             <div class="space-y-2 md:col-span-7">
             <!-- 3 Language Cards -->
             ${[
-              { code: 'KZ', title: 'Қазақша', lang: 'kk', out: outKK, bg: 'border-[#3B8CC4]' },
-              { code: 'RU', title: 'Русский', lang: 'ru', out: outRU, bg: 'border-[#D9603B]' },
-              { code: 'EN', title: 'English', lang: 'en', out: outEN, bg: 'border-[#38A852]' }
+              { code: 'KZ', title: 'Қазақша', lang: 'kk', bg: 'border-[#3B8CC4]' },
+              { code: 'RU', title: 'Русский', lang: 'ru', bg: 'border-[#D9603B]' },
+              { code: 'EN', title: 'English', lang: 'en', bg: 'border-[#38A852]' }
             ].map(c => `
               <div class="wood-panel p-3 border-l-4 ${c.bg}">
                 <div class="flex items-center justify-between mb-1">
@@ -3672,7 +3540,7 @@
                     <button data-g-speak="${c.lang}" data-g-pace="fast" type="button" class="px-2 py-1 rounded-full bg-[#FFE2D6] border border-[#D9603B] text-[11px] font-black text-[#7A230C]">⚡ ${t('speak_fast')}</button>
                   </div>
                 </div>
-                <div class="text-sm sm:text-base font-black leading-snug break-words">${c.out.html}</div>
+                <div data-output="${c.lang}" class="text-sm sm:text-base font-black leading-snug break-words">${buildLangOutput(c.lang).html}</div>
               </div>
             `).join('')}
             </div>
@@ -3703,12 +3571,15 @@
       inp.addEventListener('input', (e) => {
         guideState.value = e.target.value.replace(/\D/g,'').slice(0,guideState.mode==='phone'?11:guideState.mode==='year'?4:6);
         const pos = e.target.selectionStart;
-        renderGuideView();
-        const fresh = document.getElementById('inp-guide');
-        if (fresh) {
-          fresh.focus();
-          try { fresh.setSelectionRange(pos, pos); } catch (_) {}
+        // Keep the focused input mounted so the Android keyboard stays open.
+        if (inp.value !== guideState.value) {
+          const cursor = inp.value.slice(0,pos).replace(/\D/g,'').length;
+          inp.value = guideState.value;
+          inp.setSelectionRange(cursor,cursor);
         }
+        container.querySelectorAll('[data-output]').forEach(el => {
+          el.innerHTML = buildLangOutput(el.dataset.output).html;
+        });
       });
 
       container.querySelectorAll('[data-g-ex]').forEach(btn => {
@@ -3723,7 +3594,7 @@
         btn.addEventListener('click', () => {
           const lang = btn.getAttribute('data-g-speak');
           const pace = btn.getAttribute('data-g-pace') || 'slow';
-          const txt = lang === 'kk' ? outKK.plain : (lang === 'ru' ? outRU.plain : outEN.plain);
+          const txt = buildLangOutput(lang).plain;
           if (txt) speakText(txt, lang, pace);
         });
       });
@@ -3807,7 +3678,7 @@
           </div>
         </div>
       `;
-      pages(container.querySelector('.profile-pages'),[t('shop_shelf_title'),t('shop_mastery')]);
+      pages(container.querySelector('.profile-pages'),{ru:['Трофеи','Статистика'],kk:['Олжалар','Статистика'],en:['Trophies','Stats']}[state.uiLang]);
       document.getElementById('btn-stats-help').addEventListener('click', openStatsHelpModal);
 
       container.querySelectorAll('[data-buy-trophy]').forEach(btn => {

@@ -44,7 +44,6 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private var launchAd: LaunchAd? = null
     private var ttsReady = false
 
-    @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -60,8 +59,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
         val splashStart = SystemClock.uptimeMillis()
         val splashOverlay = FrameLayout(this).apply {
-            setBackgroundColor(ContextCompat.getColor(this@MainActivity, R.color.cream_bg))
-            val logoSize = (320 * resources.displayMetrics.density).toInt()
+            setBackgroundColor(0xfffde8bb.toInt())
+            isClickable = true
+            val logoSize = (340 * resources.displayMetrics.density).toInt()
             addView(ImageView(this@MainActivity).apply {
                 setImageResource(R.drawable.splash_logo)
                 scaleType = ImageView.ScaleType.FIT_CENTER
@@ -70,7 +70,6 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
         rootLayout.addView(splashOverlay, FrameLayout.LayoutParams(-1, -1))
         setContentView(rootLayout)
-        splashOverlay.postDelayed({ if (splashOverlay.parent != null) rootLayout.removeView(splashOverlay) }, 4000)
 
         ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, windowInsets ->
             val bars = windowInsets.getInsets(
@@ -81,9 +80,28 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
 
         // Let the large branded frame render before constructing WebView and TTS.
-        rootLayout.postDelayed({
-            if (isFinishing || isDestroyed) return@postDelayed
-            tts = TextToSpeech(this, this)
+        rootLayout.postOnAnimation {
+            rootLayout.post {
+                if (!isFinishing && !isDestroyed) {
+                    startContent(rootLayout, splashOverlay, splashStart, savedInstanceState == null)
+                }
+            }
+        }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun startContent(rootLayout: FrameLayout, splashOverlay: FrameLayout, splashStart: Long, cold: Boolean) {
+        // One cover for both the local page and the optional launch ad.
+        var pageReady = false
+        var adReady = !cold
+        fun revealWhenReady() {
+            if (!pageReady || !adReady || isDestroyed || splashOverlay.parent == null) return
+            val remaining = (650L - (SystemClock.uptimeMillis() - splashStart)).coerceAtLeast(0L)
+            splashOverlay.postDelayed({ rootLayout.removeView(splashOverlay) }, remaining)
+        }
+        val pageTimeout = Runnable { pageReady = true; revealWhenReady() }
+        splashOverlay.postDelayed(pageTimeout, 4000)
+        tts = TextToSpeech(this, this)
         webView = WebView(this)
         rootLayout.addView(
             webView,
@@ -114,8 +132,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         webView.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String?) {
                 if (url == "https://appassets.androidplatform.net/assets/www/index.html") {
-                    val remaining = (650L - (SystemClock.uptimeMillis() - splashStart)).coerceAtLeast(0L)
-                    splashOverlay.postDelayed({ if (splashOverlay.parent != null) rootLayout.removeView(splashOverlay) }, remaining)
+                    splashOverlay.removeCallbacks(pageTimeout)
+                    pageReady = true
+                    revealWhenReady()
                 }
             }
 
@@ -141,7 +160,10 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             }
         }
 
-        if (savedInstanceState == null) launchAd = LaunchAd(this,rootLayout).also { it.start() }
+        if (cold) launchAd = LaunchAd(this) {
+            adReady = true
+            revealWhenReady()
+        }.also { it.start() }
         webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -156,7 +178,6 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 }
             }
         })
-        }, 120)
     }
 
     override fun onInit(status: Int) {

@@ -17,6 +17,14 @@ console.log(await p.evaluate(()=>{
        if(receiptState.step!==step)throw Error('stage');
        const wrong=[...document.querySelectorAll('[data-rc-pick]:not(:disabled)')].find(el=>el.textContent.trim()!==receiptState.targetParts[0].text);
        if(wrong){wrong.click();if(receiptState.picked.length)throw Error('wrong tile accepted '+n+' '+lang)}
+       if(n===335525&&lang==='kk'&&step===1){
+         for(const word of ['үш','жүз','отыз']){
+           [...document.querySelectorAll('[data-rc-pick]')].find(el=>el.textContent.trim()===word).click();
+         }
+         document.querySelector('[data-rc-rem="1"]').click();
+         if(receiptState.picked.map(x=>x.text).join(' ')!=='үш')throw Error('cannot resume from middle');
+         document.querySelector('#btn-rc-clear').click();
+       }
        for(const x of receiptState.targetParts){
          let btn=[...document.querySelectorAll('[data-rc-pick]:not(:disabled)')].find(el=>el.textContent.trim()===x.text);
          if(!btn)throw Error('missing '+n+' '+x.text);
@@ -30,14 +38,31 @@ console.log(await p.evaluate(()=>{
  }
  return trace;
 }));
-for(const [width,height] of [[320,520],[360,640],[390,780],[640,320],[740,360],[768,1024],[1024,640]]){
+for(const [width,height] of [[320,520],[360,640],[360,720],[390,780],[412,860],[640,320],[740,360],[768,1024],[1024,640]]){
  await p.setViewportSize({width,height});
  const report=await p.evaluate(()=>{
- const $=s=>document.querySelector(s),main=$('main'),min={},bad=new Set();
+ const $=s=>document.querySelector(s),main=$('main'),min={},bad=new Set(),sizes={};
  function test(name,host=main){
    layoutScreen();let el=host.firstElementChild,r=host.getBoundingClientRect(),a=el.getBoundingClientRect();
    let z=+el.style.zoom||1;min[name]=Math.min(min[name]||1,z);
    if(a.bottom>r.bottom+1||a.right>r.right+1||host.scrollHeight>host.clientHeight+1||host.scrollWidth>host.clientWidth+1)bad.add(name+'-extent');
+   if(innerWidth<=430&&innerHeight>=640){
+     const measure=(selector,role,lo,hi)=>{
+       for(const btn of host.querySelectorAll(selector)){
+         const rect=btn.getBoundingClientRect();
+         if(!rect.height)continue;
+         const h=Math.round(rect.height);
+         if(h<lo||h>hi)bad.add(name+'-'+role+'-'+h);
+         (sizes[role]||=[]).push(h);
+       }
+     };
+     measure('.keypad button','key',40,76);
+     measure('.word-tile','tile',40,82);
+     measure('.answer-actions button','action',40,52);
+     measure('#btn-game-hint,[id*="-speak-"],[data-buy-trophy],#btn-stats-help,[id^=btn-pace]','control',35,46);
+     const parts=host.querySelectorAll('#dp-card .font-mono');
+     if(parts.length&&parts[0].offsetTop!==parts[3].offsetTop)bad.add('wrapped-number');
+   }
    const lum=s=>{const rgb=s.match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/);if(!rgb||rgb[4]&&+rgb[4]<1)return null;const v=rgb.slice(1,4).map(x=>{const c=+x/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
    for(const button of host.querySelectorAll('button:not(:disabled)')){
      if(!button.offsetWidth||!button.textContent.trim())continue;
@@ -58,9 +83,13 @@ for(const [width,height] of [[320,520],[360,640],[390,780],[640,320],[740,360],[
   startPrices();test('prices');document.querySelector('[data-price]').click();test('answered');
   for(const id of ['shop_game','dalapay','receipt','safe']){navigate('map');$('[data-open-game='+id+']').click();test(id)}
   safeState.history=Array(9).fill({guess:77,dir:'higher'});safeState.tensHintShown=true;renderSafeGame();test('history');
+  $('.history-turn:last-child').click();test('history-older');
+  if(historyPage!==1)bad.add('history-navigation');
+  $('.history-turn:first-child').click();
   shopState.range='years';initShopRound();navigate('shop_game');shopState.picked=shopState.targetParts;renderShopGame();test('years');
   shopState.solved=true;renderShopGame();test('yearsDone');
   initReceiptRound(335525);navigate('receipt');receiptState.picked=receiptState.targetParts;renderReceiptGame();test('picked');
+  receiptState.step=3;renderReceiptGame();test('receipt-done');initReceiptRound(335525);
   receiptState.mode='pos';renderReceiptGame();test('pos');receiptState.mode='build';
   for(const tab of ['calc','kk','ru','en']){
     guideState.tab=tab;navigate('guide');
@@ -74,11 +103,16 @@ for(const [width,height] of [[320,520],[360,640],[390,780],[640,320],[740,360],[
   for(const [fn,id] of [[openSettingsModal,'settings'],[openPairModal,'pair'],[openTourModal,'tour'],[openPrivacyModal,'privacy']]){
     fn();const modal=$('#modal-'+id);test(id,modal);
     if(id==='settings'){
+      $('#btn-pace-fast').click();test('fast',modal);
+      $('#btn-pace-slow').click();test('slow',modal);
       modal.querySelector('.page-bar button:last-child').click();test('about',modal);
       if(!$('#btn-copy-card')||!$('.coffee-bank').textContent.includes('Freedom Bank'))bad.add('coffee-action');
     }
     modal.classList.add('hidden');
   }
+ }
+ for(const [role,heights] of Object.entries(sizes)){
+   if(Math.max(...heights)-Math.min(...heights)>4)bad.add(role+'-height-varies-'+Math.min(...heights)+'..'+Math.max(...heights));
  }
  return [[...bad],Object.fromEntries(Object.entries(min).filter(x=>x[1]<.9))];
  });console.log(width,report);if(width===390){await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';navigate('map')");await shot('map390');await ev("guideState.tab='calc';guideState.mode='num';guideState.value='335525';navigate('guide')");await shot('translator390');await ev("guideState.tab='kk';navigate('guide')");await shot('lesson390')}assert.deepEqual(report[0],[]);
@@ -95,6 +129,24 @@ for(const [width,height] of [[320,520],[360,640],[390,780],[640,320],[740,360],[
  }
  if(width===320||width===640){await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';initReceiptRound(335525);navigate('receipt')");await shot('rc'+width);await ev("guideState.tab='kk';navigate('guide')");await shot('lesson'+width);await ev("navigate('map')");await shot('map'+width)}
 }
+// Simulate the reduced viewport above the Android keyboard. Typing must
+// preserve focus and the selected output, including repeated digits.
+await p.setViewportSize({width:360,height:720});
+await ev("state.srcLang=state.uiLang='ru';state.dstLang='kk';guideState.tab='calc';guideState.mode='num';guideState.output='kk';navigate('guide')");
+const input=p.locator('#inp-guide');
+await input.fill('');
+await p.setViewportSize({width:360,height:350});
+await input.pressSequentially('335525');
+assert.equal(await ev("document.activeElement.id"),'inp-guide');
+assert.equal(await input.inputValue(),'335525');
+assert.equal((await p.locator('[data-output=kk]').innerText()).replace(/\s+/g,''),'Үшжүзотызбесмыңбесжүзжиырмабес');
+assert.ok(await ev("document.querySelector('[data-output=kk]').getBoundingClientRect().bottom<=innerHeight"));
+await p.setViewportSize({width:360,height:720});
+await ev("initDalaPayRound();navigate('dalapay')");
+await p.locator('#inp-custom-phone').fill('7771230509');
+await p.setViewportSize({width:360,height:350});
+await click('#btn-set-custom-phone');
+assert.equal(await ev("dalaState.blocks.join('')"),'7771230509');
 console.log(errors);assert.equal(errors.length,0)
 
 }finally{await b.close()}})()
