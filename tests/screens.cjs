@@ -62,7 +62,7 @@ for(const [width,height] of [...phones,...tablets,...windows]){
      if(ticket&&Math.abs(ticket.top-steps.bottom)>30)bad.add(name+'-misplaced-ticket');
      for(const key of host.querySelectorAll('.keypad button,.word-tile')){
        const h=key.getBoundingClientRect().height;
-       if(h&&(h<39||h>130))bad.add(name+'-button-height-'+Math.round(h));
+       if(h&&(h<39||h>97))bad.add(name+'-button-height-'+Math.round(h));
      }
      if(innerWidth>innerHeight){
        const right=rect('.keypad,.rc-grid,.tile-bank,.choices');
@@ -84,7 +84,8 @@ for(const [width,height] of [...phones,...tablets,...windows]){
        }
      };
      measure('.keypad button','key',40,76);
-     measure('.word-tile','tile',40,82);
+     measure('.word-tile','tile',40,69);
+     measure('[data-rc-mode],[data-shop-range]','mode',37,45);
      measure('.answer-actions button','action',40,52);
      measure('#btn-game-hint,[id*="-speak-"],[data-buy-trophy],#btn-stats-help,[id^=btn-pace]','control',35,46);
      const parts=host.querySelectorAll('#dp-card .font-mono');
@@ -178,6 +179,28 @@ for(const [width,height] of [...phones,...tablets,...windows]){
    }
  }
  if(width===320||width===640){await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';initReceiptRound(335525);navigate('receipt')");await shot('rc'+width);await ev("guideState.tab='kk';navigate('guide')");await shot('lesson'+width);await ev("navigate('map')");await shot('map'+width)}
+}
+// Check transient layout and empty/partial scores without persisting progress.
+for(const [width,height] of [[320,520],[390,780],[640,320],[960,528],[1280,800]]){
+ await p.setViewportSize({width,height});
+ const report=await p.evaluate(()=>{
+   const $=s=>document.querySelector(s);
+   state.uiLang=state.srcLang='ru';state.dstLang='kk';
+   initReceiptRound(335525);navigate('receipt');
+   showToast('Выберите слова по порядку','error');layoutScreen();
+   const toast=$('#toast').getBoundingClientRect();
+   const header=$('header').getBoundingClientRect();
+   const safe=toast.bottom<=$('main').getBoundingClientRect().top+1 &&
+      (toast.top>=header.bottom-1||toast.left>=header.right-1);
+   const previous=state.stats;
+   state.stats={prices:{ok:4,err:1}};
+   navigate('shop');$('.profile-pages .page-bar button:last-child').click();layoutScreen();
+   const empty=document.querySelectorAll('.no-attempts').length;
+   const score=$('.accuracy').textContent;
+   state.stats=previous;
+   return {safe,empty,score,hidden:$('#toast').classList.contains('hidden')};
+ });
+ assert.deepStrictEqual(report,{safe:true,empty:5,score:'80%',hidden:true},width+'x'+height+JSON.stringify(report));
 }
 // Rotate a live round in both directions, then resize the open lesson.
 await p.setViewportSize({width:800,height:1280});

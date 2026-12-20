@@ -18,9 +18,9 @@
 .hub:has(.review) .location img{width:clamp(42px,calc(15vh - 61px),88px)}
 .hub:has(.review) .market-hero{min-height:auto;padding-block:12px}
 .location h2{font-size:clamp(16px,4.6vw,20px);line-height:1.15;letter-spacing:-.2px}
-.location p{font-size:var(--small);color:var(--muted);line-height:1.2;font-weight:500;margin:3px 0}
+.location p{font-size:max(13px,var(--small));color:var(--muted);line-height:1.2;font-weight:500;margin:3px 0}
 .stars{display:block;line-height:1;letter-spacing:2px;color:#df8b13;font-size:14px}
-.stars span{color:#dcd5c5}
+.stars span{color:#b9aa90}
 .arrow{margin-left:auto;background:#e3f2ea;border-radius:50%;width:32px;text-align:center;line-height:30px;height:32px;flex:none;color:#106159;font-size:25px;font-weight:700}
 .location:nth-child(2) .arrow{background:#ffedd9;color:#974621}
 .location:nth-child(3) .arrow{background:#f7edce;color:#885510}

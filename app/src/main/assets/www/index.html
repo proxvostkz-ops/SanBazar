@@ -447,8 +447,8 @@
       animation: toastSlide 0.25s ease-out forwards;
     }
     @keyframes toastSlide {
-      from { opacity: 0; transform: translate(-50%, 14px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .pop-in {
@@ -539,6 +539,7 @@
 
       </div>
     </header>
+    <div id="toast" role="status" aria-live="polite" class="hidden"></div>
 
     <!-- BODY: Tablet Left Rail + Scrollable Main Content -->
     <div class="flex-1 flex min-h-0 overflow-hidden">
@@ -618,7 +619,7 @@
       <div class="wood-panel w-full max-w-[420px] p-4 pop-in">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-full bg-[#F3E2C3] border border-[#C9A06B] flex items-center justify-center text-sm">⚙️</span>
+            <span class="w-7 h-7 rounded-full bg-[#F3E2C3] border border-[#C9A06B] flex items-center justify-center text-sm"><svg viewBox="0 0 24 24" width="19" fill="none" stroke="#10695d" stroke-width="2"><path d="M2 7h20M2 17h20"/><circle cx="8" cy="7" r="3" fill="#fff"/><circle cx="16" cy="17" r="3" fill="#fff"/></svg></span>
             <h3 class="text-base font-black" data-i18n="settings_title">Настройки</h3>
           </div>
           <button id="btn-close-settings" type="button" class="w-8 h-8 rounded-full bg-[#F3E2C3] font-black text-sm">✕</button>
@@ -644,8 +645,6 @@
       </div>
     </div>
 
-    <!-- TOAST -->
-    <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-[#3B2314] text-[#FFF7E8] px-4 py-2 rounded-full text-xs font-extrabold shadow-lg max-w-[90vw] text-center"></div>
   </div>
 
   <script>
@@ -1000,7 +999,7 @@
         receipt_mode_pos: 'Касса',
         receipt_pos_prompt: 'Вбей сумму с чека на кассе:',
         safe_title: 'Горный сейф барса',
-        safe_intro: 'Барс загадал число от {min} до {max}. Угадай за 10 попыток!',
+        safe_intro: 'Угадайте число за 10 попыток. Барс подскажет, больше оно или меньше.',
         safe_attempts: 'Попыток:',
         safe_higher: 'Больше, чем',
         safe_lower: 'Меньше, чем',
@@ -1067,7 +1066,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 1.2.7 · Алматы, Казахстан',
+        set_version: 'Версия 1.2.8 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1133,7 +1132,7 @@
         receipt_mode_pos: 'Касса',
         receipt_pos_prompt: 'Чектегі соманы кассаға енгіз:',
         safe_title: 'Ілбістің тау сейфі',
-        safe_intro: 'Ілбіс {min} мен {max} арасындағы санды жасырды. 10 әрекетте тап!',
+        safe_intro: 'Санды 10 әрекетте тап. Ілбіс оның үлкен не кіші екенін айтады.',
         safe_attempts: 'Әрекет:',
         safe_higher: 'Үлкенірек:',
         safe_lower: 'Кішірек:',
@@ -1200,7 +1199,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '1.2.7 нұсқасы · Алматы, Қазақстан',
+        set_version: '1.2.8 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1266,7 +1265,7 @@
         receipt_mode_pos: 'Cashier',
         receipt_pos_prompt: 'Enter the receipt total on the keypad:',
         safe_title: 'Leopard Mountain Safe',
-        safe_intro: 'The snow leopard hid a number ({min}–{max}). Guess in 10 tries!',
+        safe_intro: 'Guess in 10 tries. The snow leopard will tell you to go higher or lower.',
         safe_attempts: 'Tries:',
         safe_higher: 'Greater than',
         safe_lower: 'Less than',
@@ -1333,7 +1332,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 1.2.7 · Almaty, Kazakhstan',
+        set_version: 'Version 1.2.8 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -1901,8 +1900,9 @@
     }
 
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, tone = 'info') {
       const el = document.getElementById('toast');
+      el.dataset.tone = tone;
       el.textContent = msg;
       el.classList.remove('hidden', 'toast-enter');
       void el.offsetWidth;
@@ -1961,7 +1961,7 @@
         state.coins -= HINT_COST_COINS;
       } else {
         playTone('err');
-        showToast(t('not_enough'));
+        showToast(t('not_enough'), 'error');
         return false;
       }
       roundUsedHint = true;
@@ -2050,6 +2050,7 @@
     }
 
     function navigate(view) {
+      document.getElementById('toast').classList.add('hidden');
       clearIdleHintTimer();
       stopAllSpeech();
       playTone('click');
@@ -2209,8 +2210,8 @@
                   <div class="flex items-center justify-between gap-1 mb-1">
                     <span class="text-[11px] font-extrabold text-[#8A5328] uppercase tracking-wide">${LANG_NAMES[state.srcLang].code} · ${shopState.targetNum}</span>
                     <div class="flex items-center gap-1">
-                      <button id="btn-shop-speak-slow" type="button" class="px-2 py-0.5 rounded-full bg-[#FFF0D1] border border-[#D9A226] text-[11px] font-black" title="${t('speak_slow')}">🐢</button>
-                      <button id="btn-shop-speak-fast" type="button" class="px-2 py-0.5 rounded-full bg-[#FFE2D6] border border-[#D9603B] text-[11px] font-black text-[#7A230C]" title="${t('speak_fast')}">⚡</button>
+                      <button id="btn-shop-speak-slow" type="button" class="px-2 py-0.5 rounded-full bg-[#FFF0D1] border border-[#D9A226] text-[11px] font-black" title="${t('speak_slow')}">${uiIcon('slow')}</button>
+                      <button id="btn-shop-speak-fast" type="button" class="px-2 py-0.5 rounded-full bg-[#FFE2D6] border border-[#D9603B] text-[11px] font-black text-[#7A230C]" title="${t('speak_fast')}">${uiIcon('fast')}</button>
                     </div>
                   </div>
                   <div class="speech-bubble p-2 min-h-[54px] block overflow-hidden text-sm sm:text-base font-black leading-snug break-words">
@@ -2264,8 +2265,8 @@
                     ✓ ${(s => s.charAt(0).toUpperCase() + s.slice(1))(shopState.targetParts.map(p => p.text).join(' '))}
                   </div>
                   <div class="grid grid-cols-2 gap-2">
-                    <button id="btn-shop-ans-slow" type="button" class="btn-wood rounded-xl py-1.5 px-2 text-xs font-black">🐢 ${t('speak_slow')}</button>
-                    <button id="btn-shop-ans-fast" type="button" class="btn-terracotta rounded-xl py-1.5 px-2 text-xs font-black">⚡ ${t('speak_fast')}</button>
+                    <button id="btn-shop-ans-slow" type="button" class="btn-wood rounded-xl py-1.5 px-2 text-xs font-black">${uiIcon('slow')} ${t('speak_slow')}</button>
+                    <button id="btn-shop-ans-fast" type="button" class="btn-terracotta rounded-xl py-1.5 px-2 text-xs font-black">${uiIcon('fast')} ${t('speak_fast')}</button>
                   </div>
                 </div>
               ` : ''}
@@ -2370,7 +2371,7 @@
             playTone('ok');
             const reward = shopState.range === 'years' ? 25 : (shopState.range === '999' ? 20 : 15);
             const earned = addReward(reward, shopState.range === 'years' ? 'years' : 'basic', 'shop');
-            showToast(`${t('correct_toast')}${earned} 🪙`);
+            showToast(`${t('correct_toast')}${earned} 🪙`, 'success');
             speakText(expectedStr, state.dstLang, state.speechPace || 'slow', shopState.targetParts.map(p => p.text), true);
             renderShopGame();
           } else {
@@ -2378,7 +2379,7 @@
             playTone('err');
             const tray = document.getElementById('shop-tray');
             tray.classList.add('shake');
-            showToast(t('wrong_toast')); trimAnswer(shopState);renderShopGame();
+            showToast(t('wrong_toast'), 'error'); trimAnswer(shopState);renderShopGame();
             setTimeout(() => tray.classList.remove('shake'), 350);
           }
         });
@@ -2457,7 +2458,7 @@
               ${renderHintButtonHTML(dalaState.completed)}
               <label class="flex items-center gap-1.5 text-xs font-extrabold text-[#7A5538] bg-[#F3E2C5] px-2.5 py-1.5 rounded-xl border border-[#CFAF82] cursor-pointer">
               <input id="chk-dp-audio" type="checkbox" ${dalaState.audioOnly ? 'checked' : ''} class="accent-[#D9603B] w-4 h-4" />
-              <span>🎧 ${t('audio_only')}</span>
+              <span>${uiIcon('sound')} ${t('audio_only')}</span>
               </label>
             </div>
           </div>
@@ -2471,8 +2472,8 @@
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[11px] font-extrabold text-[#8A5328]">${t('phone_dictates')} ${LANG_NAMES[dictLang].code}</span>
                 <div class="flex items-center gap-1">
-                  <button id="btn-dp-speak-slow" type="button" class="px-2 py-0.5 rounded-full bg-[#FFF0D1] border border-[#D9A226] text-[11px] font-black" title="${t('speak_slow')}">🐢</button>
-                  <button id="btn-dp-speak-fast" type="button" class="px-2 py-0.5 rounded-full bg-[#FFE2D6] border border-[#D9603B] text-[11px] font-black text-[#8A2E17]" title="${t('speak_fast')}">⚡</button>
+                  <button id="btn-dp-speak-slow" type="button" class="px-2 py-0.5 rounded-full bg-[#FFF0D1] border border-[#D9A226] text-[11px] font-black" title="${t('speak_slow')}">${uiIcon('slow')}</button>
+                  <button id="btn-dp-speak-fast" type="button" class="px-2 py-0.5 rounded-full bg-[#FFE2D6] border border-[#D9603B] text-[11px] font-black text-[#8A2E17]" title="${t('speak_fast')}">${uiIcon('fast')}</button>
                 </div>
               </div>
               <div class="speech-bubble p-2 min-h-[54px] block overflow-hidden text-sm sm:text-base font-black leading-snug break-words">
@@ -2579,7 +2580,7 @@
           if (dalaState.step >= dalaState.blocks.length) {
             dalaState.completed = true;
             const earned = addReward(30, 'phones', 'dalapay');
-            showToast(`${t('correct_toast')}${earned} 🪙`);
+            showToast(`${t('correct_toast')}${earned} 🪙`, 'success');
             const fullPhoneWords = dalaState.blocks.map(b => NumeralFormatter.formatPhoneBlock(b, dictLang)).join(' ');
             speakText(fullPhoneWords, dictLang, 'fast', null, true);
           } else if (dalaState.audioOnly) {
@@ -2594,7 +2595,7 @@
           dalaState.input = '';
           const card = document.getElementById('dp-card');
           card.classList.add('shake');
-          showToast(t('wrong_toast'));
+          showToast(t('wrong_toast'), 'error');
           setTimeout(() => {
             card.classList.remove('shake');
             if(card.isConnected && currentView==='dalapay')renderDalaPayGame();
@@ -2795,8 +2796,8 @@
                     <div class="text-sm font-black text-[#1E7A38]">✓ ${formatTenge(receiptState.amount)}</div>
                     <div class="text-xs font-bold text-[#3B2314] break-words">${fullText}</div>
                     <div class="grid grid-cols-2 gap-2 pt-1">
-                      <button id="btn-rc-ans-slow" type="button" class="btn-wood rounded-xl py-1.5 px-2 text-xs font-black">🐢 ${t('speak_slow')}</button>
-                      <button id="btn-rc-ans-fast" type="button" class="btn-terracotta rounded-xl py-1.5 px-2 text-xs font-black">⚡ ${t('speak_fast')}</button>
+                      <button id="btn-rc-ans-slow" type="button" class="btn-wood rounded-xl py-1.5 px-2 text-xs font-black">${uiIcon('slow')} ${t('speak_slow')}</button>
+                      <button id="btn-rc-ans-fast" type="button" class="btn-terracotta rounded-xl py-1.5 px-2 text-xs font-black">${uiIcon('fast')} ${t('speak_fast')}</button>
                     </div>
                   </div>
                   <button id="btn-rc-next" type="button" ${isSpeakingAnswer ? 'disabled' : ''} class="w-full btn-gold rounded-2xl py-3.5 text-sm font-black">${isSpeakingAnswer ? t('speaking_wait') : t('next')}</button>
@@ -2881,7 +2882,7 @@
             const expected = receiptState.targetParts[receiptState.picked.length];
             if (found.text !== expected.text) {
               playTone('err');
-              showToast({ru:'Выберите слова по порядку',kk:'Сөздерді ретімен таңдаңыз',en:'Choose the words in order'}[state.uiLang]);
+              showToast({ru:'Выберите слова по порядку',kk:'Сөздерді ретімен таңдаңыз',en:'Choose the words in order'}[state.uiLang], 'error');
               return;
             }
             playTone('click');
@@ -2925,7 +2926,7 @@
             } else {
               receiptState.step = 3;
               const earned = addReward(35, 'tenge', 'receipt');
-              showToast(`${t('correct_toast')}${earned} 🪙`);
+              showToast(`${t('correct_toast')}${earned} 🪙`, 'success');
               speakText(fullText, state.dstLang, state.speechPace || 'slow', null, true);
             }
             renderReceiptGame();
@@ -2949,7 +2950,7 @@
               playTone('ok');
               receiptState.step = 3;
               const earned = addReward(30, 'tenge', 'receipt');
-              showToast(`${t('correct_toast')}${earned} 🪙`);
+              showToast(`${t('correct_toast')}${earned} 🪙`, 'success');
               speakText(fullText, state.dstLang, state.speechPace || 'slow', null, true);
               renderReceiptGame();
             } else {
@@ -2957,7 +2958,7 @@
               playTone('err');
               const disp = document.getElementById('rc-pos-display');
               if (disp) disp.classList.add('shake');
-              showToast(t('wrong_toast'));
+              showToast(t('wrong_toast'), 'error');
               setTimeout(() => disp && disp.classList.remove('shake'), 350);
             }
           } else if (receiptState.posInput.length < 6) {
@@ -3015,7 +3016,7 @@
       const hi = safeState.secret <= mid ? mid : safeState.maxVal;
       const clue = safeState.tensHintShown
         ? `<span class="safe-hint">💡 ${t('hint_safe_range')} ${lo}–${hi} (${NumeralFormatter.format(lo, hintLang)} – ${NumeralFormatter.format(hi, hintLang)})</span>`
-        : t('safe_intro').replace('{min}', safeState.minVal).replace('{max}', safeState.maxVal);
+        : t('safe_intro');
 
       container.innerHTML = `
         <div class="trainer safe-game ${safeState.status!=='playing'?'finished':''}">
@@ -3081,7 +3082,7 @@
                 `).join('')}
                 <button data-sf-key="back" type="button" class="btn-wood rounded-xl py-2 text-base font-black">⌫</button>
                 <button data-sf-key="0" type="button" class="btn-wood rounded-xl py-2 text-lg font-black">0</button>
-                <button data-sf-key="ok" type="button" class="btn-gold rounded-xl py-2 text-xs sm:text-sm font-black">${t('safe_unlock')}</button>
+                <button data-sf-key="ok" type="button" class="btn-green rounded-xl py-2 text-xs sm:text-sm font-black">${t('safe_unlock')}</button>
               </div>
             `
           }
@@ -3135,7 +3136,7 @@
               safeState.status = 'won';
               playTone('ok');
               const earned = addReward(25, 'safe', 'safe');
-              showToast(`${t('correct_toast')}${earned} 🪙`);
+              showToast(`${t('correct_toast')}${earned} 🪙`, 'success');
               speakText(NumeralFormatter.format(safeState.secret, hintLang), hintLang, state.speechPace || 'slow', null, true);
             } else {
               safeState.attemptsLeft--;
@@ -3347,7 +3348,7 @@
 
       const tabBar = `
         <div class="guide-tabs grid grid-cols-4 gap-1 bg-[#EFE0C3] p-1 rounded-2xl border border-[#CFAF82] mb-3">
-          <button data-g-tab="calc" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'calc' ? 'bg-[#8A5328] text-white' : 'text-[#6B4628]'}">🔎 ${t('guide_tab_calc')}</button>
+          <button data-g-tab="calc" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'calc' ? 'bg-[#8A5328] text-white' : 'text-[#6B4628]'}">${uiIcon('search')} ${t('guide_tab_calc')}</button>
           <button data-g-tab="kk" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'kk' ? 'bg-[#3B8CC4] text-white' : 'text-[#6B4628]'}">KZ</button>
           <button data-g-tab="ru" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'ru' ? 'bg-[#D9603B] text-white' : 'text-[#6B4628]'}">RU</button>
           <button data-g-tab="en" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'en' ? 'bg-[#38A852] text-white' : 'text-[#6B4628]'}">EN</button>
@@ -3405,9 +3406,9 @@
                           </div>
                           <div class="flex justify-end gap-1.5">
                             <button data-ex-c="${cIdx}" data-ex-i="${eIdx}" data-ex-pace="slow" type="button"
-                              class="px-2 py-0.5 rounded-full bg-[#FFF0D1] border border-[#D9A226] text-[11px] font-black">🐢 ${t('speak_slow')}</button>
+                              class="px-2 py-0.5 rounded-full bg-[#FFF0D1] border border-[#D9A226] text-[11px] font-black">${uiIcon('slow')} ${t('speak_slow')}</button>
                             <button data-ex-c="${cIdx}" data-ex-i="${eIdx}" data-ex-pace="fast" type="button"
-                              class="px-2 py-0.5 rounded-full bg-[#FFE2D6] border border-[#D9603B] text-[11px] font-black text-[#7A230C]">⚡ ${t('speak_fast')}</button>
+                              class="px-2 py-0.5 rounded-full bg-[#FFE2D6] border border-[#D9603B] text-[11px] font-black text-[#7A230C]">${uiIcon('fast')} ${t('speak_fast')}</button>
                           </div>
                         </div>
                       `).join('')}
@@ -3538,8 +3539,8 @@
                 <div class="flex items-center justify-between mb-1">
                   <span class="text-xs font-black text-[#7A5538]">${c.code} · ${c.title}</span>
                   <div class="flex items-center gap-1.5">
-                    <button data-g-speak="${c.lang}" data-g-pace="slow" type="button" class="px-2 py-1 rounded-full bg-[#FFF0D1] border border-[#D9A226] text-[11px] font-black">🐢 ${t('speak_slow')}</button>
-                    <button data-g-speak="${c.lang}" data-g-pace="fast" type="button" class="px-2 py-1 rounded-full bg-[#FFE2D6] border border-[#D9603B] text-[11px] font-black text-[#7A230C]">⚡ ${t('speak_fast')}</button>
+                    <button data-g-speak="${c.lang}" data-g-pace="slow" type="button" class="px-2 py-1 rounded-full bg-[#FFF0D1] border border-[#D9A226] text-[11px] font-black">${uiIcon('slow')} ${t('speak_slow')}</button>
+                    <button data-g-speak="${c.lang}" data-g-pace="fast" type="button" class="px-2 py-1 rounded-full bg-[#FFE2D6] border border-[#D9603B] text-[11px] font-black text-[#7A230C]">${uiIcon('fast')} ${t('speak_fast')}</button>
                   </div>
                 </div>
                 <div data-output="${c.lang}" class="text-sm sm:text-base font-black leading-snug break-words">${buildLangOutput(c.lang).html}</div>
@@ -3607,11 +3608,11 @@
     function renderMyShopView() {
       const container = document.getElementById('main-content');
       const cats = [
-        {key:'prices',label:mc(21),icon:'₸'}, {key:'safe',label:mc(20),icon:'🔐'},
-        { key: 'basic', label: t('cat_basic'), icon: '🔢', bar: 'bg-[#3B8CC4]' },
-        { key: 'years', label: t('cat_years'), icon: '⏳', bar: 'bg-[#E59E22]' },
-        { key: 'phones', label: t('cat_phones'), icon: '📱', bar: 'bg-[#38A852]' },
-        { key: 'tenge', label: t('cat_tenge'), icon: '🪙', bar: 'bg-[#D9603B]' }
+        {key:'prices',label:mc(21)}, {key:'safe',label:mc(20)},
+        { key: 'basic', label: t('cat_basic') },
+        { key: 'years', label: t('cat_years') },
+        { key: 'phones', label: t('cat_phones') },
+        { key: 'tenge', label: t('cat_tenge') }
       ];
 
       container.innerHTML = `
@@ -3653,10 +3654,12 @@
                 const total = st.ok + st.err;
                 const okPct = total > 0 ? Math.round((st.ok / total) * 100) : 0;
                 const errPct = total > 0 ? (100 - okPct) : 0;
+                if(!total) return `<div class="no-attempts"><div class="flex font-black"><span>${uiIcon(c.key)} ${c.label}</span></div>
+                  <p>${{ru:'Пока нет попыток',kk:'Әзірге әрекет жоқ',en:'No attempts yet'}[state.uiLang]}</p></div>`;
                 return `
                   <div class="rounded-xl bg-[#FFF7E8] border border-[#E2C9A0] p-2.5">
                     <div class="flex items-center justify-between text-xs font-black mb-1.5">
-                      <span>${c.icon} ${c.label}</span>
+                      <span>${uiIcon(c.key)} ${c.label}</span>
                       <span class="text-[11px] font-extrabold text-[#7A5538]">${total}</span>
                     </div>
                     <div class="h-2.5 rounded-full bg-[#E9DAC0] overflow-hidden flex mb-1.5">
@@ -3666,7 +3669,7 @@
                       ` : ''}
                     </div>
                     <div class="flex items-center justify-between gap-1 text-[11px] font-extrabold">
-                      <span class="text-[#248249]">✓ ${st.ok} (${okPct}%)</span>
+                      <span class="text-[#248249]"><b class="accuracy">${okPct}%</b> <span>✓ ${st.ok}</span></span>
                       <span class="text-[#C84225]">✗ ${st.err} (${errPct}%)</span>
                     </div>
                   </div>
@@ -3690,7 +3693,7 @@
           if (!tr) return;
           if (state.coins < tr.price) {
             playTone('err');
-            showToast(t('not_enough'));
+            showToast(t('not_enough'), 'error');
             return;
           }
           playTone('coin');
@@ -3781,22 +3784,22 @@
 
       body.innerHTML = `
         <div class="space-y-2 mb-4">
-          ${toggleRow('set-chk-sound', state.soundOn ? '🔊' : '🔇', t('set_sound'), t('set_sound_sub'), state.soundOn)}
+          ${toggleRow('set-chk-sound', uiIcon(state.soundOn?'sound':'mute'), t('set_sound'), t('set_sound_sub'), state.soundOn)}
           <div class="rounded-2xl bg-[#FFF7E8] border border-[#E2C9A0] p-3 space-y-2">
             <div>
-              <div class="text-xs sm:text-sm font-black text-[#3B2314]">🗣️ ${t('set_speech_mode')}</div>
+              <div class="text-xs sm:text-sm font-black text-[#3B2314]">${uiIcon('voice')} ${t('set_speech_mode')}</div>
               <div class="text-[11px] font-bold text-[#7A5538]">${t('set_speech_mode_sub')}</div>
             </div>
             <div class="grid grid-cols-2 gap-1.5">
-              <button id="btn-pace-slow" type="button" class="py-1.5 rounded-xl text-xs font-black border-2 ${(state.speechPace || 'slow') === 'slow' ? 'bg-[#8A5328] text-white border-[#8A5328]' : 'bg-white text-[#6B4628] border-[#DFC6A0]'}">🐢 ${t('speak_slow')}</button>
-              <button id="btn-pace-fast" type="button" class="py-1.5 rounded-xl text-xs font-black border-2 ${state.speechPace === 'fast' ? 'bg-[#D9603B] text-white border-[#D9603B]' : 'bg-white text-[#6B4628] border-[#DFC6A0]'}">⚡ ${t('speak_fast')}</button>
+              <button id="btn-pace-slow" type="button" class="py-1.5 rounded-xl text-xs font-black border-2 ${(state.speechPace || 'slow') === 'slow' ? 'bg-[#8A5328] text-white border-[#8A5328]' : 'bg-white text-[#6B4628] border-[#DFC6A0]'}">${uiIcon('slow')} ${t('speak_slow')}</button>
+              <button id="btn-pace-fast" type="button" class="py-1.5 rounded-xl text-xs font-black border-2 ${state.speechPace === 'fast' ? 'bg-[#D9603B] text-white border-[#D9603B]' : 'bg-white text-[#6B4628] border-[#DFC6A0]'}">${uiIcon('fast')} ${t('speak_fast')}</button>
             </div>
           </div>
-          ${toggleRow('set-chk-vibe', '📳', t('set_vibe'), t('set_vibe_sub'), state.vibrationOn)}
+          ${toggleRow('set-chk-vibe', uiIcon('vibe'), t('set_vibe'), t('set_vibe_sub'), state.vibrationOn)}
 
-          ${toggleRow('set-chk-colors', '🎨', t('set_colors'), t('set_colors_sub'), state.colorHints)}
-          <button id="btn-set-replay-tour" type="button" class="w-full btn-wood rounded-xl py-2.5 text-xs font-black">🧭 ${t('set_replay_tour')}</button>
-          <button id="btn-set-privacy" type="button" class="w-full btn-wood rounded-xl py-2.5 text-xs font-black">🛡️ ${t('privacy_title')}</button>
+          ${toggleRow('set-chk-colors', uiIcon('colors'), t('set_colors'), t('set_colors_sub'), state.colorHints)}
+          <button id="btn-set-replay-tour" type="button" class="w-full btn-wood rounded-xl py-2.5 text-xs font-black">${uiIcon('compass')} ${t('set_replay_tour')}</button>
+          <button id="btn-set-privacy" type="button" class="w-full btn-wood rounded-xl py-2.5 text-xs font-black">${uiIcon('shield')} ${t('privacy_title')}</button>
         </div>
 
         <!-- About Developer (Drive Player / BuhHelper KZ template) -->
@@ -3872,7 +3875,7 @@
       });
       document.getElementById('btn-copy-card').addEventListener('click', copySupportCard);
       document.getElementById('modal-settings').classList.remove('hidden');
-      pages(body,[t('settings_title'),t('set_about_title')]);
+      pages(body,[{ru:'Общие',kk:'Жалпы',en:'General'}[state.uiLang],t('set_about_title')]);
     }
 
     function openStatsHelpModal() {
@@ -3889,10 +3892,10 @@
           window.NativeBridge.copySupportCard();
         } else {
           await navigator.clipboard.writeText(number);
-          showToast(t('coffee_copied'));
+          showToast(t('coffee_copied'), 'success');
         }
       } catch (_) {
-        showToast(t('coffee_failed'));
+        showToast(t('coffee_failed'), 'error');
       }
     }
 

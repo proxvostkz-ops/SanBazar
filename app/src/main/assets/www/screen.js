@@ -20,7 +20,7 @@ function trimAnswer(game){
   if(i<0)return false;
   game.picked.splice(i);
   game.hintTileId=null;
-  showToast({ru:'Исправьте слово № ',kk:'Сөзді түзетіңіз № ',en:'Try again at word ' }[state.uiLang]+(i+1));
+  showToast({ru:'Исправьте слово № ',kk:'Сөзді түзетіңіз № ',en:'Try again at word ' }[state.uiLang]+(i+1), 'error');
   return true;
 }
 let historyPage=0;
@@ -70,7 +70,12 @@ function fitPanel(host,child,padding){
   if(!child || !host.clientHeight)return;
   const space=Math.max(1,host.clientHeight-padding);
   if(child.style.zoom)child.style.removeProperty('zoom');
-  const height=child.getBoundingClientRect().height;
+  if(child.classList.contains('tight'))child.classList.remove('tight');
+  let height=child.getBoundingClientRect().height;
+  if(height>space+1){
+    child.classList.add('tight');
+    height=child.getBoundingClientRect().height;
+  }
   if(height>space+1){
     let scale=Math.max(.45,Math.min(1,(space-2)/height));
     for(let i=0;i<5;i++){
@@ -99,7 +104,10 @@ function layoutScreen(){
 document.addEventListener('DOMContentLoaded',()=>{
   const observer=new MutationObserver(layoutScreen);
   observer.observe(document.getElementById('main-content'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
-  for(const modal of document.querySelectorAll('[id^=modal-]'))observer.observe(modal,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
+  for(const modal of document.querySelectorAll('[id^=modal-]')){
+    observer.observe(modal,{attributes:true,attributeFilter:['class']});
+    if(modal.firstElementChild)observer.observe(modal.firstElementChild,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  }
   new ResizeObserver(layoutScreen).observe(document.getElementById('main-content'));
   window.addEventListener('resize',layoutScreen);
   window.visualViewport?.addEventListener('resize',layoutScreen);
