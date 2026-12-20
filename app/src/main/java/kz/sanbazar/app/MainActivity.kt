@@ -231,58 +231,67 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         super.onDestroy()
     }
 
+    @Suppress("DEPRECATION")
+    private fun deviceVibrator(): Vibrator? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            getSystemService(VibratorManager::class.java)?.defaultVibrator
+        } else {
+            getSystemService(Vibrator::class.java)
+        }
+
+    // Only request View feedback if the direct call failed.
+    @Suppress("DEPRECATION")
     private fun triggerNativeHaptic(type: String) {
         runOnUiThread {
+            if (isFinishing || isDestroyed || !webView.isAttachedToWindow) return@runOnUiThread
             try {
-                // 1. UI-level haptic feedback (works even on strict One UI / HyperOS LRA motors)
-                val feedbackConst = when (type) {
-                    "ok", "coin" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY
-                    "err" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS
-                    else -> HapticFeedbackConstants.KEYBOARD_TAP
+                val motor = deviceVibrator() ?: return@runOnUiThread
+                if (!motor.hasVibrator()) return@runOnUiThread
+                val duration = when (type) {
+                    "ok" -> 55L
+                    "coin" -> 42L
+                    else -> 32L
                 }
-                @Suppress("DEPRECATION")
-                webView.performHapticFeedback(feedbackConst, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING)
-
-                // 2. Direct Vibrator API with Android 13+ VibrationAttributes(USAGE_TOUCH)
-                val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    val vm = getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
-                    vm.defaultVibrator
-                } else {
-                    @Suppress("DEPRECATION")
-                    getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+                val pattern = when (type) {
+                    "test" -> longArrayOf(0, 90, 95, 90)
+                    "err" -> longArrayOf(0, 40, 55, 55)
+                    else -> null
                 }
-                if (!vibrator.hasVibrator()) return@runOnUiThread
-
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    val effect = when (type) {
-                        "ok" -> VibrationEffect.createOneShot(45L, 230)
-                        "err" -> VibrationEffect.createWaveform(longArrayOf(0L, 45L, 45L, 60L), intArrayOf(0, 240, 0, 240), -1)
-                        "coin" -> VibrationEffect.createOneShot(35L, 220)
-                        else -> VibrationEffect.createOneShot(25L, 180)
-                    }
+                    val effect = if (pattern != null) VibrationEffect.createWaveform(pattern, -1)
+                        else VibrationEffect.createOneShot(duration, VibrationEffect.DEFAULT_AMPLITUDE)
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        val attrs = VibrationAttributes.Builder()
-                            .setUsage(VibrationAttributes.USAGE_TOUCH)
-                            .build()
-                        vibrator.vibrate(effect, attrs)
+                        motor.vibrate(effect, VibrationAttributes.Builder()
+                            .setUsage(VibrationAttributes.USAGE_TOUCH).build())
                     } else {
-                        @Suppress("DEPRECATION")
-                        val audioAttrs = AudioAttributes.Builder()
-                            .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                            .build()
-                        @Suppress("DEPRECATION")
-                        vibrator.vibrate(effect, audioAttrs)
+                        motor.vibrate(effect, touchAudioAttributes())
                     }
+                } else if (pattern != null) {
+                    motor.vibrate(pattern, -1, touchAudioAttributes())
                 } else {
-                    @Suppress("DEPRECATION")
-                    vibrator.vibrate(if (type == "err") 70L else 30L)
+                    motor.vibrate(duration, touchAudioAttributes())
                 }
-            } catch (_: Exception) {}
+            } catch (failure: RuntimeException) {
+                android.util.Log.w("SanBazar", "Touch vibration unavailable", failure)
+                val fallback = when (type) {
+                    "test", "err" -> HapticFeedbackConstants.LONG_PRESS
+                    else -> HapticFeedbackConstants.VIRTUAL_KEY
+                }
+                runCatching { webView.performHapticFeedback(fallback) }
+                    .onFailure { android.util.Log.w("SanBazar", "View feedback unavailable", it) }
+            }
         }
     }
 
+    private fun touchAudioAttributes() = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+        .build()
+
     inner class NativeBridge {
+        @JavascriptInterface
+        fun hasVibrator(): Boolean = deviceVibrator()?.hasVibrator() == true
+
         @JavascriptInterface
         fun copySupportCard() {
             runOnUiThread {

@@ -258,6 +258,34 @@ await input.pressSequentially('335525');
 assert.equal(await ev("document.activeElement.id"),'inp-guide');
 assert.equal(await input.inputValue(),'335525');
 assert.ok(await ev("document.querySelector('[data-output=kk]').getBoundingClientRect().bottom<=innerHeight"));
+// Verify bridge requests independently of sound. Motor output requires a real device.
+await p.setViewportSize({width:390,height:780});
+await ev(`window.hapticCalls=[];window.savedBridge=window.NativeBridge;
+ window.NativeBridge={haptic:t=>hapticCalls.push(t),hasVibrator:()=>true};
+ state.soundOn=false; state.vibrationOn=true; state.srcLang=state.uiLang='ru';
+ openSettingsModal();hapticCalls.length=0`);
+const pulses=()=>ev('hapticCalls.splice(0)');
+await click('#btn-test-vibe');
+await p.waitForTimeout(40);
+assert.deepStrictEqual(await pulses(),['test']);
+await click('#set-chk-vibe');
+assert.ok(await p.locator('#btn-test-vibe').isDisabled());
+await ev("playTone('click');playTone('ok');playTone('err')");
+assert.deepStrictEqual(await pulses(),[]);
+await click('#set-chk-vibe');
+assert.deepStrictEqual(await pulses(),['test']);
+await ev('window.NativeBridge.hasVibrator=()=>false');
+await click('#btn-test-vibe');
+assert.deepStrictEqual(await pulses(),[]);
+assert.ok((await p.locator('#toast').innerText()).includes('Вибромотор'));
+await ev("document.querySelector('#modal-settings').classList.add('hidden'); window.NativeBridge.hasVibrator=()=>true; state.dstLang='kk';initReceiptRound(335525);navigate('receipt');hapticCalls.length=0");
+await pick('үш');
+await p.waitForTimeout(40);
+assert.deepStrictEqual(await pulses(),['click']);
+await pick('мың');
+await p.waitForTimeout(40);
+assert.deepStrictEqual(await pulses(),['err']);
+await ev("window.NativeBridge=window.savedBridge");
 console.log(errors);assert.equal(errors.length,0)
 
 }finally{await b.close()}})()

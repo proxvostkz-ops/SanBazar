@@ -481,9 +481,9 @@ html,body,#app{height:100%;overflow:hidden;overscroll-behavior:none}
  #app #tour-body img{float:left;width:110px;height:110px;margin:0 12px 6px 0}
  #app #settings-modal-body>div:not(.page-bar){display:grid;grid-template-columns:1fr 1fr;align-content:start}
  #app #settings-modal-body>.page-bar+div{grid-template-rows:auto auto auto}
- #app #settings-modal-body>.page-bar+div>div{grid-row:1/2;grid-column:2;align-content:center}
+ #app #settings-modal-body>.page-bar+div>div:not(.vibe-row){grid-row:1/2;grid-column:2;align-content:center}
  #app #settings-modal-body>.page-bar+div>label:first-child{grid-row:1}
- #app #settings-modal-body>.page-bar+div>label:nth-child(3){grid-column:1;grid-row:2}
+ #app #settings-modal-body>.page-bar+div>.vibe-row{grid-column:1;grid-row:2}
  #app #settings-modal-body>.page-bar+div>label:nth-child(4){grid-column:2;grid-row:2}
  #app #settings-modal-body>.page-bar+div>:is(label,div){padding:5px}
  #app #settings-modal-body>.page-bar+div>div>div:last-child{margin-top:4px}
@@ -586,3 +586,7 @@ html,body,#app{height:100%;overflow:hidden;overscroll-behavior:none}
   #app .receipt-screen .segments{margin-top:-4px}
   #app .receipt-screen .segments>div{border-radius:10px 10px 16px 16px}
 }
+
+#app #settings-modal-body .vibe-row label{flex:1;min-width:0;background:none;border:0;padding:0}
+#app #settings-modal-body #btn-test-vibe{border:1px solid #96c6b5;border-radius:11px;background:var(--mint);color:var(--pine);padding-inline:10px;font-size:var(--small)}
+#app #settings-modal-body #btn-test-vibe:disabled{background:#eeeae0;border-color:#ded7c8;color:#655f50}
