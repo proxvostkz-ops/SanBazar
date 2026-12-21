@@ -1066,7 +1066,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 1.2.9 · Алматы, Казахстан',
+        set_version: 'Версия 1.2.10 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1199,7 +1199,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '1.2.9 нұсқасы · Алматы, Қазақстан',
+        set_version: '1.2.10 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1332,7 +1332,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 1.2.9 · Almaty, Kazakhstan',
+        set_version: 'Version 1.2.10 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -1488,6 +1488,11 @@
       scheduleAudioSuspend(3500);
     }
 
+    // Hardware availability is separate from the saved user preference.
+    function readVibratorSupport() {
+      try { return window.NativeBridge?.hasVibrator?.(); } catch (_) { return undefined; }
+    }
+    let motorAvailable = readVibratorSupport();
     let hapticSequence = 0;
     // Defer generic feedback until the handler has chosen a specific effect.
     document.addEventListener('click', event => {
@@ -1501,7 +1506,7 @@
     }, true);
 
     function triggerHaptic(type) {
-      if (!state.vibrationOn) return;
+      if (!state.vibrationOn || motorAvailable === false) return;
       hapticSequence++;
       if (window.NativeBridge && window.NativeBridge.haptic) { try { window.NativeBridge.haptic(type); return; } catch(_){} }
       if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.iosHaptic) { try { window.webkit.messageHandlers.iosHaptic.postMessage(type); return; } catch(_){} }
@@ -3777,6 +3782,8 @@
     }
 
     function openSettingsModal() {
+      motorAvailable = readVibratorSupport();
+      const unavailable = {ru:'На устройстве нет вибромотора',kk:'Құрылғыда діріл моторы жоқ',en:'This device has no vibration motor'}[state.uiLang];
       playTone('click');
       const body = document.getElementById('settings-modal-body');
 
@@ -3809,8 +3816,14 @@
             </div>
           </div>
           <div class="vibe-row flex items-center rounded-2xl">
+            ${motorAvailable === false ? `
+              <span class="text-lg shrink-0">${uiIcon('vibe')}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-black">${t('set_vibe')}</div>
+                <div id="vibe-unavailable" class="text-[11px] mt-0.5">${unavailable}</div>
+              </div>` : `
             ${toggleRow('set-chk-vibe', uiIcon('vibe'), t('set_vibe'), t('set_vibe_sub'), state.vibrationOn)}
-            <button type="button" id="btn-test-vibe" ${state.vibrationOn?'':'disabled'}>${{ru:'Тест',kk:'Сынау',en:'Test'}[state.uiLang]}</button>
+            <button type="button" id="btn-test-vibe" ${state.vibrationOn?'':'disabled'}>${{ru:'Тест',kk:'Сынау',en:'Test'}[state.uiLang]}</button>`}
           </div>
 
           ${toggleRow('set-chk-colors', uiIcon('colors'), t('set_colors'), t('set_colors_sub'), state.colorHints)}
@@ -3871,17 +3884,15 @@
       const testVibe = document.getElementById('btn-test-vibe');
       function previewVibration() {
         if (!state.vibrationOn) return;
-        let available;
-        try { available = window.NativeBridge?.hasVibrator?.(); } catch (_) {}
-        if (available === false) {
+        if (readVibratorSupport() === false) {
           showToast({ru:'Вибромотор недоступен на этом устройстве',kk:'Бұл құрылғыда діріл қолжетімсіз',en:'No vibrator available on this device'}[state.uiLang], 'error');
           return;
         }
         triggerHaptic('test');
         showToast({ru:'Нет двух импульсов? Проверьте вибрацию при касании в настройках Android.',kk:'Екі діріл сезілмеді ме? Android баптауларынан түрту дірілін тексеріңіз.',en:'No double pulse? Check touch vibration in Android settings.'}[state.uiLang]);
       }
-      testVibe.addEventListener('click', previewVibration);
-      document.getElementById('set-chk-vibe').addEventListener('change', (e) => {
+      testVibe?.addEventListener('click', previewVibration);
+      document.getElementById('set-chk-vibe')?.addEventListener('change', (e) => {
         state.vibrationOn = e.target.checked;
         saveState();
         testVibe.disabled = !state.vibrationOn;

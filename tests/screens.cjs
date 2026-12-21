@@ -278,6 +278,20 @@ await ev('window.NativeBridge.hasVibrator=()=>false');
 await click('#btn-test-vibe');
 assert.deepStrictEqual(await pulses(),[]);
 assert.ok((await p.locator('#toast').innerText()).includes('Вибромотор'));
+for (const [width,height] of [[800,1280],[1280,800],[960,528],[390,780]]) {
+  await p.setViewportSize({width,height});
+  for (const language of ['ru','kk','en']) {
+    await p.evaluate(lang=>{state.uiLang=lang;openSettingsModal();layoutScreen();playTone('ok')},language);
+    assert.equal(await p.locator('#vibe-unavailable:visible').count(),1);
+    assert.equal(await p.locator('#btn-test-vibe,#set-chk-vibe').count(),0);
+    assert.equal(await ev('state.vibrationOn'),true);
+    assert.deepStrictEqual(await pulses(),[]);
+    assert.ok(await ev("document.querySelector('#modal-settings>div').getBoundingClientRect().bottom<=innerHeight"));
+  }
+}
+await p.setViewportSize({width:390,height:780});
+await ev("state.uiLang='ru';window.NativeBridge.hasVibrator=()=>true;openSettingsModal()");
+assert.ok(await p.locator('#btn-test-vibe').isEnabled());
 await ev("document.querySelector('#modal-settings').classList.add('hidden'); window.NativeBridge.hasVibrator=()=>true; state.dstLang='kk';initReceiptRound(335525);navigate('receipt');hapticCalls.length=0");
 await pick('үш');
 await p.waitForTimeout(40);

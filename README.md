@@ -1,4 +1,4 @@
-# SanBazar 1.2.9 · Android
+# SanBazar 1.2.10 · Android
 
 This is the public Android source project. Google Play release preparation is described in [PUBLISHING.md](PUBLISHING.md). All games are free. The Android app can request one Google App Open ad at a cold launch when production AdMob IDs are configured.
 
