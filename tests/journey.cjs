@@ -30,7 +30,7 @@ const {chromium}=require('playwright');
  }`);
  assert.equal(await ev('receiptState.step'),3);
  assert.equal(await ev("addReward(35,'tenge','receipt')"),0);
- assert.equal(await ev('state.coins'),824);
+ assert.equal(await ev('state.coins'),808);
  await p.reload();await play('receipt');
  assert.equal(await ev('receiptState.step===1&&!receiptState.counted'),true);
  await play('shop_game');

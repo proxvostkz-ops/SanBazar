@@ -2,7 +2,7 @@
   "name": "sanbazar-checks",
   "private": true,
   "scripts": {
-    "test": "node tests/all-amounts.cjs && node tests/screens.cjs && node tests/journey.cjs && node tests/rewards.cjs && node tests/voice.cjs && node tests/atlas.cjs && node tests/usability.cjs"
+    "test": "node tests/all-amounts.cjs && node tests/screens.cjs && node tests/journey.cjs && node tests/rewards.cjs && node tests/economy.cjs && node tests/voice.cjs && node tests/atlas.cjs && node tests/usability.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

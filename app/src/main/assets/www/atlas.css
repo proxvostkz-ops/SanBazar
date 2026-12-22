@@ -133,3 +133,14 @@
  .section-list .row-art{max-height:38px}
  .section-list small{font-size:12px;line-height:1.08}
 }
+
+.daily .daily-score{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:3px 8px;line-height:1.1;min-width:74px}
+.practice-meter{font-size:12px;letter-spacing:0;font-weight:800}
+.practice-meter>span{display:flex;gap:2px;margin-top:3px}
+.practice-meter i{flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,#075c50 var(--done),#a36923aa var(--done))}
+.practice-award{position:fixed;z-index:99999;pointer-events:none;top:12%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 20px;border:2px solid #ffe196;border-radius:18px;background:#10564d;color:#ffedac;font-weight:900;box-shadow:0 5px 15px #44290044}
+@media(prefers-reduced-motion:no-preference){
+.practice-award{animation:coinRise 2.3s ease both}
+@keyframes coinRise{0%{opacity:0;transform:translate(-50%,16px) scale(.8)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-20px)}}}
+.collectible.saving{outline:3px solid #148979;outline-offset:-3px}
+.goal-progress{display:block;width:100%;height:10px;accent-color:#158477}

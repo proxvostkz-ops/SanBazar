@@ -48,6 +48,6 @@ const assert=require('node:assert/strict');
  return {earned:after-coins,total:total-after,replay:replay-total,chests:state.chests,repeat};
  });
  console.log(res,errors);assert.deepEqual(errors,[]);
- assert.equal(res.earned,500);assert.equal(res.total,390);assert.equal(res.replay,0);assert.equal(res.chests,0);
+ assert.equal(res.earned,20);assert.equal(res.total,390);assert.equal(res.replay,0);assert.equal(res.chests,0);
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

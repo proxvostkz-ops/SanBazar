@@ -74,7 +74,7 @@ function showcase(){
     <div class="catalog">${allItems().sort((a,b)=>a.price-b.price).map(({id,name,price})=>{
       const owned=state.trophies.includes(id);
       const label=name[state.uiLang]+' · '+(owned?t('owned'):price+' 🪙');
-      return `<button class="collectible ${owned?'collected':''}" data-item="${id}" aria-label="${label}" title="${label}">
+      return `<button class="collectible ${state.goal===id?'saving ':''}${owned?'collected':''}" data-item="${id}" aria-label="${label}" title="${label}">
         ${art(id)}<b>${owned?'✓':price}</b></button>`
     }).join('')}</div>`;
 }
@@ -84,20 +84,31 @@ function inspectItem(id){
   if(!item)return;
   const owned=state.trophies.includes(id),cost=item.price;
   const title=item.name[state.uiLang];
+  const tracking=state.goal===id;
+  const goal=act(tracking?say('Убрать цель','Мақсатты алып тастау','Clear goal'):say('Копить на трофей','Жинауды бастау','Set savings goal'),()=>{
+    state.goal=tracking?null:id;saveState();renderMyShopView();inspectItem(id)
+  });
   const caption=owned?t('owned'):state.coins<cost?say('Не хватает','Жетіспейді','Needed')+' '+(cost-state.coins)+' 🪙':say('После покупки','Сатып алғаннан кейін','After purchase')+' · '+(state.coins-cost)+' 🪙';
-  sheet(title,`<div class="item-preview">${art(id)}</div>`+banner(owned?'✓ '+caption:caption,owned?'':say('Баланс','Баланс','Balance')+' · '+state.coins+' 🪙'),
+  sheet(title,`<div class="item-preview">${art(id)}</div>`+banner(owned?'✓ '+caption:caption,owned?'':say('Баланс','Баланс','Balance')+' · '+state.coins+' 🪙')+(tracking?goalBar(item):''),
     [act(say('К витрине','Сөреге','Display'),closePanel),...owned?[]:[act(t('buy')+' · '+cost+' 🪙',()=>{
       if(state.trophies.includes(id)||state.coins<cost)return;
+      if(tracking)state.goal=null;
       state.coins-=cost;state.trophies.push(id);
       saveState();updateHUD();playTone('coin');renderMyShopView();inspectItem(id)
-    },'gold')]],closePanel);
+    },'gold'),goal]],closePanel);
   if(!owned&&state.coins<cost)el('journey').querySelector('.gold').disabled=true;
 }
+function goalBar(item){
+  const n=Math.min(state.coins,item.price);
+  return '<div>★ '+item.name[state.uiLang]+' · '+n+' / '+item.price+' 🪙<progress class="goal-progress" max="'+item.price+'" value="'+n+'"></progress></div>';
+}
 function collectionMenu(){
+  const goal=allItems().find(x=>x.id===state.goal);
   const level=Math.ceil(state.trophies.length/6);
-  sheet(say('Профиль','Бейін','Profile'),banner(say('Уровень','Деңгей','Level')+' '+level+' · '+(state.xp||0)+' XP',state.trophies.length+' / '+allItems().length+' · '+state.coins+' 🪙','art/display.jpg'),[
+  sheet(say('Профиль','Бейін','Profile'),banner(say('Уровень','Деңгей','Level')+' '+level+' · '+(state.xp||0)+' XP',state.trophies.length+' / '+allItems().length+' · '+state.coins+' 🪙','art/display.jpg')+(goal?goalBar(goal):''),[
     act(say('Витрина','Сөре','Display'),displayCase,'green'),
-    act(say('Достижения','Жетістіктер','Badges'),badges)
+    act(say('Достижения','Жетістіктер','Badges'),badges),
+    act('★ '+practiceTime(),practiceInfo)
   ])
 }
 function displayCase(){navigate('shop')}
@@ -127,6 +138,7 @@ function badges(){
     [say('Опыт','Тәжірибе','XP'),state.xp||0,[10,50,150,500,1000]],
     [lessonsTitle()+' '+target(),d.passed.length,[1,3,6,9,12]],
     [say('Коллекционер','Жинаушы','Collector'),state.trophies.length,[2,6,12,24,30,36]],
+    [say('Дни практики от 5 мин','5 минуттан ұзақ күндер','Days with 5+ min'),state.wallet?.days||0,[7,14,30,60,90]],
     [say('Серия дней','Күндер','Daily streak'),state.streak,[2,3,7,14,30]],
     [say('Без помощи','Көмексіз','Unassisted'),count,[1,10,50,100,500]],
     [say('Полиглот','Полиглот','Polyglot'),new Set(Object.entries(state.directions).filter(([,v])=>v.passed.length).map(([k])=>k.split('_')[1])).size,[3]]

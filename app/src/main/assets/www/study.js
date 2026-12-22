@@ -47,18 +47,18 @@ function lesson(i,step=0){
   const title=(i+1)+'. '+l.name+' · '+target();
   const advance=()=>lesson(i,step+1);
   const footer=`<b>${step+1} / 6</b> <progress max="6" value="${step+1}"></progress>`;
-  if(step===0)return sheet(title,banner(l.example,l.rule,'art/lessons.jpg'),group(l.word.includes(' ')&&listen(l.word,'slow'),listen(l.word),act(nextText(),advance,'gold')),exit,footer);
+  if(step===0)return practiceSheet(title,banner(l.example,l.rule,'art/lessons.jpg'),group(l.word.includes(' ')&&listen(l.word,'slow'),listen(l.word),act(nextText(),advance,'gold')),exit,footer);
   const samples=[ [3,7,8,5],[13,17,18,16],[30,70,60,90],[23,27,58,62],[200,300,500,600],[123,325,410,907],[1150,2150,4235,1010],[111111,335525,140255,231005],[650,1250,3450,560],[700,705,777,747],[1991,2024,2000,2012],[89,5684,12950,335525] ][i];
   if(i===0&&step===1){
     function basics(page){
       const nums=page===0?range(6):range(5,6);
-      sheet(title,'',nums.map(n=>act(n+' · '+fmt(n)+' 🔊',()=>speakText(fmt(n),state.dstLang))).concat(
+      practiceSheet(title,'',nums.map(n=>act(n+' · '+fmt(n)+' 🔊',()=>speakText(fmt(n),state.dstLang))).concat(
         act(page===0?'6 – 10 →':nextText(),page===0?()=>basics(1):advance,'gold')
       ),page===0?exit:()=>basics(0),footer)
     }
     return basics(0)
   }
-  if(step===1)return sheet(title,`<div class="jlist">${samples.map(n=>`<button data-sample="${n}"><b>${n}${i===9?' 007':''}</b> ${studyWord(n,i)} 🔊</button>`).join('')}</div>`,[act(nextText(),advance,'green')],exit,footer),
+  if(step===1)return practiceSheet(title,`<div class="jlist">${samples.map(n=>`<button data-sample="${n}"><b>${n}${i===9?' 007':''}</b> ${studyWord(n,i)} 🔊</button>`).join('')}</div>`,[act(nextText(),advance,'green')],exit,footer),
     el('journey').querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>speakText(studyWord(+b.dataset.sample,i),state.dstLang,'fast'));
   if(step===2||step===3){
     const n=samples[step===2?2:0];
@@ -76,7 +76,7 @@ function buildWords(title,phrase,next,exit,picked=[],tiles){
   const parts=phrase.toLowerCase().split(' ');
   tiles||=shuffle(parts.map((text,id)=>({text,id})));
   const ready=picked.length===parts.length;
-  sheet(title,banner(ready?'✓ '+phrase:say('Соберите фразу','Сөйлем құраңыз','Build the phrase'),ready?'':picked.map(p=>p.text).join(' ')||'…'),
+  practiceSheet(title,banner(ready?'✓ '+phrase:say('Соберите фразу','Сөйлем құраңыз','Build the phrase'),ready?'':picked.map(p=>p.text).join(' ')||'…'),
     ready?[act(nextText(),next,'green')]:tiles.filter(x=>!picked.includes(x)).map(x=>act(x.text,()=>{
       if(parts[picked.length]!==x.text){showToast(say('Попробуйте другое слово','Басқа сөз таңдаңыз','Try a different word'),'error');return}
       buildWords(title,phrase,next,exit,picked.concat(x),tiles)
@@ -93,7 +93,7 @@ function quiz(title,n,pool,kind,next,exit,i=-1,footer='',onResult=()=>{},context
       listen(word,'slow'),listen(word),act(ok?nextText():again(),ok?next:()=>quiz(title,n,pool,kind,next,exit,i,footer,onResult,context),'gold')
     ],exit,footer)
   };
-  sheet(title,banner(audio?'♫  🔊':kind==='reverse'?digits(n):word,context||target()),choices.map(v=>act(kind==='reverse'?studyWord(v,i):digits(v),()=>choose(v))).concat(listen(word)),exit,footer);
+  practiceSheet(title,banner(audio?'♫  🔊':kind==='reverse'?digits(n):word,context||target()),choices.map(v=>act(kind==='reverse'?studyWord(v,i):digits(v),()=>choose(v))).concat(listen(word)),exit,footer);
   if(audio)speakText(word,lang,'fast');
 }
 
@@ -106,7 +106,7 @@ function placement(i=0,score=0){
     ])
   }
   const n=probes[i];
-  sheet(title+' · '+(i+1)+'/5',banner(fmt(n),target()),shuffle([n,...nearby(n)]).map(x=>act(String(x),()=>placement(i+1,score+Number(x===n)))))
+  practiceSheet(title+' · '+(i+1)+'/5',banner(fmt(n),target()),shuffle([n,...nearby(n)]).map(x=>act(String(x),()=>placement(i+1,score+Number(x===n)))))
 }
 function emptyFavourites(){
   sheet(say('Избранное','Таңдаулы','Favourites'),banner('☆',say('Откройте число в словаре и нажмите ☆','Сөздіктен санды ашып, ☆ басыңыз','Open a dictionary entry and tap ☆'),'art/favourites.jpg'),[act(dictTitle(),()=>dictionary(),'green')])
@@ -122,7 +122,7 @@ function dictionary(groupIndex=0,page=0,exit=studyMenu){
   const go=(g,p=0)=>dictionary(g,p,exit),reset=()=>go(groupIndex,page);
   const list=nums.slice(page*size,page*size+size);
   const rows=list.map((x,i)=>`<button data-num="${i}"><b>${favNumber(x).toLocaleString('ru')}</b>${dictWord(favNumber(x),favGroup(x,groupIndex))} 🔊</button>`).join('');
-  sheet(dictTitle()+' · '+target(),`<div class="jrow"><button id="dcat">${name} ▾</button></div><div class="jlist">${rows||say('Пока пусто','Әзірше бос','No favourites yet')}</div>`,group(
+  practiceSheet(dictTitle()+' · '+target(),`<div class="jrow"><button id="dcat">${name} ▾</button></div><div class="jlist">${rows||say('Пока пусто','Әзірше бос','No favourites yet')}</div>`,group(
     list.length&&act(say('Карточки','Карталар','Cards'),()=>cards(nums,0,reset,groupIndex),'green'),
     list.length&&act(say('Проверить себя','Өзіңді тексер','Check yourself'),()=>dictDrill(nums,groupIndex,reset),'gold')
   ),exit,`<button id="dp" ${page?'':'disabled'}>‹</button><b>${page+1} / ${Math.max(1,Math.ceil(nums.length/size))}</b><button id="dn" ${nums.length>(page+1)*size?'':'disabled'}>›</button>`);
@@ -135,7 +135,7 @@ function dictionary(groupIndex=0,page=0,exit=studyMenu){
     const matches=v=>favNumber(v)===n&&favGroup(v,0)===type;
     speakEntry();
     function speakEntry(){
-      sheet(dictTitle(),banner(n.toLocaleString('ru'),word,'art/dictionary.jpg'),[listen(word,'slow'),listen(word),act((d.stars.some(matches)?'★ ':'☆ ')+say('Избранное','Таңдаулы','Favourites'),()=>{
+      practiceSheet(dictTitle(),banner(n.toLocaleString('ru'),word,'art/dictionary.jpg'),[listen(word,'slow'),listen(word),act((d.stars.some(matches)?'★ ':'☆ ')+say('Избранное','Таңдаулы','Favourites'),()=>{
       d.stars=d.stars.some(matches)?d.stars.filter(v=>!matches(v)):[...d.stars,{n,g:type}];saveState();speakEntry()
       }),act(dictTitle(),reset)],reset);
       speakText(word,state.dstLang,'fast')
@@ -162,7 +162,7 @@ function cards(nums,i=0,exit=studyMenu,g=0,reveal=false,grades={}){
   }
   const n=favNumber(nums[i]),groupId=favGroup(nums[i],g),word=dictWord(n,groupId);
   const grade=ok=>{if(!(i in grades)){remember(n,ok,groupId===7?'year':'cardinal');grades[i]=ok;saveState()}skip()};
-  sheet('★ '+(i+1)+' / '+nums.length,banner(n.toLocaleString('ru'),reveal?word:'…','art/cards.jpg'),reveal?[act(say('В повторение','Кейін қайталау','Review later'),()=>grade(false)),act(say('Знаю','Білемін','Got it'),()=>grade(true),'green'),listen(word)]:[act(say('Открыть перевод','Аударманы ашу','Reveal'),()=>advance(i,true),'gold'),act(say('Пропустить →','Өткізу →','Skip →'),skip)],exit);
+  practiceSheet('★ '+(i+1)+' / '+nums.length,banner(n.toLocaleString('ru'),reveal?word:'…','art/cards.jpg'),reveal?[act(say('В повторение','Кейін қайталау','Review later'),()=>grade(false)),act(say('Знаю','Білемін','Got it'),()=>grade(true),'green'),listen(word)]:[act(say('Открыть перевод','Аударманы ашу','Reveal'),()=>advance(i,true),'gold'),act(say('Пропустить →','Өткізу →','Skip →'),skip)],exit);
   let x;
   el('journey').ontouchstart=e=>x=e.touches[0].clientX;
   el('journey').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>75)advance(Math.max(0,i+(dx<0?1:-1)))};

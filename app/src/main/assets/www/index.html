@@ -507,7 +507,8 @@
 <link rel="stylesheet" href="journey.css">
   <link rel="stylesheet" href="illustrations.css">
 <script defer src="progress.js"></script>
-<script defer src="journey.js"></script>
+<script defer src="economy.js"></script>
+  <script defer src="journey.js"></script>
 <script defer src="study.js"></script>
 <script defer src="challenges.js"></script>
 <script defer src="collection.js"></script>
@@ -1087,7 +1088,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 2.0.5 · Алматы, Казахстан',
+        set_version: 'Версия 2.0.6 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1211,7 +1212,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '2.0.5 нұсқасы · Алматы, Қазақстан',
+        set_version: '2.0.6 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1335,7 +1336,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 2.0.5 · Almaty, Kazakhstan',
+        set_version: 'Version 2.0.6 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -2000,9 +2001,10 @@
       const g=gameState();
       if(g?.counted)return 0;
       if(g)g.counted=true;
-      const finalCoins = g?.shown?0:roundUsedHint?Math.floor(coins/2):coins;
+      const points = g?.shown?0:roundUsedHint?Math.floor(coins/2):coins;
       if(g?.shown||currentView==='prices'&&marketBook().run?.items[marketBook().run.index]?.shown){snapshot();saveState();return 0}
       noticeAttempt(masteryCat,true);
+      const finalCoins=trainerReward(points);
       state.coins += finalCoins;
       markDay();
 
@@ -2090,6 +2092,7 @@
       stopAllSpeech();
       playTone('click');
       currentView = view;
+      practiceStart();
       updateHUD();
       renderView();
       if(['shop_game','dalapay','receipt','safe'].includes(view))resetIdleHintTimer(true);
@@ -2363,7 +2366,7 @@
             playTone('ok');
             const reward = shopState.range === 'years' ? 25 : (shopState.range === '999' ? 20 : 15);
             const earned = addReward(reward, shopState.range === 'years' ? 'years' : 'basic', 'shop');
-            showToast(`${t('correct_toast')}${earned} 🪙`, 'success');
+            showToast(earned ? t('correct_toast')+earned+' 🪙' : t('correct_toast').replace(' +',''), 'success');
             speakText(expectedStr, state.dstLang, state.speechPace || 'slow', shopState.targetParts.map(p => p.text), true);
             renderShopGame();
           } else {
@@ -2577,7 +2580,7 @@
           if (dalaState.step >= dalaState.blocks.length) {
             dalaState.completed = true;
             const earned = addReward(30, 'phones', 'dalapay');
-            showToast(`${t('correct_toast')}${earned} 🪙`, 'success');
+            showToast(earned ? t('correct_toast')+earned+' 🪙' : t('correct_toast').replace(' +',''), 'success');
             const fullPhoneWords = dalaState.blocks.map(b => NumeralFormatter.formatPhoneBlock(b, dictLang)).join(' ');
             speakText(fullPhoneWords, dictLang, 'fast', null, true);
           } else if (state.soundOn&&dalaState.audioOnly) {
@@ -2924,7 +2927,7 @@
             } else {
               receiptState.step = 3;
               const earned = addReward(35, 'tenge', 'receipt');
-              showToast(`${t('correct_toast')}${earned} 🪙`, 'success');
+              showToast(earned ? t('correct_toast')+earned+' 🪙' : t('correct_toast').replace(' +',''), 'success');
               speakText(fullText, state.dstLang, state.speechPace || 'slow', null, true);
             }
             renderReceiptGame();
@@ -2948,7 +2951,7 @@
               playTone('ok');
               receiptState.step = 3;
               const earned = addReward(30, 'tenge', 'receipt');
-              showToast(`${t('correct_toast')}${earned} 🪙`, 'success');
+              showToast(earned ? t('correct_toast')+earned+' 🪙' : t('correct_toast').replace(' +',''), 'success');
               speakText(fullText, state.dstLang, state.speechPace || 'slow', null, true);
               renderReceiptGame();
             } else {
@@ -3137,7 +3140,7 @@
               safeState.status = 'won';
               playTone('ok');
               const earned = addReward(25, 'safe', 'safe');
-              showToast(`${t('correct_toast')}${earned} 🪙`, 'success');
+              showToast(earned ? t('correct_toast')+earned+' 🪙' : t('correct_toast').replace(' +',''), 'success');
               speakText(NumeralFormatter.format(safeState.secret, hintLang), hintLang, state.speechPace || 'slow', null, true);
             } else {
               safeState.attemptsLeft--;

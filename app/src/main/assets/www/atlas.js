@@ -26,7 +26,7 @@ function renderMapView(){
     <button id="prices-start" class="daily" style="--scene:url('${ASSETS.map}')">
       <span class="daily-line"><time id="shift-clock">${shiftClock()}</time> · ${dailyName()}</span>
       <strong>${info.title}</strong>
-      <span class="daily-score">${info.done===5?'✓ ':''}${info.done}/5 <b>›</b></span>
+      <span class="daily-score"><span>${info.done===5?'✓ ':''}${info.done}/5 ›</span>${practiceMeter()}</span>
       <span class="track"><i style="width:${20*info.done}%"></i></span>
     </button>
     <div class="atlas-grid">${sectionIds.map((id,i)=>`

@@ -83,6 +83,7 @@ function startShift(previous=false){
         if(!last.includes(n)&&!items.some(v=>v.n===n))break;
       }
       if(k===8&&due.length)n=due.shift();
+      if(k===1&&j===0)n=due.find(v=>v>=min&&v<min+width&&d.words['cardinal_'+v]?.fail)||n;
       items.push({k,n});
     }
     d.recent=[...last,...items.map(x=>x.n)].slice(-30);
@@ -94,10 +95,10 @@ function startShift(previous=false){
     if(d[key]!==r||r.index!==step)return;
     r.index++;gainXP(10);markDay();
     if(r.index<5){saveState();updateHUD();return startShift(previous||r.slot!==shiftSlot())}
-    const amount=d.shifts[r.slot]?0:50;
+    const amount=d.shifts[r.slot]?0:dailyQuestReward();
     state.coins+=amount;d.shifts[r.slot]=true;delete d[key];
     saveState();updateHUD();renderView();playTone('coin');
-    sheet(shiftTitle(r.kind),banner('✓ 5 / 5 · +'+amount+' 🪙',shiftClock(),ASSETS.marmot),[act(t('back_map'),()=>navigate('map'),'green')],closePanel);
+    sheet(shiftTitle(r.kind),banner('✓ 5 / 5'+(amount?' · +20 🪙':''),shiftClock(),ASSETS.marmot),[act(t('back_map'),()=>navigate('map'),'green')],closePanel);
   };
   const {k,n}=r.items[step],title=shiftTitle(k)+' · '+(step+1)+'/5';
   if(k===1)return buildWords(title,fmt(n),next,challengeMenu);
@@ -108,7 +109,7 @@ function startShift(previous=false){
 }
 function chooseOne(title,prompt,answer,others,next,back,hint=''){
   const choices=shuffle([...new Set([answer,...others])].slice(0,4));
-  sheet(title,banner(prompt,hint),choices.map(label=>act(label,()=>{
+  practiceSheet(title,banner(prompt,hint),choices.map(label=>act(label,()=>{
     const ok=label===answer;playTone(ok?'ok':'err');
     sheet(title,banner(ok?mc(8):again(),answer),[listen(answer),act(ok?nextText():again(),ok?next:()=>chooseOne(title,prompt,answer,others,next,back,hint),'green')],back)
   })),back)
@@ -130,7 +131,7 @@ function typing(title,n,next,exit){
     const diff=[...w].findIndex((c,i)=>c!==val[i]);
     sheet(title,banner(ok?'✓ '+w:again(),ok?n:escapeText(val)+' → '+w+' · № '+(diff===-1?w.length+1:diff+1)),[listen(w),act(ok?nextText():again(),ok?next:()=>typing(title,n,next,exit),'green')],exit)
   };
-  sheet(say('Напишите число','Санды жазыңыз','Write the number'),banner(n+' · '+target(),say('Введите число словами','Санды сөзбен жазыңыз','Type the number in words'),'art/writing.jpg')+form,[listen(w),act('✓ '+say('Проверить','Тексеру','Check'),check,'gold')],exit);
+  practiceSheet(say('Напишите число','Санды жазыңыз','Write the number'),banner(n+' · '+target(),say('Введите число словами','Санды сөзбен жазыңыз','Type the number in words'),'art/writing.jpg')+form,[listen(w),act('✓ '+say('Проверить','Тексеру','Check'),check,'gold')],exit);
   const input=el('written');input.onkeydown=e=>{if(e.key==='Enter')check()};
   el('journey').querySelectorAll('.letters button').forEach(b=>{
     b.onmousedown=e=>e.preventDefault();
@@ -153,11 +154,11 @@ function album(){
   pagesOf(say('Альбом','Альбом','Album'),profile().album,x=>act(x,()=>speakText(x,state.dstLang,'fast')),bonusMenu,0,4,banner('★ '+profile().album.length,target(),'art/album.jpg'))
 }
 function bonus(k){
-  const title=target()+' · '+(state.chests?'20 🪙':mc(5)),d=profile();
+  const title=target()+' · '+(state.chests?'2 🪙':mc(5)),d=profile();
   const n=1+Math.floor(Math.random()*100);
   let expression;
   const finish=()=>{
-    const prize=state.chests?20:0;
+    const prize=state.chests?2:0;
     if(prize){state.chests--;state.coins+=prize;state.xp=(state.xp||0)+15}
     if(expression&&!d.album.includes(expression))d.album.push(expression);
     saveState();updateHUD();playTone('ok');
@@ -204,7 +205,7 @@ function story(i,j,reveal=false){
     sheet(title,banner('✓ '+n+(j===2?' · 3/3':'')+(earned?' · +30 🪙':''),line,img),[listen(line),act(j===2?storyName():nextText(),j===2?storyList:()=>story(i,j+1),'green')],storyList)
   };
   const hidden=j>0&&state.soundOn&&!reveal;
-  sheet(title+' · '+(j+1)+'/3',banner(hidden?'♫  🔊':line,target(),img),shuffle([n,...nearby(n)]).map(v=>act(String(v),()=>choose(v))).concat(group(listen(line),hidden&&act(say('Текст','Мәтін','Text'),()=>story(i,j,true)))),storyList);
+  practiceSheet(title+' · '+(j+1)+'/3',banner(hidden?'♫  🔊':line,target(),img),shuffle([n,...nearby(n)]).map(v=>act(String(v),()=>choose(v))).concat(group(listen(line),hidden&&act(say('Текст','Мәтін','Text'),()=>story(i,j,true)))),storyList);
   if(hidden)speakText(line,state.dstLang,'fast')
 }
 
