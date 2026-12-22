@@ -151,9 +151,10 @@ function finishTour(route){
   if(route==='basics')lessonList();
   if(route==='test')placement();
 }
-function tourBack(){
+function tourBack(from=tourSlideIdx){
+  if(from!==tourSlideIdx)return;
   if(!firstTour&&tourSlideIdx<=1)return finishTour();
-  if(tourSlideIdx>0){tourSlideIdx--;renderTourSlide()}
+  if(tourSlideIdx>0){tourSlideIdx=from-1;renderTourSlide()}
   else if(!firstTour)finishTour();
 }
 function renderTourSlide(){
@@ -183,11 +184,19 @@ function renderTourSlide(){
     <div class="intro-copy"><div class="tour-progress"><b>SanBazar · ${tourSlideIdx} / ${slides.length}</b>
       <button id="btn-tour-close">${firstTour?say('Пропустить','Өткізу','Skip'):say('Закрыть','Жабу','Close')}</button></div>
       <h2 id="tour-heading">${title}</h2><p>${desc}</p>
-      <div class="tour-links"><button id="btn-tour-prev" aria-label="${say('Назад','Артқа','Back')}">‹</button>
-      <button id="btn-tour-next">${last?(firstTour?say('Выбрать старт','Бастау','Get started'):say('Готово','Дайын','Done')):t('tour_next')}</button></div></div>`;
-    el('btn-tour-prev').onclick=tourBack;
+      <div class="tour-links"><button type="button" id="btn-tour-prev" aria-label="${say('Назад','Артқа','Back')}">‹ ${say('Назад','Артқа','Back')}</button>
+      <button type="button" id="btn-tour-next">${last?(firstTour?say('Выбрать старт','Бастау','Get started'):say('Готово','Дайын','Done')):t('tour_next')}</button></div></div>`;
+    const from=tourSlideIdx;
+    const bindStep=(id,action)=>{
+      const button=el(id);
+      button.onclick=event=>{
+        event.preventDefault();event.stopPropagation();
+        if(button.isConnected&&tourSlideIdx===from)action();
+      };
+    };
+    bindStep('btn-tour-prev',()=>tourBack(from));
     el('btn-tour-close').onclick=()=>{if(!firstTour)return finishTour();tourSlideIdx=slides.length+1;renderTourSlide()};
-    el('btn-tour-next').onclick=()=>{if(last&&!firstTour)return finishTour();tourSlideIdx++;renderTourSlide()};
+    bindStep('btn-tour-next',()=>{if(last&&!firstTour)return finishTour();tourSlideIdx=from+1;renderTourSlide()});
   }
   el('tour-heading').tabIndex=-1;el('tour-heading').focus({preventScroll:true});
   layoutScreen();

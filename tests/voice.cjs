@@ -35,6 +35,22 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
      if(calls.length!==4||calls.some(t=>!t.includes('миллион'))||calls[1]!=='Бір миллион үш жүз отыз бес мың бес жүз жиырма бес')throw Error('million phrase');
 
    stopAllSpeech();
+   const spoken=[];
+   window.NativeBridge={
+     hasOfflineKazakh:()=>true,
+     speakWithMode:(text,lang,mode)=>spoken.push([text,lang,mode]),
+     speakOfflineKazakh:()=>{throw Error('unexpected alternate voice')}
+   };
+   navigate('guide');
+   guideState.output='kk';
+   for(const n of [27,9999,10000,12345,335525,999999,1000000,1335525,999999999]){
+     guideState.value=String(n);renderGuideView();
+     for(const pace of ['fast','slow']){
+       document.querySelector('[data-g-speak="kk"][data-g-pace="'+pace+'"]').click();
+       const call=spoken.shift();
+       if(!call||call[0]!==fmt(n,'kk')||call[1]!=='kk'||call[2]!==pace)throw Error(n+' '+pace);
+     }
+   }
    return [list.length,nodes,[...missing],activeKKNodes.length];
  });
  console.log('Kazakh speech',result);

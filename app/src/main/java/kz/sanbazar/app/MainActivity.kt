@@ -306,16 +306,23 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             }
         }
 
+        private fun offlineKazakh(engine: TextToSpeech): Voice? =
+            engine.voices?.filter {
+                it.locale.language == "kk" && !it.isNetworkConnectionRequired &&
+                    !it.features.orEmpty().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
+            }?.maxWithOrNull(compareBy<Voice> { it.quality }.thenBy { it.name })
+
+        @JavascriptInterface
+        fun hasOfflineKazakh(): Boolean =
+            ttsReady && runCatching { tts?.let { offlineKazakh(it) } != null }.getOrDefault(false)
+
         // Called on the WebView bridge thread. Never send a practice phrase to a network voice.
         @JavascriptInterface
         fun speakOfflineKazakh(text: String): Boolean {
             if (!ttsReady || text.isBlank() || text.length > 240) return false
             val engine = tts ?: return false
             return runCatching {
-                val voice = engine.voices?.filter {
-                    it.locale.language == "kk" && !it.isNetworkConnectionRequired &&
-                        !it.features.orEmpty().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
-                }?.maxByOrNull { it.quality } ?: return false
+                val voice = offlineKazakh(engine) ?: return false
                 if (engine.setVoice(voice) != TextToSpeech.SUCCESS) return false
                 engine.setSpeechRate(0.96f)
                 engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "sb_last") == TextToSpeech.SUCCESS
@@ -379,7 +386,10 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                     "en" -> Locale.US
                     else -> Locale("ru", "RU")
                 }
-                selectNaturalFemaleVoice(locale)
+                val local = if (langCode == "kk") runCatching { offlineKazakh(engine) }.getOrNull() else null
+                if (local == null || engine.setVoice(local) != TextToSpeech.SUCCESS) {
+                    selectNaturalFemaleVoice(locale)
+                }
                 engine.setPitch(1.06f)
                 engine.stop()
 

@@ -52,7 +52,7 @@
 #app #tour-body #btn-tour-close{background:none;border:0;box-shadow:none;min-height:40px;color:#804515;font-size:14px;padding:5px}
 #app #tour-body #btn-tour-next,#app #tour-body [data-route="start"]{background:linear-gradient(#ffe695,#ffc14a);color:#472807;box-shadow:0 3px #c88427;border-color:#dfa243}
 #app #tour-body #btn-tour-next{justify-content:center}
-#app #tour-body #btn-tour-prev{font-size:23px;min-width:48px;justify-content:center}
+#app #tour-body #btn-tour-prev{font-size:clamp(15px,4vw,19px);min-width:76px;justify-content:center}
 @media(min-width:600px) and (min-height:581px){
  #app .atlas{grid-template-rows:clamp(80px,10.5vh,160px) minmax(0,1fr)}
  .atlas-tile{padding:7px}

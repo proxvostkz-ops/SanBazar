@@ -5,7 +5,7 @@ const url=require('url').pathToFileURL(__dirname+'/../app/src/main/assets/www/in
  const browser=await chromium.launch({channel:'chrome',args:['--disable-gpu']});
  const errors=[];
  try{
-  const p=await browser.newPage({viewport:{width:390,height:780}});
+  const p=await browser.newPage({viewport:{width:390,height:780},hasTouch:true});
   p.setDefaultTimeout(3000);
   p.on('pageerror',e=>errors.push(e.message));
   const ev=code=>p.evaluate(code);
@@ -45,6 +45,12 @@ const url=require('url').pathToFileURL(__dirname+'/../app/src/main/assets/www/in
         await p.reload();
       }
       await checkCopy(i);
+      if(i>1){
+        await p.tap('#btn-tour-prev');
+        await checkCopy(i-1);
+        await p.tap('#btn-tour-next');
+        await checkCopy(i);
+      }
       await p.click('#btn-tour-next')
     }
     if(lang==='ru')await shot('routes');
