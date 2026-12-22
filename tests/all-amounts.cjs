@@ -25,4 +25,5 @@ for(const lang of ['kk','ru','en']){
  }
  console.log(lang,amounts,steps);
 }`;
-new Function(program)();
+const progress=fs.readFileSync(root+'progress.js','utf8');
+new Function(progress.slice(progress.indexOf('function fresh('),progress.indexOf('function activeTime('))+program)();

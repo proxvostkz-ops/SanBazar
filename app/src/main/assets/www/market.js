@@ -35,14 +35,14 @@ function startPrices(review=false) {
  if(active && !active.pick && state.listenPrices && !active.revealed)speakText(NumeralFormatter.format(active.n,state.dstLang),state.dstLang);
 }
 function marketBanner(){
- const b=marketBook(),done=b.day===localDay()?Math.min(5,b.count):0;
- const run=b.run, finished=run && run.index===run.items.length;
- const action=finished?11:run?3:done===5?4:2;
+ const info=shiftInfo(),done=info.done;
+ const run=profile().shift;
+ const action=run?3:2;
  return `<section class="market-hero" style="background-image:linear-gradient(90deg,#103e40 0%,rgba(16,62,64,.93) 31%,rgba(16,62,64,.08) 88%),url('${ASSETS.map}')">
- <small>SanBazar &nbsp; / &nbsp; ${mc(1)}</small>
- <h1>${mc(0)}</h1>
+ <small id="shift-clock">${shiftClock()}</small>
+ <h1>${info.title}</h1>
  <div class="meter">${[0,1,2,3,4].map(i=>'<i class="'+(i<done?'filled':'')+'"></i>').join('')} ${done} / 5</div>
- <button id="prices-start">${mc(action)} &nbsp; →</button></section>
+ <button id="prices-start">${done===5?'✓ '+mc(0):mc(action)} &nbsp; →</button></section>
  <div class="market-title"><h2>${mc(5)}</h2><span>★ ${Object.values(state.stars).reduce((x,y)=>x+y,0)} / 12</span></div>`;
 }
 function renderPrices(){
@@ -60,7 +60,7 @@ function renderPrices(){
  <button id="listen" ${state.soundOn?'':'disabled'}><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg> &nbsp; ${mc(state.soundOn?7:15)}</button>
  ${!answered && state.soundOn?`<button id="ears">${mc(hidden?22:state.listenPrices?25:23)}</button>`:''}
  </section>
- <div class="choices">${item.options.map(n=>`<button data-price="${n}" ${answered?'disabled':''} class="${!answered?'':item.n===n?'yes':item.pick===n?'no':''}">${!answered?'':n===item.n?'✓ ':item.pick===n?'× ':''}${price(n)}</button>`).join('')}</div>
+ <div class="choices">${item.options.map(n=>`<button data-price="${n}" ${answered||item.removed===n?'disabled':''} class="${!answered?'':item.n===n?'yes':item.pick===n?'no':''}">${!answered?'':n===item.n?'✓ ':item.pick===n?'× ':''}${price(n)}</button>`).join('')}</div>
  ${answered?`<div role="status" class="explain"><b>${item.pick===item.n?mc(8):mc(9)} · ${price(item.n)}</b><p>${NumeralFormatter.format(item.n,state.srcLang)}</p>${item.pick!==item.n?`<p>× ${price(item.pick)} · ${words(item.pick)}</p>`:''}</div>
  <button class="primary" id="price-next">${mc(r.index===r.items.length-1?11:10)} →</button>`:''}`
  :`<section class="ticket"><div>${mc(12)}</div><h1>${score} / ${r.items.length}</h1>${score===r.items.length?mc(14):''}</section>
@@ -83,7 +83,7 @@ function renderPrices(){
    if(!ok)b.missed.push(item.n);
    if(b.day!==localDay()){b.day=localDay();b.count=0;}
    b.count++;
-   if(ok){roundUsedHint=false;addReward(5,'prices',null);}
+   roundUsedHint=!!item.aided;if(ok){addReward(5,'prices',null);}
    else recordMistake('prices');
    playTone(ok?'ok':'err');renderPrices();
    root.scrollTop=root.scrollHeight;

@@ -306,6 +306,22 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             }
         }
 
+        // Called on the WebView bridge thread. Never send a practice phrase to a network voice.
+        @JavascriptInterface
+        fun speakOfflineKazakh(text: String): Boolean {
+            if (!ttsReady || text.isBlank() || text.length > 240) return false
+            val engine = tts ?: return false
+            return runCatching {
+                val voice = engine.voices?.filter {
+                    it.locale.language == "kk" && !it.isNetworkConnectionRequired &&
+                        !it.features.orEmpty().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
+                }?.maxByOrNull { it.quality } ?: return false
+                if (engine.setVoice(voice) != TextToSpeech.SUCCESS) return false
+                engine.setSpeechRate(0.96f)
+                engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "sb_last") == TextToSpeech.SUCCESS
+            }.getOrDefault(false)
+        }
+
         private fun selectNaturalFemaleVoice(locale: Locale) {
             val engine = tts ?: return
             engine.language = locale
@@ -313,7 +329,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             val candidates = voices.filter { it.locale.language.equals(locale.language, ignoreCase = true) }
             if (candidates.isEmpty()) return
 
-            // Prefer high-quality neural/network female voices over robotic default voices
+            // Prefer installed voices even when the device is online.
             val femaleHints = listOf("female", "kza", "kzc", "aigul", "aru", "ruf", "rud", "sfg", "tpf", "network", "neural")
             val maleHints = listOf("male", "kzb", "kzd", "daulet", "rum", "iom")
 
@@ -321,7 +337,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 val name = v.name.lowercase(Locale.ROOT)
                 var score = v.quality // QUALITY_VERY_HIGH (500) > QUALITY_HIGH (400) > QUALITY_NORMAL (300)
                 if (femaleHints.any { name.contains(it) }) score += 180
-                if (name.contains("network") || name.contains("neural")) score += 120
+                if (!v.isNetworkConnectionRequired) score += 1500
                 if (maleHints.any { name.contains(it) }) score -= 220
                 score
             }

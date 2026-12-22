@@ -502,6 +502,13 @@
 <link rel="stylesheet" href="screen.css">
 <link rel="stylesheet" href="tablet.css" media="(min-width:600px) and (min-height:581px), (min-width:800px) and (min-height:500px)">
 <script src="screen.js"></script><script src="trophy-icons.js"></script><script src="nav-art.js"></script>
+<link rel="stylesheet" href="journey.css">
+<script defer src="progress.js"></script>
+<script defer src="journey.js"></script>
+<script defer src="study.js"></script>
+<script defer src="challenges.js"></script>
+<script defer src="collection.js"></script>
+<script defer src="voice.js"></script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -522,6 +529,7 @@
             <span class="text-xs opacity-75">▾</span>
           </button>
         </div>
+<button type="button" id="portal"></button>
 
         <!-- Larger Unified Stats Capsule: Streak | Coins -->
         <div class="flex items-center bg-[#FFF2D4] border-2 border-[#DFB35C] rounded-full px-3 md:px-4 py-1.5 gap-2.5 shadow-inner shrink-0">
@@ -958,7 +966,7 @@
       ru: {
         nav_map: 'Карта',
         nav_phone: 'ДалаПей',
-        nav_guide: 'Шпаргалка',
+        nav_guide: 'Учёба',
         nav_shop: 'Лавка',
         pair_title: 'Пара языков обучения',
         pair_desc: 'Первый язык — интерфейс и задание, второй — язык ответа. Переключай в любой момент.',
@@ -1066,7 +1074,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 1.2.10 · Алматы, Казахстан',
+        set_version: 'Версия 2.0.0 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1091,7 +1099,7 @@
       kk: {
         nav_map: 'Карта',
         nav_phone: 'ДалаПей',
-        nav_guide: 'Анықтама',
+        nav_guide: 'Оқу',
         nav_shop: 'Дүкенім',
         pair_title: 'Оқу тілдерінің жұбы',
         pair_desc: 'Бірінші тіл — интерфейс пен тапсырма, екіншісі — жауап тілі. Кез келген сәтте ауыстыр.',
@@ -1199,7 +1207,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '1.2.10 нұсқасы · Алматы, Қазақстан',
+        set_version: '2.0.0 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1224,7 +1232,7 @@
       en: {
         nav_map: 'Map',
         nav_phone: 'DalaPay',
-        nav_guide: 'Guide',
+        nav_guide: 'Study',
         nav_shop: 'Shop',
         pair_title: 'Learning Language Pair',
         pair_desc: 'First language sets the UI & prompt, second is your answer. Switch anytime.',
@@ -1332,7 +1340,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 1.2.10 · Almaty, Kazakhstan',
+        set_version: 'Version 2.0.0 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -1418,7 +1426,7 @@
     }
 
     function loadLocalState() {
-      const raw = safeGet(STORAGE_KEY_LOCAL) || safeGet('sanbazar_profile_v1_guest');
+      const raw=restoreJSON();
       if (raw) {
         try {
           const parsed = JSON.parse(raw);
@@ -1449,7 +1457,7 @@
     }
 
     function saveState() {
-      safeSet(STORAGE_KEY_LOCAL, JSON.stringify({...state,customPhone:''}));
+      persist();
     }
 
     function t(key) {
@@ -1666,9 +1674,11 @@
       if (!ready || !audioCtx) return false;
 
       stopKKStudioVoice();
+      const playback=speechGeneration;
       if (audioCtx.state === 'suspended') {
         try { await audioCtx.resume(); } catch (_) {}
       }
+      if(playback!==speechGeneration)return true;
 
       const isFast = (mode === 'fast');
       const normalizedPhrase = words.join(' ');
@@ -1694,12 +1704,13 @@
       }
 
       // Fallback for arbitrary custom numbers: tightly trimmed -26dB bounds + gentle overlap for fast mode
-      const rate = isFast ? 1.04 : 0.96;
-      const gapSec = isFast ? -0.035 : 0.19;
+      const rate = isFast ? 1.02 : 0.96;
+      const gapSec = 0.19;
       let cursor = audioCtx.currentTime + 0.03;
 
-      for (const w of words) {
-        const [bankIdx, start, dur] = (isFast && KK_FAST_WORD_MAP[w]) ? KK_FAST_WORD_MAP[w] : KK_SPRITE_MAP[w];
+      const sequence=voiceUnits(words,isFast);
+      for(const {clip,boundary} of sequence){
+        const [bankIdx,start,dur]=clip;
         const buf = kkAudioBuffers[bankIdx];
         if (!buf) continue;
         const srcNode = audioCtx.createBufferSource();
@@ -1708,10 +1719,11 @@
 
         const gainNode = audioCtx.createGain();
         const scaledDur = dur / rate;
-        const fade = Math.min(0.028, scaledDur * 0.18);
+        const volume=clipVolume(buf,clip);
+        const fade = Math.min(isFast ? .016 : .026,scaledDur*.18);
         gainNode.gain.setValueAtTime(0.001, cursor);
-        gainNode.gain.linearRampToValueAtTime(1.0, cursor + fade);
-        gainNode.gain.setValueAtTime(1.0, Math.max(cursor + fade, cursor + scaledDur - fade));
+        gainNode.gain.linearRampToValueAtTime(volume, cursor + fade);
+        gainNode.gain.setValueAtTime(volume, Math.max(cursor + fade, cursor + scaledDur - fade));
         gainNode.gain.linearRampToValueAtTime(0.001, cursor + scaledDur);
 
         srcNode.connect(gainNode);
@@ -1719,7 +1731,7 @@
         srcNode.start(cursor, start, dur);
         activeKKNodes.push(srcNode);
 
-        cursor += Math.max(0.12, scaledDur + gapSec);
+        cursor+=Math.max(.08,scaledDur+(isFast ? (boundary ? .048 : -.017) : gapSec));
       }
       if (activeKKNodes.length > 0) {
         const lastNode = activeKKNodes[activeKKNodes.length - 1];
@@ -1841,6 +1853,9 @@
       }
       if (lang === 'kk') {
         const kkWords = String(text).toLowerCase().replace(/[.,!?;:()«»"\u2014\-]/g, ' ').split(/\s+/).filter(Boolean);
+        if(!bypassStudio && mode==='fast' && !KK_FLUENT_MAP[kkWords.join(' ')]){
+          try { if(window.NativeBridge?.speakOfflineKazakh?.(String(text)))return; } catch {}
+        }
         if (!bypassStudio && kkWords.length && kkWords.every(w => KK_SPRITE_MAP[w])) {
           const generation=speechGeneration;
           playKKStudioPhrase(text, mode).catch(()=>false).then(played=>{
@@ -1931,7 +1946,7 @@
 
     // === 15-SECOND IDLE HINT SYSTEM ===
     const IDLE_HINT_MS = 15000;
-    const HINT_COST_COINS = 15;
+    const HINT_COST_COINS=10;
     let idleHintTimer = null;
     let idleHintGlowing = false;
     let roundUsedHint = false;
@@ -1993,18 +2008,24 @@
 
     function addReward(coins, masteryCat, gameKey) {
       clearIdleHintTimer();
-      const finalCoins = roundUsedHint ? Math.max(5, Math.floor(coins / 2)) : coins;
+      const g=gameState();
+      if(g?.counted)return 0;
+      if(g)g.counted=true;
+      const finalCoins = g?.shown?0:roundUsedHint?Math.floor(coins/2):coins;
+      if(g?.shown||currentView==='prices'&&marketBook().run?.items[marketBook().run.index]?.shown){snapshot();saveState();return 0}
+      noticeAttempt(masteryCat,true);
       state.coins += finalCoins;
-      const today=localDay();
-      if (state.lastPlayDate !== today) {
-        if (state.lastPlayDate) {
-          const diffDays = Math.round((new Date(today) - new Date(state.lastPlayDate)) / 86400000);
-          state.streak = diffDays === 1 ? (state.streak || 1) + 1 : 1;
-        } else {
-          state.streak = Math.max(1, state.streak || 1);
-        }
-        state.lastPlayDate = today;
-      }
+      markDay();
+
+
+
+
+
+
+
+
+
+
       if (!roundUsedHint) {
         state.cleanStreak = (state.cleanStreak || 0) + 1;
         if (state.cleanStreak >= 3) {
@@ -2036,6 +2057,7 @@
     function recordMistake(cat) {
       if (cat && state.stats && state.stats[cat]) {
         state.stats[cat].err += 1;
+        noticeAttempt(cat,false);
         saveState();
       }
     }
@@ -2050,6 +2072,7 @@
       document.documentElement.lang=state.uiLang;
       document.getElementById('hud-streak').textContent = String(state.streak);
       document.getElementById('hud-coins').textContent = String(state.coins);
+      refreshPortal();
 
       // Update static i18n labels
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -2068,6 +2091,7 @@
     }
 
     function navigate(view) {
+      closePanel();activeTime();checkpoint();
       document.getElementById('toast').classList.add('hidden');
       clearIdleHintTimer();
       stopAllSpeech();
@@ -2104,7 +2128,7 @@
           </div>
         </div>
       `;
-      container.querySelector('#prices-start').onclick=()=>startPrices();
+      container.querySelector('#prices-start').onclick=()=>shiftInfo().done===5?startPrices():startShift();
       if(marketBook().missed.length && !marketBook().run){
         const review=document.createElement('button');review.className='review';
         review.textContent=mc(13)+' · '+marketBook().missed.length+' →';
@@ -2114,10 +2138,10 @@
       container.querySelectorAll('[data-open-game]').forEach(btn => {
         btn.addEventListener('click', () => {
           const target = btn.getAttribute('data-open-game');
-          if (target === 'shop_game') initShopRound();
-          if (target === 'dalapay') initDalaPayRound();
-          if(target==='receipt'){receiptState.mode='build';initReceiptRound(state.lastReceipt || 335525);}
-          if (target === 'safe') initSafeRound();
+          resumeGame(target);
+
+
+
           navigate(target);
         });
       });
@@ -2128,7 +2152,7 @@
         <button data-open-game="${gameId}" type="button"
           class="location">
           <img src="${imgSrc}" alt=""/>
-          <div><h2>${title}</h2><p>${sub}</p>
+          <div><h2>${title}</h2><p>${savedGame(gameId)&&!doneGame(gameId,savedGame(gameId))?'▶ '+mc(3):sub}</p>
           <span class="stars" aria-label="${stars}/3">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></span></div>
           <span class="arrow">›</span>
 
@@ -2158,6 +2182,7 @@
     }
 
     function initShopRound() {
+      fresh(shopState);
       let n = 27;
       let mode = 'cardinal';
       if (shopState.range === '100') {
@@ -2191,6 +2216,7 @@
     }
 
     function renderShopGame() {
+      checkpoint();
       if (!shopState.options.length) initShopRound();
       const container = document.getElementById('main-content');
       const promptHTML = state.colorHints
@@ -2271,7 +2297,7 @@
               return `
                 <button data-pick-opt="${opt.id}" type="button" ${used || eliminated || shopState.solved ? 'disabled' : ''}
                   class="word-tile ${colorClass} ${used ? 'opacity-35 scale-95' : ''} ${eliminated ? 'opacity-20 line-through scale-95' : ''} ${hinted ? 'tile-hint-glow' : ''}">
-                  ${opt.text}
+                  ${tileLabel(shopState,opt)}
                 </button>
               `;
             }).join('')}
@@ -2342,7 +2368,8 @@
       container.querySelectorAll('[data-shop-range]').forEach(btn => {
         btn.addEventListener('click', () => {
           playTone('click');
-          shopState.range = btn.getAttribute('data-shop-range');
+          if(shopState.range===btn.getAttribute('data-shop-range'))return;
+          shopState.range=btn.getAttribute('data-shop-range');
           initShopRound();
           renderShopGame();
         });
@@ -2397,7 +2424,8 @@
             playTone('err');
             const tray = document.getElementById('shop-tray');
             tray.classList.add('shake');
-            showToast(t('wrong_toast'), 'error'); trimAnswer(shopState);renderShopGame();
+            showToast(t('wrong_toast'), 'error');trimAnswer(shopState);renderShopGame();
+            if(shopState.errors>=2)rulePage(shopState);
             setTimeout(() => tray.classList.remove('shake'), 350);
           }
         });
@@ -2445,6 +2473,7 @@
     }
 
     function initDalaPayRound(customBlocks = null) {
+      fresh(dalaState);
       if (customBlocks) {
         dalaState.blocks = customBlocks;
       } else if (state.customPhone && parsePhoneToBlocks(state.customPhone) && Math.random() < 0.35) {
@@ -2452,6 +2481,7 @@
       } else {
         dalaState.blocks = randomKZPhoneBlocks();
       }
+      dalaState.privateNumber=!!customBlocks||dalaState.blocks.join("")===state.customPhone;
       dalaState.step = 0;
       dalaState.input = '';
       dalaState.completed = false;
@@ -2461,6 +2491,7 @@
     }
 
     function renderDalaPayGame() {
+      checkpoint();
       const container = document.getElementById('main-content');
       const activeBlock = dalaState.blocks[dalaState.step] || '';
       const activeNum = Number(activeBlock);
@@ -2714,6 +2745,7 @@
     }
 
     function initReceiptRound(fixedAmount = null) {
+      fresh(receiptState);
       const presets = [335525,142850,215400,480920,125350,560740,279615,618290,111111,555555,301105,707007,999999,210000,121121,404040,505505,100101,909090];
       const choices=presets.filter(x=>x!==receiptState.amount); const amt=fixedAmount || shuffle(choices)[0];
       receiptState.amount = amt;
@@ -2725,6 +2757,7 @@
     }
 
     function renderReceiptGame() {
+      checkpoint();
       const container = document.getElementById('main-content');
       const triad1Text=receiptState.groups[0].map(x=>x.text).join(' ');
       const currencyWord = state.dstLang === 'en' ? 'tenge' : 'теңге';
@@ -2798,7 +2831,7 @@
                       return `
                         <button data-rc-pick="${opt.id}" type="button" ${used || eliminated ? 'disabled' : ''}
                           class="word-tile ${cls} ${used ? 'opacity-35 scale-95' : ''} ${eliminated ? 'opacity-20 line-through scale-95' : ''} ${hinted ? 'tile-hint-glow' : ''}">
-                          ${opt.text}
+                ${tileLabel(receiptState,opt)}
                         </button>
                       `;
                     }).join('')}
@@ -2886,8 +2919,11 @@
       container.querySelectorAll('[data-rc-mode]').forEach(btn => {
         btn.addEventListener('click', () => {
           playTone('click');
-          receiptState.mode = btn.getAttribute('data-rc-mode');
-          initReceiptRound(receiptState.amount);
+            const mode=btn.getAttribute('data-rc-mode');
+            if(receiptState.mode===mode)return;
+            receiptState.mode=mode;
+            if(receiptState.step===3)initReceiptRound();
+            // In-progress build and cash register share the amount and reward flag.
           renderReceiptGame();
         });
       });
@@ -2899,8 +2935,10 @@
           if (receiptState.picked.length < receiptState.targetParts.length && found && !receiptState.picked.some(p => p.id === id)) {
             const expected = receiptState.targetParts[receiptState.picked.length];
             if (found.text !== expected.text) {
+                recordMistake("tenge");
               playTone('err');
-              showToast({ru:'Выберите слова по порядку',kk:'Сөздерді ретімен таңдаңыз',en:'Choose the words in order'}[state.uiLang], 'error');
+              const group=receiptState.step===1?say('Сначала тысячи','Алдымен мыңдықтар','Thousands first'):say('Остаток','Қалдық','Remainder');
+              showToast(group+' · '+say('Слово','Сөз','Word')+' '+(receiptState.picked.length+1),'error');
               return;
             }
             playTone('click');
@@ -3012,6 +3050,7 @@
     };
 
     function initSafeRound() {
+      fresh(safeState);
       const start = Math.floor(Math.random() * 80) + 10; // 10..89 -> window of 10 numbers (start..start+9)
       safeState.minVal = start;
       safeState.maxVal = start + 9;
@@ -3027,6 +3066,7 @@
     }
 
     function renderSafeGame() {
+      checkpoint();
       const container = document.getElementById('main-content');
       const hintLang = state.dstLang;
       const mid = safeState.minVal + 4;
@@ -3639,15 +3679,15 @@
           <!-- Trophy Shelf -->
           <div class="shelf wood-panel p-3.5 bg-gradient-to-b from-[#6E4122] to-[#522E15] text-[#FFF7E8] border-[#3E210D] md:col-span-7">
             <div class="flex items-center justify-between mb-3">
-              <h2 class="text-base font-black">🏆 ${t('shop_shelf_title')}</h2>
+          <button id="collections" onclick="collectionMenu()">${shelfTitle()} ▾</button>
               <span class="bg-[#FFF3C4] text-[#7A5104] rounded-full px-2.5 py-0.5 text-xs font-black">🪙 ${state.coins}</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              ${TROPHIES.map(tr => {
+          ${shelfItems().map(tr => {
                 const owned = state.trophies.includes(tr.id);
                 return `
                   <div class="rounded-2xl p-2.5 flex flex-col items-center text-center border-2 ${owned ? 'bg-[#8A5328] border-[#F5B73B]' : 'bg-[#422410]/80 border-[#6E4122]'}">
-                    <div class="trophy-icon ${owned ? '' : 'opacity-70'}" aria-hidden="true">${TROPHY_ART[tr.id]}</div>
+                    <div class="trophy-icon ${owned ? '' : 'opacity-70'}" aria-hidden="true">${art(tr.id)}</div>
                     <div class="text-xs font-black leading-tight mb-2 break-words">${tr.name[state.uiLang]}</div>
                     ${owned
                       ? `<span class="text-[11px] font-black text-[#8BFF9E]">${t('owned')}</span>`
@@ -3665,10 +3705,11 @@
             <div class="flex items-center gap-2 mb-2.5">
               <h3 class="text-sm font-black">${t('shop_mastery')}</h3>
               <button id="btn-stats-help" type="button" class="stats-info" aria-label="${t('stats_help_label')}" title="${t('stats_help_label')}">i</button>
+              <button id="stat-filter" onclick="chooseStats()">${filterLabel()} ▾</button>
             </div>
             <div class="mastery grid grid-cols-2 gap-2.5">
               ${cats.map(c => {
-                const st = (state.stats && state.stats[c.key]) || { ok: 0, err: 0 };
+              const st=(statFilter?statsFor(statFilter):state.stats)[c.key]||{ok:0,err:0};
                 const total = st.ok + st.err;
                 const okPct = total > 0 ? Math.round((st.ok / total) * 100) : 0;
                 const errPct = total > 0 ? (100 - okPct) : 0;
@@ -3707,8 +3748,8 @@
       container.querySelectorAll('[data-buy-trophy]').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-buy-trophy');
-          const tr = TROPHIES.find(x => x.id === id);
-          if (!tr) return;
+          const tr=allItems().find(x=>x.id===id);
+          if(!tr||state.trophies.includes(id))return;
           if (state.coins < tr.price) {
             playTone('err');
             showToast(t('not_enough'), 'error');
@@ -3749,6 +3790,7 @@
         btn.addEventListener('click', () => {
           playTone('ok');
           const [s, d] = btn.getAttribute('data-set-pair').split('_');
+          checkpoint();
           stopAllSpeech(); if(currentView==='prices')currentView='map';
           guideState.output=d;state.srcLang = s;
           state.dstLang = d;
@@ -3756,9 +3798,9 @@
           saveState();
           document.getElementById('modal-pair').classList.add('hidden');
           // Refresh current active game with new pair
-          if (currentView === 'shop_game') initShopRound();
-          if (currentView === 'receipt') initReceiptRound(receiptState.amount);
-          if(currentView==='dalapay')initDalaPayRound(); if(currentView==='safe')initSafeRound();
+          if(games.includes(currentView))resumeGame(currentView);
+
+
           updateHUD();
           renderView();
         });
@@ -4027,6 +4069,7 @@
 
     function bootstrap() {
       loadLocalState();
+      profile();initPortal();
 
       document.getElementById('btn-lang-pair').addEventListener('click', openPairModal);
       document.getElementById('btn-close-pair').addEventListener('click', () => {
@@ -4078,6 +4121,7 @@
     
     // Native Android & Apple iOS Back-Button Bridge
     window.handleNativeBack = function() {
+      if(document.getElementById("journey")){panelBack();return true;}
       const mt = document.getElementById('modal-tour');
       const m1 = document.getElementById('modal-pair');
       const m2 = document.getElementById('modal-privacy');
