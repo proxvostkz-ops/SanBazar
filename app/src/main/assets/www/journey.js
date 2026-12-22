@@ -102,7 +102,7 @@ function helpMenu(){
 function rulePage(g){
   const kind=currentView==='dalapay'?9:currentView==='safe'?2:g.mode==='year'?10:currentView==='receipt'?6:g.targetNum>=100?4:3;
   const l=lessons()[kind];
-  sheet(l.name,banner(l.example,l.rule,ASSETS.marmot),[listen(l.word,'slow'),listen(l.word),act(t('nav_guide'),()=>dictionary(0,0,helpMenu)),act(mc(3),closePanel,'green')],helpMenu);
+  sheet(l.name,banner(l.example,l.rule,'art/lessons.jpg'),[listen(l.word,'slow'),listen(l.word),act(t('nav_guide'),()=>dictionary(0,0,helpMenu)),act(mc(3),closePanel,'green')],helpMenu);
 }
 function solution(g){
   g.shown=true;roundUsedHint=true;state.cleanStreak=0;checkpoint();
@@ -146,7 +146,7 @@ let statFilter='';
 const filterLabel=()=>statFilter?code(statFilter):say('Все','Бәрі','All');
 function chooseStats(){
   const view=lang=>{statFilter=lang;closePanel();renderMyShopView();document.querySelector('.profile-pages .page-bar button:last-child').click()};
-  sheet(t('shop_mastery'),banner(filterLabel(),say('Ранние попытки входят только в общий итог.','Бұрынғы жауаптар жалпы есепте.','Earlier attempts are in All only.')),
+  sheet(t('shop_mastery'),banner(filterLabel(),say('Ранние попытки входят только в общий итог.','Бұрынғы жауаптар жалпы есепте.','Earlier attempts are in All only.'),'art/languages.jpg'),
     ['', 'kk','ru','en'].map(l=>act(l?LANG_NAMES[l][state.uiLang]:say('Все','Бәрі','All'),()=>view(l),l===statFilter?'green':'' ))
       .concat(act(say('Подробно','Толығырақ','More'),()=>details(statFilter))));
 }
@@ -156,7 +156,7 @@ function details(lang){
   const ok=sum('ok'),total=ok+sum('err'),first=sum('first');
   const words=Object.entries(state.directions).filter(([k])=>!lang||k.endsWith('_'+lang)).flatMap(([,v])=>Object.values(v.words));
   const pct=(n,d)=>d?Math.round(n*100/d)+'%':'—';
-  sheet(filterLabel(),banner(pct(ok,total)+' · '+ok+' / '+total,say('Точность с версии 2.0','2.0 нұсқасынан бері','Accuracy since 2.0'))+
+  sheet(filterLabel(),banner(pct(ok,total)+' · '+ok+' / '+total,say('Точность с версии 2.0','2.0 нұсқасынан бері','Accuracy since 2.0'),'art/hen.svg')+
     `<p>${say('С первой попытки без помощи','Көмексіз бірден','First try without help')} · ${pct(first,ok)} (${first}/${ok})</p>
     <p>${say('С подсказкой','Көмекпен','With help')} · ${sum('help')}</p>
     <p>${say('Среднее время','Орташа уақыт','Average time')} · ${seconds?seconds+' '+say('сек','сек','sec'):'—'}</p><p>${say('Освоено примеров','Меңгерілгені','Mastered examples')} · ${words.filter(x=>x.level===5).length}</p>`,

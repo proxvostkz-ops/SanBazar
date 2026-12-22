@@ -54,6 +54,20 @@ const url=require('url').pathToFileURL(__dirname+'/../app/src/main/assets/www/in
     assert.ok(await ev('el("modal-tour").classList.contains("hidden")'));
   }
   const sizes=[[320,520],[360,640],[390,780],[412,860],[640,320],[740,360],[600,800],[600,960],[768,1024],[800,1280],[1024,1366],[800,500],[960,528],[960,600],[1024,640],[1024,768],[1280,800],[1366,1024],[480,800],[600,600],[600,759],[700,640],[800,600],[840,700],[1024,460]];
+  // Check every illustrated destination, including the optional price retry.
+  const icons=await p.evaluate(async()=>{
+    const seen=[];
+    for(const view of ['map',...sectionIds]){
+      navigate(view);
+      if(view==='trainers'){marketBook().missed=[250];renderSection(view)}
+      const pictures=[...document.querySelectorAll('.atlas-grid .scene img,.section-list .row-art img')];
+      await Promise.all(pictures.map(img=>img.decode()));
+      seen.push(...pictures.map(img=>img.getAttribute('src')));
+    }
+    marketBook().missed=[];
+    return [seen.length,new Set(seen).size,seen.includes('art/hen.svg')];
+  });
+  assert.deepEqual(icons,[30,30,true]);
   for(const [width,height] of sizes){
     await p.setViewportSize({width,height});
     const bad=await p.evaluate(()=>{

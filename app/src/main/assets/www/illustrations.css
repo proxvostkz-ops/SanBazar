@@ -1,0 +1,54 @@
+/* Keep the painted scenes clear of the caption, including two-line translations. */
+.atlas .row-art {
+  position:relative;
+  box-shadow:0 0 0 1px #78431135,0 2px 4px #47251020;
+}
+.row-art img {position:absolute;inset:0;display:block}
+.section-list {--accent:#156759;--wash:#e8f6ed}
+.section-list[data-view="school"],.section-list[data-view="treasure"] {--accent:#8d4819;--wash:#ffedc6}
+.section-list[data-view="trainers"],.section-list[data-view="results"] {--accent:#2a5081;--wash:#e1efff}
+#app .section-list button {background:linear-gradient(115deg,#fffaf0,#fffefb 65%,var(--wash) 145%)}
+.section-list b {background:var(--wash);color:var(--accent)}
+.section-list small {color:#435d57}
+@media(min-height:581px){
+  .atlas-tile strong {font-size:clamp(16px,4.65vw,26px)}
+  .atlas small {font-size:clamp(13px,3.7vw,18px)}
+  .atlas .section-list strong {font-size:clamp(17px,4.9vw,26px)}
+  .atlas .section-list small {font-size:clamp(14px,3.8vw,19px)}
+  #journey {font-size:clamp(16px,4.4vw,20px)}
+}
+@media(min-height:581px) and (max-aspect-ratio:11/10){
+  .atlas .section-list .row-art {height:100%;max-height:min(27vw,16vh,180px)}
+  .atlas .section-list button {padding:clamp(5px,1vh,12px);gap:clamp(8px,3vw,22px)}
+}
+@media(min-width:540px) and (min-aspect-ratio:11/10) and (min-height:461px){
+  .section-list .row-art {max-height:min(21vh,210px)}
+  .section-list[data-size="3"] .row-art {max-height:min(24vw,34vh)}
+  .section-list[data-size="5"] button:last-child .row-art {width:auto;aspect-ratio:1;max-width:38%}
+  .atlas-tile strong,.atlas .section-list strong {font-size:clamp(16px,2.15vw,25px)}
+  .atlas small,.atlas .section-list small {font-size:clamp(13px,1.7vw,18px)}
+}
+@media(max-height:460px) and (min-width:540px){
+  .section-list[data-size="5"] button:last-child .row-art {width:min(32%,22vh);height:auto}
+}
+
+@media(max-height:810px) and (max-aspect-ratio:11/10) and (min-height:581px){
+  .atlas .section-list[data-view="trainers"] button {padding:3px 8px;gap:9px}
+  .atlas .section-list[data-view="trainers"] strong {font-size:clamp(17px,4.9vw,21px)}
+  .atlas .section-list[data-view="trainers"] small {font-size:clamp(14px,3.8vw,16px)}
+}
+@media(max-height:660px) and (max-aspect-ratio:11/10){
+  .atlas .section-list[data-view="trainers"] strong {font-size:16px}
+  .atlas .section-list[data-view="trainers"] small {font-size:13px}
+}
+@media(max-height:460px) and (min-width:540px){
+  .atlas-tile .scene,.section-list:not([data-size="3"]) button .row-art {
+    height:auto;aspect-ratio:1;max-height:100%;border-radius:12px
+  }
+}
+@media(min-height:461px) and (min-aspect-ratio:11/10) and (min-width:540px){
+  .section-list[data-size="5"] button:last-child .row-art {max-height:min(21vh,210px)}
+}
+@media(min-height:581px) and (min-aspect-ratio:11/10) and (min-width:760px){
+  .section-list[data-size="3"] button>span:nth-child(2) {min-height:5em}
+}

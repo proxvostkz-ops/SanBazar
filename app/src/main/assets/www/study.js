@@ -39,7 +39,7 @@ function studyWord(n,i){
   return fmt(n,state.dstLang,i===10?'year':'cardinal')+(i===8?' '+({kk:'теңге',ru:'теңге',en:'tenge'})[state.dstLang]:'');
 }
 function lessonList(page=0){
-  pagesOf(lessonsTitle()+' · '+target(),lessons(),(item,i)=>act((profile().passed.includes(i)?'✓ ':i+1+'. ')+item.name,()=>lesson(i,profile().lesson?.[i]||0),profile().passed.includes(i)?'green':''),studyMenu,page);
+  pagesOf(lessonsTitle()+' · '+target(),lessons(),(item,i)=>act((profile().passed.includes(i)?'✓ ':i+1+'. ')+item.name,()=>lesson(i,profile().lesson?.[i]||0),profile().passed.includes(i)?'green':''),studyMenu,page,6,banner(lessonsTitle(),target()+' · '+profile().passed.length+'/12','art/lessons.jpg'));
 }
 function lesson(i,step=0){
   const d=profile(),l=lessons()[i],exit=()=>lessonList(Math.floor(i/6));
@@ -47,7 +47,7 @@ function lesson(i,step=0){
   const title=(i+1)+'. '+l.name+' · '+target();
   const advance=()=>lesson(i,step+1);
   const footer=`<b>${step+1} / 6</b> <progress max="6" value="${step+1}"></progress>`;
-  if(step===0)return sheet(title,banner(l.example,l.rule,ASSETS.marmot),[listen(l.word,'slow'),listen(l.word),act(nextText(),advance,'gold')],exit,footer);
+  if(step===0)return sheet(title,banner(l.example,l.rule,'art/lessons.jpg'),[listen(l.word,'slow'),listen(l.word),act(nextText(),advance,'gold')],exit,footer);
   const samples=[ [3,7,8,5],[13,17,18,16],[30,70,60,90],[23,27,58,62],[200,300,500,600],[123,325,410,907],[1150,2150,4235,1010],[111111,335525,140255,231005],[650,1250,3450,560],[700,705,777,747],[1991,2024,2000,2012],[89,5684,12950,335525] ][i];
   if(step===1)return sheet(title,`<div class="jlist">${samples.map(n=>`<button data-sample="${n}"><b>${n}${i===9?' 007':''}</b> ${studyWord(n,i)} 🔊</button>`).join('')}</div>`,[act(nextText(),advance,'green')],exit,footer),
     el('journey').querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>speakText(studyWord(+b.dataset.sample,i),state.dstLang,'fast'));
@@ -59,7 +59,7 @@ function lesson(i,step=0){
   const earned=!d.passed.includes(i);
   if(earned){d.passed.push(i);state.coins+=20;gainXP(25)}
   d.lesson[i]=0;saveState();updateHUD();
-  sheet(title,banner('★ '+say('Урок пройден','Сабақ аяқталды','Lesson complete')+(earned?' · +20 🪙':''),l.example,ASSETS.marmot),group(
+  sheet(title,banner('★ '+say('Урок пройден','Сабақ аяқталды','Lesson complete')+(earned?' · +20 🪙':''),l.example,'art/lessons.jpg'),group(
     i<11&&act(nextText(),()=>lesson(i+1),'gold'),act(lessonsTitle(),exit),act(mc(5),()=>navigate('trainers'))
   ),exit);
 }
@@ -105,7 +105,7 @@ function dictionary(groupIndex=0,page=0,exit=studyMenu){
     const n=+b.dataset.num,word=dictWord(n,groupIndex);
     speakEntry();
     function speakEntry(){
-      sheet(dictTitle(),banner(n.toLocaleString('ru'),word),[listen(word,'slow'),listen(word),act((d.stars.includes(n)?'★ ':'☆ ')+say('Избранное','Таңдаулы','Favourites'),()=>{
+      sheet(dictTitle(),banner(n.toLocaleString('ru'),word,'art/dictionary.jpg'),[listen(word,'slow'),listen(word),act((d.stars.includes(n)?'★ ':'☆ ')+say('Избранное','Таңдаулы','Favourites'),()=>{
         d.stars=d.stars.includes(n)?d.stars.filter(x=>x!==n):[...d.stars,n];saveState();speakEntry()
       }),act(dictTitle(),reset)],reset);
       speakText(word,state.dstLang,'fast')
@@ -122,16 +122,16 @@ function dictDrill(nums,g,exit){
   quiz(dictTitle(),n,shuffle([...nums]),'read',exit,exit,g===7?10:g===6?8:-1);
 }
 function cards(nums,i=0,exit=studyMenu,g=0,reveal=false){
-  if(i>=nums.length)return sheet(dictTitle(),banner('✓ '+nums.length,target()),[act(again(),()=>cards(nums,0,exit,g)),act(dictTitle(),exit)],exit);
+  if(i>=nums.length)return sheet(dictTitle(),banner('✓ '+nums.length,target(),'art/cards.jpg'),[act(again(),()=>cards(nums,0,exit,g)),act(dictTitle(),exit)],exit);
   const n=nums[i],word=dictWord(n,g);
   const grade=ok=>{remember(n,ok,g===7?'year':'cardinal');saveState();cards(nums,i+1,exit,g)};
-  sheet('★ '+(i+1)+' / '+nums.length,banner(n.toLocaleString('ru'),reveal?word:'…'),reveal?[act(say('Повторить позже','Кейін қайталау','Review later'),()=>grade(false)),act(say('Знаю','Білемін','Got it'),()=>grade(true),'green'),listen(word)]:[act(say('Открыть перевод','Аударманы ашу','Reveal'),()=>cards(nums,i,exit,g,true),'gold')],exit);
+  sheet('★ '+(i+1)+' / '+nums.length,banner(n.toLocaleString('ru'),reveal?word:'…','art/cards.jpg'),reveal?[act(say('Повторить позже','Кейін қайталау','Review later'),()=>grade(false)),act(say('Знаю','Білемін','Got it'),()=>grade(true),'green'),listen(word)]:[act(say('Открыть перевод','Аударманы ашу','Reveal'),()=>cards(nums,i,exit,g,true),'gold')],exit);
   let x;
   el('journey').ontouchstart=e=>x=e.touches[0].clientX;
   el('journey').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>75)cards(nums,Math.max(0,i+(dx<0?1:-1)),exit,g)};
 }
 function reviewDrill(list,i=0){
-  if(!list.length)return sheet(reviewTitle(),banner(say('На сегодня всё','Бүгінге жеткілікті','All caught up'),say('Для практики откройте словарь.','Жаттығу үшін сөздікті ашыңыз.','Open the dictionary to practise.')),[act(dictTitle(),()=>dictionary(0,0,closePanel))]);
+  if(!list.length)return sheet(reviewTitle(),banner(say('На сегодня всё','Бүгінге жеткілікті','All caught up'),say('Для практики откройте словарь.','Жаттығу үшін сөздікті ашыңыз.','Open the dictionary to practise.'),'art/due.jpg'),[act(dictTitle(),()=>dictionary(0,0,closePanel))]);
 
     if(i>=list.length)return reviewMenu();
     const w=list[i],n=w.n;
@@ -140,7 +140,7 @@ function reviewDrill(list,i=0){
 function reviewMenu(){
   const due=trouble(true),weak=trouble();
   pagesOf(reviewTitle()+' · '+target(),weak,w=>act(fmt(w.n,state.dstLang,w.mode)+' ×'+w.fail,()=>reviewDrill([w])),closePanel,0,4,
-    banner(say('На сегодня','Бүгін','Due today')+' · '+due.length,'1 → 3 → 7 → 14 → 30 '+say('дней','күн','days')),[
+    banner(say('На сегодня','Бүгін','Due today')+' · '+due.length,'1 → 3 → 7 → 14 → 30 '+say('дней','күн','days'),'art/repeat.jpg'),[
       act(due.length?mc(2):dictTitle(),()=>due.length?reviewDrill(due.slice(0,10)):dictionary(0,0,reviewMenu),'green')
     ]);
 }

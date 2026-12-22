@@ -40,7 +40,7 @@ function art(id){
 }
 function collectionMenu(){
   const level=1+Math.floor(Math.min(29,state.trophies.length-1)/6);
-  sheet(say('Моя лавка','Дүкенім','My shop'),banner(say('Уровень','Деңгей','Level')+' '+level+' · '+(state.xp||0)+' XP',state.trophies.length+' / 30 · '+state.coins+' 🪙',ASSETS.fox),[
+  sheet(say('Моя лавка','Дүкенім','My shop'),banner(say('Уровень','Деңгей','Level')+' '+level+' · '+(state.xp||0)+' XP',state.trophies.length+' / 30 · '+state.coins+' 🪙','art/display.jpg'),[
     act(say('Витрина','Сөре','Display'),displayCase,'green'),
     act(say('Коллекции','Жинақтар','Collections'),()=>pagesOf(say('Коллекции','Жинақтар','Collections'),shelves(),(s,i)=>act(s,()=>{shelf=i;closePanel();navigate('shop')}),collectionMenu),'gold'),
     act(say('Достижения','Жетістіктер','Badges'),()=>badges()),
@@ -62,5 +62,5 @@ function badges(){
     [say('Без помощи','Көмексіз','Unassisted'),count,[1,10,50,100,500]],
     [say('Полиглот','Полиглот','Polyglot'),new Set(Object.entries(state.directions).filter(([,v])=>v.passed.length).map(([k])=>k.split('_')[1])).size,[3]]
   ].flatMap(([name,n,goals])=>goals.map(goal=>({name,n,goal})));
-  pagesOf('★ '+badges.filter(b=>b.n>=b.goal).length+' / '+badges.length,badges,({name,n,goal})=>act((n>=goal?'★ ':'☆ ')+name+' · '+Math.min(n,goal)+'/'+goal,()=>showToast(name+' · '+n+'/'+goal),n>=goal?'gold':''),collectionMenu);
+  pagesOf('★ '+badges.filter(b=>b.n>=b.goal).length+' / '+badges.length,badges,({name,n,goal})=>act((n>=goal?'★ ':'☆ ')+name+' · '+Math.min(n,goal)+'/'+goal,()=>showToast(name+' · '+n+'/'+goal),n>=goal?'gold':''),collectionMenu,0,6,banner(say('Достижения','Жетістіктер','Achievements'),(state.xp||0)+' XP','art/badges.jpg'));
 }

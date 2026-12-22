@@ -20,7 +20,7 @@ function renderMapView(){
     say('Сундуки','Сандықтар','Chests')+' · '+(state.chests||0),
     (state.xp||0)+' XP'
   ];
-  const images=[ASSETS.marmot,ASSETS.leopard,ASSETS.saiga,ASSETS.fox];
+  const images=[ASSETS.marmot,ASSETS.leopard,ASSETS.saiga,ASSETS.fox,'art/treasure.jpg','art/results.jpg'];
   const root=el('main-content');
   root.innerHTML=`<div class="atlas">
     <button id="prices-start" class="daily" style="--scene:url('${ASSETS.map}')">
@@ -31,7 +31,7 @@ function renderMapView(){
     </button>
     <div class="atlas-grid">${sectionIds.map((id,i)=>`
       <button class="atlas-tile" data-section="${id}">
-        <span class="scene" aria-hidden="true">${images[i]?`<img src="${images[i]}" alt="">`:art(i===4?'box':'crown')}</span>
+          <span class="scene" aria-hidden="true"><img src="${images[i]}" alt=""></span>
         <span class="tile-copy"><strong>${sections[i]()}</strong><small>${summaries[i]}</small></span>
       </button>`).join('')}
     </div></div>`;
@@ -40,44 +40,44 @@ function renderMapView(){
 }
 function trainingEntries(){
   const list=[
-    ['shop_game',t('loc_shop_title'),ASSETS.marmot,mc(16)],
-    ['dalapay',t('loc_phone_title'),ASSETS.saiga,mc(17)],
-    ['receipt',t('loc_receipt_title'),ASSETS.fox,mc(18)],
-    ['safe',t('loc_safe_title'),ASSETS.leopard,mc(19)]
+    ['shop_game',t('loc_shop_title'),'art/scales.jpg',mc(16)],
+    ['dalapay',t('loc_phone_title'),'art/phone.jpg',mc(17)],
+    ['receipt',t('loc_receipt_title'),'art/receipt.jpg',mc(18)],
+    ['safe',t('loc_safe_title'),'art/safe.jpg',mc(19)]
   ].map(([id,title,img,subtitle])=>{
     const saved=savedGame(id);
     return {id,title,img,subtitle:saved&&!doneGame(id,saved)?'▶ '+mc(3):subtitle,
       open:()=>{resumeGame(id);navigate(id)}};
   });
-  list.push({id:'prices',title:mc(0),img:ASSETS.map,subtitle:marketBook().run?'▶ '+mc(3):mc(6),open:startPractice});
-  if(marketBook().missed.length&&!marketBook().run)list.push({title:mc(13),icon:'coin',subtitle:String(marketBook().missed.length),open:()=>startPrices(true)});
+  list.push({id:'prices',title:mc(0),img:'art/prices.jpg',subtitle:marketBook().run?'▶ '+mc(3):mc(6),open:startPractice});
+  if(marketBook().missed.length&&!marketBook().run)list.push({title:mc(13),img:'art/missed.jpg',subtitle:String(marketBook().missed.length),open:()=>startPrices(true)});
   return list;
 }
 function sectionEntries(view){
   const d=profile();
   switch(view){
     case 'school':return [
-      {title:lessonsTitle(),subtitle:target()+' · '+d.passed.length+'/12',img:ASSETS.marmot,open:()=>lessonList()},
-      {title:say('Карточки','Карталар','Flashcards'),subtitle:target()+' · 0–10',icon:'rug',open:()=>cards(range(11))},
-      {title:say('Избранное','Таңдаулы','Favourites'),subtitle:'★ '+d.stars.length,icon:'sun',open:()=>d.stars.length?cards(d.stars):dictionary()},
-      {title:reviewTitle(),subtitle:say('На сегодня','Бүгін','Due today')+' · '+trouble(true).length,icon:'lamp',open:()=>navigate('review')}
+      {title:lessonsTitle(),subtitle:target()+' · '+d.passed.length+'/12',img:'art/lessons.jpg',open:()=>lessonList()},
+      {title:say('Карточки','Карталар','Flashcards'),subtitle:target()+' · 0–10',img:'art/cards.jpg',open:()=>cards(range(11))},
+      {title:say('Избранное','Таңдаулы','Favourites'),subtitle:'★ '+d.stars.length,img:'art/favourites.jpg',open:()=>d.stars.length?cards(d.stars):dictionary()},
+      {title:reviewTitle(),subtitle:say('На сегодня','Бүгін','Due today')+' · '+trouble(true).length,img:'art/repeat.jpg',open:()=>navigate('review')}
     ];
     case 'trainers':return trainingEntries();
     case 'stories':return scenes().map(([title,img],i)=>({title,img,subtitle:(d.quests[i]||0)+'/3',open:()=>story(i,(d.quests[i]||0)%3)}));
     case 'review':return [
-      {title:say('На сегодня','Бүгін','Due today'),subtitle:String(trouble(true).length),img:ASSETS.fox,open:()=>reviewDrill(trouble(true))},
-      {title:say('Работа над ошибками','Қатемен жұмыс','My mistakes'),subtitle:String(trouble().length),icon:'lamp',open:reviewMenu},
-      {title:dictTitle(),subtitle:target(),icon:'rug',open:()=>dictionary(0,0,closePanel)}
+      {title:say('На сегодня','Бүгін','Due today'),subtitle:String(trouble(true).length),img:'art/due.jpg',open:()=>reviewDrill(trouble(true))},
+      {title:say('Работа над ошибками','Қатемен жұмыс','My mistakes'),subtitle:String(trouble().length),img:'art/detective.jpg',open:reviewMenu},
+      {title:dictTitle(),subtitle:target(),img:'art/dictionary.jpg',open:()=>dictionary(0,0,closePanel)}
     ];
     case 'treasure':return [
-      {title:say('Бонусные задания','Бонустық тапсырмалар','Bonus games'),subtitle:say('Сундуки','Сандықтар','Chests')+' · '+(state.chests||0),icon:'box',open:bonusMenu},
-      {title:say('Альбом выражений','Тіркестер жинағы','Phrase album'),subtitle:target()+' · '+d.album.length,icon:'rug',open:album},
-      {title:say('Моя витрина','Менің сөрем','My display'),subtitle:state.trophies.length+'/30',icon:'yurt',open:displayCase}
+      {title:say('Бонусные задания','Бонустық тапсырмалар','Bonus games'),subtitle:say('Сундуки','Сандықтар','Chests')+' · '+(state.chests||0),img:'art/bonus.jpg',open:bonusMenu},
+      {title:say('Альбом выражений','Тіркестер жинағы','Phrase album'),subtitle:target()+' · '+d.album.length,img:'art/album.jpg',open:album},
+      {title:say('Моя витрина','Менің сөрем','My display'),subtitle:state.trophies.length+'/30',img:'art/display.jpg',open:displayCase}
     ];
     case 'results':return [
-      {title:t('shop_mastery'),subtitle:'KZ · RU · EN',icon:'tower',open:()=>{statFilter='';navigate('shop');document.querySelector('.profile-pages .page-bar button:last-child').click()}},
-      {title:say('Достижения','Жетістіктер','Achievements'),subtitle:(state.xp||0)+' XP',icon:'crown',open:badges},
-      {title:say('Выбрать язык статистики','Статистика тілін таңдаңыз','Results by language'),subtitle:filterLabel(),icon:'sun',open:chooseStats}
+      {title:t('shop_mastery'),subtitle:'KZ · RU · EN',img:'art/hen.svg',open:()=>{statFilter='';navigate('shop');document.querySelector('.profile-pages .page-bar button:last-child').click()}},
+      {title:say('Достижения','Жетістіктер','Achievements'),subtitle:(state.xp||0)+' XP',img:'art/badges.jpg',open:badges},
+      {title:say('Выбрать язык статистики','Статистика тілін таңдаңыз','Results by language'),subtitle:filterLabel(),img:'art/languages.jpg',open:chooseStats}
     ];
   }
 }
@@ -85,8 +85,8 @@ function renderSection(view){
   const rows=sectionEntries(view),root=el('main-content');
   root.innerHTML=`<div class="atlas inside">
     <div class="atlas-heading"><button id="atlas-back">${t('back_map')}</button><h2>${sections[sectionIds.indexOf(view)]()}</h2></div>
-    <div class="section-list" data-size="${rows.length}">${rows.map(r=>`<button ${r.id?'data-open-game="'+r.id+'"':''}>
-      <span class="row-art" aria-hidden="true">${r.img?`<img src="${r.img}" alt="">`:art(r.icon)}</span>
+    <div class="section-list" data-view="${view}" data-size="${rows.length}">${rows.map(r=>`<button ${r.id?'data-open-game="'+r.id+'"':''}>
+          <span class="row-art" aria-hidden="true"><img src="${r.img}" alt=""></span>
       <span><strong>${r.title}</strong><small>${r.subtitle}</small></span><b>›</b></button>`).join('')}</div>
   </div>`;
   el('atlas-back').onclick=()=>navigate('map');
@@ -114,7 +114,7 @@ function tourSlides(){
       'Новая смена начинается в полдень и в полночь. Нажмите на таймер на карте или выберите сюжетный квест с диалогами.',
       'Жаңа ауысым түсте және түн ортасында басталады. Картадағы таймерді басыңыз немесе диалогтары бар квестті таңдаңыз.',
       'A new quest starts at noon and midnight. Tap the timer on the map or try a story quest with dialogues.')],
-    [ASSETS.map,resultsName(),say(
+    ['art/results.jpg',resultsName(),say(
       'Сравнивайте успехи по языкам и повторяйте сложные числа. За задания вы получаете игровые монеты и сундуки с бонусами.',
       'Әр тілдегі нәтижеңізді салыстырып, қиын сандарды қайталаңыз. Тапсырмалар үшін ойын тиындары мен сандықтар аласыз.',
       'Compare progress by language and revisit tricky numbers. Complete tasks to earn game coins and bonus chests.')]

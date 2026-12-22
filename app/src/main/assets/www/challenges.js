@@ -105,7 +105,7 @@ function typing(title,n,next,exit){
     const diff=[...w].findIndex((c,i)=>c!==val[i]);
     sheet(title,banner(ok?'✓ '+w:again(),ok?n:escapeText(val)+' → '+w+' · № '+(diff===-1?w.length+1:diff+1)),[listen(w),act(ok?nextText():again(),ok?next:()=>typing(title,n,next,exit),'green')],exit)
   };
-  sheet(say('Напишите число','Санды жазыңыз','Write the number'),banner(n+' · '+target(),say('Введите число словами','Санды сөзбен жазыңыз','Type the number in words'))+form,[listen(w),act('✓ '+say('Проверить','Тексеру','Check'),check,'gold')],exit);
+  sheet(say('Напишите число','Санды жазыңыз','Write the number'),banner(n+' · '+target(),say('Введите число словами','Санды сөзбен жазыңыз','Type the number in words'),'art/writing.jpg')+form,[listen(w),act('✓ '+say('Проверить','Тексеру','Check'),check,'gold')],exit);
   const input=el('written');input.onkeydown=e=>{if(e.key==='Enter')check()};
   el('journey').querySelectorAll('.letters button').forEach(b=>{
     b.onmousedown=e=>e.preventDefault();
@@ -119,12 +119,12 @@ const expressions={
 };
 function bonusMenu(){
   const d=profile();
-  sheet(say('Сокровища степи','Дала қазынасы','Steppe treasures'),banner('<span class="item-art">'+art('box')+'</span> × '+(state.chests||0)+' · '+target(),say('До сундука','Келесі сандыққа','Until next chest')+' · '+((state.nextChest||5)-(state.tasks||0))),[
+  sheet(say('Сокровища степи','Дала қазынасы','Steppe treasures'),banner(say('Сундуки','Сандықтар','Chests')+' · '+(state.chests||0)+' · '+target(),say('До сундука','Келесі сандыққа','Until next chest')+' · '+((state.nextChest||5)-(state.tasks||0)),'art/bonus.jpg'),[
     act(say('Выражения','Тіркестер','Expressions'),()=>bonus(0)),act(say('Письмо','Жазу','Writing'),()=>bonus(1)),act(shiftTitle(5),()=>bonus(2)),act(shiftTitle(6),()=>bonus(3)),act(shiftTitle(4),()=>bonus(4)),act(say('Альбом','Альбом','Album')+' · '+d.album.length,album)
   ],challengeMenu)
 }
 function album(){
-  pagesOf(say('Альбом','Альбом','Album'),profile().album,x=>act(x,()=>speakText(x,state.dstLang,'fast')),bonusMenu,0,4,banner('★ '+profile().album.length,target()))
+  pagesOf(say('Альбом','Альбом','Album'),profile().album,x=>act(x,()=>speakText(x,state.dstLang,'fast')),bonusMenu,0,4,banner('★ '+profile().album.length,target(),'art/album.jpg'))
 }
 function bonus(k){
   const title=target()+' · '+(state.chests?'20 🪙':mc(5)),d=profile();
@@ -156,11 +156,11 @@ function bonus(k){
 // All story dialogue is local. Numbers in these scenarios are fictional.
 function scenes(){
   return [
-    [say('Базар','Базар','Bazaar'),ASSETS.marmot,[[750,'Алма □ теңге','Яблоки стоят □ теңге','Apples cost □ tenge'],[2,'□ келі алма беріңіз','Дайте □ килограмма яблок','I need □ kilos of apples'],[1500,'Барлығы □ теңге','Всего □ теңге','That is □ tenge']]],
-    [say('Такси','Такси','Taxi'),ASSETS.saiga,[[15,'□-үй','Дом номер □','House number □'],[7,'□ минут күтіңіз','Подождите □ минут','Wait □ minutes'],[1600,'Жол ақысы □ теңге','С вас □ теңге','The fare is □ tenge']]],
-    [say('Кафе','Дәмхана','Café'),ASSETS.fox,[[3,'□ кесе шай','□ чашки чая','□ cups of tea'],[6,'□ бауырсақ','□ баурсаков','□ baursaks'],[2600,'Барлығы □ теңге','К оплате □ теңге','Please pay □ tenge']]],
-    [say('Вокзал','Вокзал','Station'),ASSETS.marmot,[[27,'№ □ пойыз','Поезд номер □','Train number □'],[14,'Пойыз сағат □-те жүреді','Отправление в □ часов','Departure at □ hundred hours'],[5,'№ □ вагон','Вагон номер □','Carriage number □']]],
-    [say('Знакомство','Танысу','Meeting'),ASSETS.saiga,[[705,'Кодым □','Мой код □','My code is □'],[34,'Келесі сандар □','Следующая пара цифр — □','Next pair of digits, □'],[82,'Соңғы сандар □','Последняя пара цифр — □','Last pair of digits, □']]]
+    [say('Базар','Базар','Bazaar'),'art/bazaar.jpg',[[750,'Алма □ теңге','Яблоки стоят □ теңге','Apples cost □ tenge'],[2,'□ келі алма беріңіз','Дайте □ килограмма яблок','I need □ kilos of apples'],[1500,'Барлығы □ теңге','Всего □ теңге','That is □ tenge']]],
+    [say('Такси','Такси','Taxi'),'art/taxi.jpg',[[15,'□-үй','Дом номер □','House number □'],[7,'□ минут күтіңіз','Подождите □ минут','Wait □ minutes'],[1600,'Жол ақысы □ теңге','С вас □ теңге','The fare is □ tenge']]],
+    [say('Кафе','Дәмхана','Café'),'art/cafe.jpg',[[3,'□ кесе шай','□ чашки чая','□ cups of tea'],[6,'□ бауырсақ','□ баурсаков','□ baursaks'],[2600,'Барлығы □ теңге','К оплате □ теңге','Please pay □ tenge']]],
+    [say('Вокзал','Вокзал','Station'),'art/station.jpg',[[27,'№ □ пойыз','Поезд номер □','Train number □'],[14,'Пойыз сағат □-те жүреді','Отправление в □ часов','Departure at □ hundred hours'],[5,'№ □ вагон','Вагон номер □','Carriage number □']]],
+    [say('Знакомство','Танысу','Meeting'),'art/meeting.jpg',[[705,'Кодым □','Мой код □','My code is □'],[34,'Келесі сандар □','Следующая пара цифр — □','Next pair of digits, □'],[82,'Соңғы сандар □','Последняя пара цифр — □','Last pair of digits, □']]]
   ]
 }
 function storyList(){
