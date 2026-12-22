@@ -103,31 +103,36 @@ let tourSlideIdx=0,firstTour=false;
 function tourSlides(){
   return [
     [ASSETS.marmot,schoolName(),say(
-      'Начните с урока или карточек. Вверху выберите пару языков. Стрелка показывает, какой язык вы изучаете.',
-      'Сабақтан немесе карточкалардан бастаңыз. Жоғарыдан тіл жұбын таңдаңыз. Көрсеткі үйренетін тілді көрсетеді.',
-      'Start with lessons or flashcards. Choose a language pair at the top. The arrow points to the language you’re learning.')],
+      'Начните с урока или карточек. Выберите пару языков вверху карты. Стрелка указывает на язык, который вы изучаете.',
+      'Сабақтан немесе карточкалардан бастаңыз. Картаның жоғарғы жағынан екі тілді таңдаңыз. Көрсеткі сіз үйренетін тілді көрсетеді.',
+      'Start with a lesson or flashcards. Choose two languages at the top of the map. The arrow points to the language you’re learning.')],
     [ASSETS.leopard,trainerName(),say(
-      'Собирайте числа, слушайте цены и записывайте номера. Застряли? Нажмите 💡. Правила доступны бесплатно.',
-      'Сандарды құраңыз, бағаларды тыңдаңыз, нөмірлерді теріңіз. Қиналсаңыз, 💡 түймесін басыңыз. Ережелер тегін.',
-      'Build numbers, listen to prices and enter phone numbers. Tap 💡 to read the rules for free.')],
+      'Собирайте числа из слов, слушайте цены и вводите номера телефонов. Нажмите 💡, чтобы посмотреть правило или взять подсказку.',
+      'Сандарды сөздерден құраңыз, бағаларды тыңдаңыз, телефон нөмірлерін теріңіз. Ережені көру немесе көмек алу үшін 💡 түймесін басыңыз.',
+      'Build numbers from words, listen to prices and enter phone numbers. Tap 💡 to see the rule or get a hint.')],
     [ASSETS.fox,t('nav_guide'),say(
-      'Здесь есть переводчик, словарь и аудиоуроки. Вернитесь в «Тренажёры» и нажмите «Продолжить» на карточке своей игры.',
-      'Мұнда аудармашы, сөздік және аудиосабақтар бар. «Жаттығуларға» оралып, ойын карточкасындағы «Жалғастыру» түймесін басыңыз.',
-      'Find the translator, dictionary and audio lessons here. Return to Practice and tap Continue on your game to resume.')],
+      'В «Шпаргалке» есть переводчик и аудиоуроки. «Словарь» открывается из нижнего меню. Задание в тренажёре сохранится.',
+      '«Анықтамада» аудармашы мен аудиосабақтар бар. «Сөздікті» төменгі мәзірден ашыңыз. Жаттығуды тоқтаған жеріңізден жалғастыра аласыз.',
+      'Open Guide for the translator and audio lessons. Tap Dictionary in the bottom menu to look up a number without losing your place.')],
     [ASSETS.saiga,dailyName(),say(
-      'Новая смена начинается в полдень и в полночь. Нажмите на таймер на карте или выберите сюжетный квест с диалогами.',
-      'Жаңа ауысым түсте және түн ортасында басталады. Картадағы таймерді басыңыз немесе диалогтары бар квестті таңдаңыз.',
-      'A new quest starts at noon and midnight. Tap the timer on the map or try a story quest with dialogues.')],
+      'Новый квест появляется в полдень и в полночь. Первый пройденный квест за день приносит 20 монет. Время занятий видно на карте.',
+      'Жаңа квест күндізгі сағат 12-де және түн ортасында ашылады. Күннің алғашқы квестін орындап, 20 монета алыңыз. Жаттығу уақыты картада көрсетіледі.',
+      'A new quest opens at noon and midnight. Earn 20 coins for the first quest you finish each day. Track your practice time on the map.')],
     ['art/results.jpg',resultsName(),say(
-      'Сравнивайте успехи по языкам и повторяйте сложные числа. За задания вы получаете игровые монеты и сундуки с бонусами.',
-      'Әр тілдегі нәтижеңізді салыстырып, қиын сандарды қайталаңыз. Тапсырмалар үшін ойын тиындары мен сандықтар аласыз.',
-      'Compare progress by language and revisit tricky numbers. Complete tasks to earn game coins and bonus chests.')]
+      'Сравнивайте результаты по языкам и повторяйте сложные числа. За 5, 10, 15 и 20 минут занятий вы получаете монеты на трофеи.',
+      'Әр тілдегі нәтижеңізді салыстырып, қиын сандарды қайталаңыз. 5, 10, 15 және 20 минут жаттыққанда монета аласыз. Оған сыйлық сатып алыңыз.',
+      'Compare your progress across languages and review tricky numbers. Earn coins for trophies at 5, 10, 15 and 20 minutes of daily practice.')]
   ];
 }
 function openTourModal(automatic=false){
   closePanel();stopAllSpeech();clearIdleHintTimer();
   firstTour=automatic===true&&!state.tourComplete;
-  tourSlideIdx=firstTour&&state.tourLanguage?Math.min(6,state.tourStep||1):firstTour?0:1;
+  // The tour follows the interface language, independently of the learning pair.
+  const selected=['ru','kk','en'].includes(state.tourLanguage);
+  if(firstTour&&selected&&state.uiLang!==state.tourLanguage){
+    state.uiLang=state.tourLanguage;updateHUD();renderView();
+  }
+  tourSlideIdx=firstTour?(selected?Math.min(tourSlides().length+1,state.tourStep??1):0):1;
   for(const sibling of el('app').children)if(sibling.id!=='modal-tour')sibling.inert=true;
   el('modal-tour').classList.remove('hidden');
   renderTourSlide();
@@ -153,6 +158,7 @@ function tourBack(){
 }
 function renderTourSlide(){
   const body=el('tour-body'),slides=tourSlides(),last=tourSlideIdx===slides.length;
+  body.lang=state.uiLang;
   if(firstTour){state.tourStep=tourSlideIdx;saveState()}
   if(!tourSlideIdx){
     body.innerHTML=`<div class="intro-art"><img src="${ASSETS.gameLogo}" alt="SanBazar"></div>
@@ -163,13 +169,13 @@ function renderTourSlide(){
       if(firstTour&&state.newLearner){
         state.srcLang=lang;state.dstLang=lang==='kk'?'ru':'kk';guideState.output=state.dstLang;
       }
-      state.uiLang=lang;state.tourLanguage=lang;saveState();updateHUD();
+      state.uiLang=lang;state.tourLanguage=lang;updateHUD();renderView();
       tourSlideIdx=1;renderTourSlide()
     });
   }else if(tourSlideIdx>slides.length){
     body.innerHTML=`<div class="intro-art"><img alt="" src="${ASSETS.marmot}"></div><div class="intro-copy">
     <h2 id="tour-heading">${say('С чего начнём?','Неден бастаймыз?','Where shall we start?')}</h2>
-    <div class="tour-choices">${[['start',say('С нуля','Басынан','From zero')],['basics',say('Знаю основы','Негізін білемін','I know the basics')],['test',say('Проверить себя','Өзімді тексеру','Test my skills')],['trainers',trainerName()]].map(([key,label])=>`<button data-route="${key}">${label}<span>›</span></button>`).join('')}</div></div>`;
+    <div class="tour-choices">${[['start',say('С нуля','Басынан бастау','Start from scratch')],['basics',say('Знаю основы','Негіздерін білемін','I know the basics')],['test',say('Проверить себя','Өзімді тексеру','Test my skills')],['trainers',trainerName()]].map(([key,label])=>`<button data-route="${key}">${label}<span>›</span></button>`).join('')}</div></div>`;
     body.querySelectorAll('[data-route]').forEach(btn=>btn.onclick=()=>finishTour(btn.dataset.route))
   }else{
     const [img,title,desc]=slides[tourSlideIdx-1];

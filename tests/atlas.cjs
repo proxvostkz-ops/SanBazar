@@ -22,16 +22,34 @@ const url=require('url').pathToFileURL(__dirname+'/../app/src/main/assets/www/in
     await p.reload();
     assert.equal(await ev('tourSlideIdx'),0);
     await p.click('[data-language='+lang+']');
+    const headings={
+      ru:['Школа','Тренажёры','Шпаргалка','Ежедневный квест','Мои результаты','С чего начнём?'],
+      kk:['Мектеп','Жаттығулар','Анықтама','Күнделікті квест','Нәтижелерім','Неден бастаймыз?'],
+      en:['School','Practice','Guide','Daily quest','My results','Where shall we start?']
+    }[lang];
+    assert.equal(await p.locator('[data-section=school] strong').innerText(),headings[0]);
+    const checkCopy=async i=>{
+      assert.equal(await p.locator('#tour-heading').innerText(),headings[i-1]);
+      assert.equal(await p.locator('#tour-body').getAttribute('lang'),lang);
+      const copy=await p.locator('#tour-body').innerText();
+      if(lang==='en')assert.doesNotMatch(copy,/\p{Script=Cyrillic}/u);
+      if(lang==='kk')assert.doesNotMatch(copy,/Далее|Закрыть|Выбрать старт|Пропустить|Знаю основы/);
+    };
     await ev('state.soundOn=false;saveState()');
     if(lang==='ru')await shot('tour');
     for(let i=1;i<=5;i++){
       assert.equal(await ev('tourSlideIdx'),i);
       assert.equal(await ev('state.uiLang'),lang);
-      if(i===3)await p.reload();
+      if(i===3){
+        await ev('state.uiLang="ru";saveState()');
+        await p.reload();
+      }
+      await checkCopy(i);
       await p.click('#btn-tour-next')
     }
     if(lang==='ru')await shot('routes');
     assert.equal(await p.locator('[data-route]').count(),4);
+    await checkCopy(6);
     await p.reload();
     await p.click('[data-route=trainers]');
     assert.equal(await ev('currentView'),'trainers');
@@ -49,7 +67,7 @@ const url=require('url').pathToFileURL(__dirname+'/../app/src/main/assets/www/in
     await p.click('[data-set-pair=en_ru]');
     assert.equal(await ev('state.uiLang'),lang);
     await ev('openSettingsModal()');await p.click('#btn-set-replay-tour');assert.equal(await ev('tourSlideIdx'),1);
-    for(let i=1;i<=5;i++)await p.click('#btn-tour-next');
+    for(let i=1;i<=5;i++){await checkCopy(i);await p.click('#btn-tour-next')}
     assert.equal(await p.locator('[data-route]').count(),0);
     assert.ok(await ev('el("modal-tour").classList.contains("hidden")'));
   }
