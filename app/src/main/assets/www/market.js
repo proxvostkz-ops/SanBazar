@@ -41,7 +41,7 @@ function renderPrices(){
  const words=n=>NumeralFormatter.format(n,state.dstLang);
  const hidden=state.listenPrices && state.soundOn && !answered && !item?.revealed;
  const score=r.items.filter(x=>x.pick===x.n).length;
- const back=`<div class="price-top"><button id="price-back">${t('back_map')}</button><strong>${mc(0)}</strong><span>${Math.min(r.index+1,r.items.length)} / ${r.items.length}</span></div>`;
+ const back=`<div class="price-top"><button id="price-back">${'‹ '+say('Назад','Артқа','Back')}</button><strong>${mc(0)}</strong><span>${Math.min(r.index+1,r.items.length)} / ${r.items.length}</span></div>`;
  root.innerHTML=`<div class="prices" style="--rounds:${r.items.length}">${back}<div class="steps">${r.items.map(x=>'<i class="'+(x.pick==null?'':x.pick===x.n?'yes':'no')+'"></i>').join('')}</div>`+
  (item?`<section class="ticket" style="--scene:url('${ASSETS.map}')">
  <div>${mc(6)} · ${LANG_NAMES[state.dstLang].code}</div>
@@ -56,7 +56,7 @@ function renderPrices(){
  ${r.items.map(x=>`<button class="summary" data-read="${x.n}"><b>${x.n===x.pick?'✓':'×'} ${price(x.n)}</b> <span>${words(x.n)}</span></button>`).join('')}
  <button class="primary" id="price-again">${b.missed.length?mc(13)+' ('+Math.min(5,b.missed.length)+')':mc(4)} →</button>`)+'</div>';
  const bind=(id,fn)=>document.getElementById(id)?.addEventListener('click',fn);
- bind('price-back',()=>navigate('map'));
+ bind('price-back',()=>navigate('trainers'));
  bind('listen',()=>speakText(words(item.n),state.dstLang));
  bind('ears',()=>{
    if(hidden)item.revealed=true;

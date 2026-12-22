@@ -775,8 +775,8 @@
         if (rem >= 10 && rem <= 19) {
           parts.push({ text: EN_TEENS[rem - 10], part: isThousandBlock ? 'th' : 'te' });
         } else {
-          if (t > 0) parts.push({ text: EN_TENS[t], part: isThousandBlock ? 'th' : 'te' });
-          if (u > 0) parts.push({ text: EN_UNITS[u], part: isThousandBlock ? 'th' : 'un' });
+          if(t>0)parts.push({text:EN_TENS[t]+(u?'-'+EN_UNITS[u]:''),part:isThousandBlock?'th':'te'});
+          else if (u > 0) parts.push({ text: EN_UNITS[u], part: isThousandBlock ? 'th' : 'un' });
         }
         return parts;
       }
@@ -983,7 +983,7 @@
         loc_receipt_title: 'Большой чек',
         loc_receipt_sub: 'Сотни тысяч в теңге (335 525 ₸) по триадам',
         loc_safe_title: 'Горный сейф',
-        loc_safe_sub: 'Логика с барсом: угадай число по подсказкам',
+        loc_safe_sub: 'Угадайте число по подсказкам',
         play: 'Играть',
         back_map: '← Карта',
         check: 'Проверить',
@@ -1010,7 +1010,7 @@
         receipt_mode_build: 'Собрать',
         receipt_mode_pos: 'Касса',
         receipt_pos_prompt: 'Вбей сумму с чека на кассе:',
-        safe_title: 'Горный сейф барса',
+        safe_title: 'Горный сейф',
         safe_intro: 'Угадайте число за 10 попыток. Барс подскажет, больше оно или меньше.',
         safe_attempts: 'Попыток:',
         safe_higher: 'Больше, чем',
@@ -1032,7 +1032,7 @@
         guide_placeholder_year: 'Например: 1979',
         guide_placeholder_phone: '777 777 77 77',
         shop_shelf_title: 'Моя лавка и трофеи',
-        shop_mastery: 'Статистика и точность',
+        shop_mastery: 'Статистика тренажёров',
         stats_help_title: 'Как считается точность',
         stats_help_text: 'Зелёный ✓ — верные ответы, красный ✗ — ошибки. Точность = верные ответы ÷ (верные ответы + ошибки) × 100%. Например, 4 верных и 1 ошибка дают 80%. Процент округляется до целого. Пока ответов нет, показывается 0%. Каждая ошибка учитывается, даже если затем вы ответили правильно.',
         stats_help_label: 'Как считается точность',
@@ -1041,10 +1041,10 @@
         coffee_copy: 'Скопировать номер карты',
         coffee_copied: 'Номер карты скопирован',
         coffee_failed: 'Не удалось скопировать номер',
-        cat_basic: '1–100',
+        cat_basic: '1–999',
         cat_years: 'Годы',
         cat_phones: 'Телефоны',
-        cat_tenge: 'Теңге',
+        cat_tenge: 'Большой чек',
         buy: 'Купить',
         owned: 'На полке ✓',
         not_enough: 'Мало монет!',
@@ -1078,7 +1078,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 2.0.2 · Алматы, Казахстан',
+        set_version: 'Версия 2.0.3 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1134,7 +1134,7 @@
         receipt_mode_build: 'Құрау',
         receipt_mode_pos: 'Касса',
         receipt_pos_prompt: 'Чектегі соманы кассаға енгіз:',
-        safe_title: 'Ілбістің тау сейфі',
+        safe_title: 'Тау сейфі',
         safe_intro: 'Санды 10 әрекетте тап. Ілбіс оның үлкен не кіші екенін айтады.',
         safe_attempts: 'Әрекет:',
         safe_higher: 'Үлкенірек:',
@@ -1156,7 +1156,7 @@
         guide_placeholder_year: 'Мысалы: 1979',
         guide_placeholder_phone: '777 777 77 77',
         shop_shelf_title: 'Менің дүкенім мен олжаларым',
-        shop_mastery: 'Статистика және дәлдік',
+        shop_mastery: 'Жаттығу статистикасы',
         stats_help_title: 'Дәлдік қалай есептеледі',
         stats_help_text: 'Жасыл ✓ — дұрыс жауаптар, қызыл ✗ — қателер. Дәлдік = дұрыс жауаптар ÷ (дұрыс жауаптар + қателер) × 100%. Мысалы, 4 дұрыс жауап пен 1 қате 80% береді. Пайыз бүтін санға дейін дөңгелектенеді. Жауап жоқ болса, 0% көрсетіледі. Кейін дұрыс жауап берсеңіз де, әр қате есепке алынады.',
         stats_help_label: 'Дәлдік қалай есептеледі',
@@ -1165,10 +1165,10 @@
         coffee_copy: 'Карта нөмірін көшіру',
         coffee_copied: 'Карта нөмірі көшірілді',
         coffee_failed: 'Карта нөмірін көшіру мүмкін болмады',
-        cat_basic: '1–100',
+        cat_basic: '1–999',
         cat_years: 'Жылдар',
         cat_phones: 'Телефондар',
-        cat_tenge: 'Теңге',
+        cat_tenge: 'Үлкен чек',
         buy: 'Сатып алу',
         owned: 'Сөреде ✓',
         not_enough: 'Тиын жетпейді!',
@@ -1202,7 +1202,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '2.0.2 нұсқасы · Алматы, Қазақстан',
+        set_version: '2.0.3 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1258,7 +1258,7 @@
         receipt_mode_build: 'Build',
         receipt_mode_pos: 'Cashier',
         receipt_pos_prompt: 'Enter the receipt total on the keypad:',
-        safe_title: 'Leopard Mountain Safe',
+        safe_title: 'Mountain Safe',
         safe_intro: 'Guess in 10 tries. The snow leopard will tell you to go higher or lower.',
         safe_attempts: 'Tries:',
         safe_higher: 'Greater than',
@@ -1280,7 +1280,7 @@
         guide_placeholder_year: 'e.g. 1979',
         guide_placeholder_phone: '777 777 77 77',
         shop_shelf_title: 'My Stall & Trophies',
-        shop_mastery: 'Stats & Accuracy',
+        shop_mastery: 'Practice stats',
         stats_help_title: 'How accuracy is calculated',
         stats_help_text: 'Green ✓ counts correct answers and red ✗ counts mistakes. Accuracy = correct ÷ (correct + mistakes) × 100%. For example, 4 correct answers and 1 mistake give 80%. The percentage is rounded to a whole number. With no answers yet, it shows 0%. Each mistake counts even if you later answer correctly.',
         stats_help_label: 'How accuracy is calculated',
@@ -1289,10 +1289,10 @@
         coffee_copy: 'Copy card number',
         coffee_copied: 'Card number copied',
         coffee_failed: 'Could not copy card number',
-        cat_basic: '1–100',
+        cat_basic: '1–999',
         cat_years: 'Years',
         cat_phones: 'Phones',
-        cat_tenge: 'Tenge',
+        cat_tenge: 'Big receipt',
         buy: 'Buy',
         owned: 'Owned ✓',
         not_enough: 'Not enough coins!',
@@ -1326,7 +1326,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 2.0.2 · Almaty, Kazakhstan',
+        set_version: 'Version 2.0.3 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -2068,6 +2068,7 @@
     }
 
     function navigate(view) {
+      if(view==='shop'){shopOrigin=['results','treasure'].includes(currentView)?currentView:'map';showStats=false}
       closePanel();activeTime();checkpoint();
       document.getElementById('toast').classList.add('hidden');
       clearIdleHintTimer();
@@ -2155,7 +2156,7 @@
         <div class="trainer word-game ${shopState.solved?'finished':''}">
           <!-- Subheader -->
           <div class="shop-tools flex items-center justify-between gap-1.5">
-            <button id="btn-back-map" type="button" class="btn-wood rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0">${t('back_map')}</button>
+            <button id="btn-back-map" type="button" class="btn-wood rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0">${'‹ '+say('Назад','Артқа','Back')}</button>
             <div class="flex items-center gap-1.5">
               ${renderHintButtonHTML(shopState.solved)}
               <div class="flex bg-[#EFE0C3] p-1 rounded-xl border border-[#CFAF82] gap-1">
@@ -2173,7 +2174,7 @@
             <div class="space-y-2 md:col-span-5">
               <!-- Marmot Scene + Speech Bubble -->
               <div class="question wood-panel flex items-center">
-                <img src="${ASSETS.marmot}" alt="Сурок" class="w-20 h-20 md:w-32 md:h-32 md:mx-auto rounded-2xl object-cover border-2 border-[#8A5328] shrink-0" />
+                <img src="art/scales.jpg" alt="" class="w-20 h-20 md:w-32 md:h-32 md:mx-auto rounded-2xl object-cover border-2 border-[#8A5328] shrink-0" />
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-1 mb-1">
                     <span class="text-[11px] font-extrabold text-[#8A5328] uppercase tracking-wide">${LANG_NAMES[state.srcLang].code} · ${shopState.targetNum}</span>
@@ -2251,7 +2252,7 @@
         </div>
       `;
 
-      document.getElementById('btn-back-map').addEventListener('click', () => navigate('map'));
+      document.getElementById('btn-back-map').addEventListener('click', () => navigate('trainers'));
       const srcBlocks = NumeralFormatter.formatParts(shopState.targetNum, state.srcLang, shopState.mode).map(p => p.text);
       const dstBlocks = shopState.targetParts.map(p => p.text);
       const dstFull = dstBlocks.join(' ');
@@ -2426,11 +2427,11 @@
       container.innerHTML = `
         <div class="trainer phone-game ${dalaState.completed?'finished':''}">
           <div class="flex items-center justify-between gap-1.5">
-            <button id="btn-dp-back" type="button" class="btn-wood rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0">${t('back_map')}</button>
+            <button id="btn-dp-back" type="button" class="btn-wood rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0">${'‹ '+say('Назад','Артқа','Back')}</button>
             <div class="flex items-center gap-1.5">
               ${renderHintButtonHTML(dalaState.completed)}
               <label class="flex items-center gap-1.5 text-xs font-extrabold text-[#7A5538] bg-[#F3E2C5] px-2.5 py-1.5 rounded-xl border border-[#CFAF82] cursor-pointer">
-              <input id="chk-dp-audio" type="checkbox" ${dalaState.audioOnly ? 'checked' : ''} class="accent-[#D9603B] w-4 h-4" />
+              <input id="chk-dp-audio" type="checkbox" ${state.soundOn?'':'disabled'} ${state.soundOn&&dalaState.audioOnly ? 'checked' : ''} class="accent-[#D9603B] w-4 h-4" />
               <span>${uiIcon('sound')} ${t('audio_only')}</span>
               </label>
             </div>
@@ -2440,7 +2441,7 @@
             <div class="space-y-2 md:col-span-6">
               <!-- Saiga + Speech Bubble -->
               <div class="question wood-panel flex items-center">
-            <img src="${ASSETS.saiga}" alt="Сайгак" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#8A5328] shrink-0" />
+            <img src="art/phone.jpg" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#8A5328] shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[11px] font-extrabold text-[#8A5328]">${t('phone_dictates')} ${LANG_NAMES[dictLang].code}</span>
@@ -2452,8 +2453,8 @@
               <div class="speech-bubble p-2 min-h-[54px] block overflow-hidden text-sm sm:text-base font-black leading-snug break-words">
                 ${dalaState.completed
                   ? `<span class="text-[#248249]">✓ ${t('phone_done')}</span>`
-                  : (dalaState.audioOnly
-                      ? `<button id="btn-dp-listen-big" type="button" class="w-full py-1 text-center text-[#D9603B] font-black">🔊 ${t('speak')} (${activeBlock.length} ${t('digits_label')})</button>`
+                  : (state.soundOn&&dalaState.audioOnly
+                      ? `<button id="btn-dp-listen-big" type="button" class="w-full py-1 text-center text-[#D9603B] font-black">🔊 ${t('speak')} (${say('блок','блок','block')} · ${activeBlock.length})</button>`
                       : spokenPhrase)
                 }
               </div>
@@ -2517,7 +2518,7 @@
         </div>
       `;
 
-      document.getElementById('btn-dp-back').addEventListener('click', () => navigate('map'));
+      document.getElementById('btn-dp-back').addEventListener('click', () => navigate('trainers'));
       document.getElementById('btn-dp-speak-slow').addEventListener('click', () => speakText(spokenPhrase, dictLang, 'slow'));
       document.getElementById('btn-dp-speak-fast').addEventListener('click', () => speakText(spokenPhrase, dictLang, 'fast'));
       const dpHintBtn = document.getElementById('btn-game-hint');
@@ -2556,7 +2557,7 @@
             showToast(`${t('correct_toast')}${earned} 🪙`, 'success');
             const fullPhoneWords = dalaState.blocks.map(b => NumeralFormatter.formatPhoneBlock(b, dictLang)).join(' ');
             speakText(fullPhoneWords, dictLang, 'fast', null, true);
-          } else if (dalaState.audioOnly) {
+          } else if (state.soundOn&&dalaState.audioOnly) {
             const nextPhrase = NumeralFormatter.formatPhoneBlock(dalaState.blocks[dalaState.step], dictLang);
             const nextStep=dalaState.step;
             setTimeout(()=>{if(currentView==='dalapay' && dalaState.step===nextStep && state.dstLang===dictLang)speakText(nextPhrase,dictLang)},250);
@@ -2691,7 +2692,7 @@
       container.innerHTML = `
         <div class="trainer receipt-screen ${receiptState.step===3?'finished':''}">
           <div class="flex items-center justify-between gap-1.5">
-            <button id="btn-rc-back" type="button" class="btn-wood rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0">${t('back_map')}</button>
+            <button id="btn-rc-back" type="button" class="btn-wood rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0">${'‹ '+say('Назад','Артқа','Back')}</button>
             <div class="flex items-center gap-1.5">
               ${renderHintButtonHTML(receiptState.step === 3)}
               <div class="flex bg-[#EFE0C3] p-1 rounded-xl border border-[#CFAF82] gap-1">
@@ -2703,7 +2704,7 @@
 
           <!-- Corsac Fox + Receipt -->
           <div class="question rc-hero wood-panel flex items-center">
-            <img src="${ASSETS.fox}" alt="Корсак" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#8A5328] shrink-0" />
+            <img src="art/receipt.jpg" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#8A5328] shrink-0" />
             <div class="flex-1 min-w-0">
               ${receiptState.mode === 'build'
                 ? `
@@ -2802,7 +2803,7 @@
         </div>
       `;
 
-      document.getElementById('btn-rc-back').addEventListener('click', () => navigate('map'));
+      document.getElementById('btn-rc-back').addEventListener('click', () => navigate('trainers'));
       const rcHintBtn = document.getElementById('btn-game-hint');
       if (rcHintBtn) {
         rcHintBtn.addEventListener('click', () => {
@@ -3003,7 +3004,7 @@
       container.innerHTML = `
         <div class="trainer safe-game ${safeState.status!=='playing'?'finished':''}">
           <div class="flex items-center justify-between gap-1.5">
-            <button id="btn-sf-back" type="button" class="btn-wood rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0">${t('back_map')}</button>
+            <button id="btn-sf-back" type="button" class="btn-wood rounded-xl px-2.5 py-1.5 text-xs font-black shrink-0">${'‹ '+say('Назад','Артқа','Back')}</button>
             <div class="flex items-center gap-1.5">
               ${renderHintButtonHTML(safeState.status !== 'playing')}
               <div class="bg-[#E5F2FF] border-2 border-[#3B8CC4] rounded-full px-3 py-1 text-xs font-black text-[#184E77]">
@@ -3014,7 +3015,7 @@
 
           <!-- Snow Leopard + Safe Status -->
           <div class="question wood-panel flex items-center">
-            <img src="${ASSETS.leopard}" alt="Снежный барс" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#3B8CC4] shrink-0" />
+            <img src="art/safe.jpg" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#3B8CC4] shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="font-black text-sm text-[#184E77]">${t('safe_title')}</div>
               <p class="text-xs text-[#4A657A] font-bold leading-snug mt-0.5">
@@ -3071,7 +3072,7 @@
         </div>
       `;
 
-      document.getElementById('btn-sf-back').addEventListener('click', () => navigate('map'));
+      document.getElementById('btn-sf-back').addEventListener('click', () => navigate('trainers'));
       const sfHintBtn = document.getElementById('btn-game-hint');
       if (sfHintBtn) {
         sfHintBtn.addEventListener('click', () => {
@@ -3122,6 +3123,7 @@
               speakText(NumeralFormatter.format(safeState.secret, hintLang), hintLang, state.speechPace || 'slow', null, true);
             } else {
               safeState.attemptsLeft--;
+              safeState.errors++;
               const dir = safeState.secret > val ? 'higher' : 'lower';
               safeState.history.push({ guess: val, dir });
               historyPage=0;
@@ -3151,6 +3153,7 @@
       mode: 'num', // 'num' | 'year' | 'phone'
       value: '335525'
     };
+    const guideDrafts={};
 
     const GUIDE_LESSONS = {
       kk: {
@@ -3331,9 +3334,9 @@
       const tabBar = `
         <div class="guide-tabs grid grid-cols-4 gap-1 bg-[#EFE0C3] p-1 rounded-2xl border border-[#CFAF82] mb-3">
           <button data-g-tab="calc" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'calc' ? 'bg-[#8A5328] text-white' : 'text-[#6B4628]'}">${uiIcon('search')} ${t('guide_tab_calc')}</button>
-          <button data-g-tab="kk" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'kk' ? 'bg-[#3B8CC4] text-white' : 'text-[#6B4628]'}">KZ</button>
-          <button data-g-tab="ru" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'ru' ? 'bg-[#D9603B] text-white' : 'text-[#6B4628]'}">RU</button>
-          <button data-g-tab="en" type="button" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-black truncate ${guideState.tab === 'en' ? 'bg-[#38A852] text-white' : 'text-[#6B4628]'}">EN</button>
+          <button data-g-tab="rules" type="button">${say("Правила","Ережелер","Rules")} · ${code(guideState.tab==="calc"?state.dstLang:guideState.tab)} ▾</button>
+
+
         </div>
       `;
 
@@ -3406,7 +3409,10 @@
         container.querySelectorAll('[data-g-tab]').forEach(btn => {
           btn.addEventListener('click', () => {
             playTone('click');
-            guideState.tab = btn.getAttribute('data-g-tab');
+          if(btn.dataset.gTab==='rules')return sheet(say('Правила','Ережелер','Rules'),'', ['kk','ru','en'].map(l=>act(LANG_NAMES[l][state.uiLang],()=>{
+            closePanel();stopLectureAudio();guideState.tab=l;renderGuideView()
+          })));
+          guideState.tab='calc';
             renderGuideView();
           });
         });
@@ -3537,7 +3543,10 @@
         btn.addEventListener('click', () => {
           playTone('click');
           stopLectureAudio();
-          guideState.tab = btn.getAttribute('data-g-tab');
+          if(btn.dataset.gTab==='rules')return sheet(say('Правила','Ережелер','Rules'),'', ['kk','ru','en'].map(l=>act(LANG_NAMES[l][state.uiLang],()=>{
+            closePanel();stopLectureAudio();guideState.tab=l;renderGuideView()
+          })));
+          guideState.tab='calc';
           renderGuideView();
         });
       });
@@ -3545,8 +3554,10 @@
       container.querySelectorAll('[data-g-mode]').forEach(btn => {
         btn.addEventListener('click', () => {
           playTone('click');
+          if(guideState.mode===btn.dataset.gMode)return;
+          guideDrafts[guideState.mode]=guideState.value;
           guideState.mode = btn.getAttribute('data-g-mode');
-          guideState.value = guideState.mode === 'year' ? '1979' : (guideState.mode === 'phone' ? '7777777777' : '335525');
+          guideState.value = guideDrafts[guideState.mode]??(guideState.mode === 'year' ? '1979' : (guideState.mode === 'phone' ? '7777777777' : '335525'));
           renderGuideView();
         });
       });
@@ -3602,25 +3613,7 @@
           <div class="profile-pages">
           <!-- Trophy Shelf -->
           <div class="shelf wood-panel p-3.5 bg-gradient-to-b from-[#6E4122] to-[#522E15] text-[#FFF7E8] border-[#3E210D] md:col-span-7">
-            <div class="flex items-center justify-between mb-3">
-          <button id="collections" onclick="collectionMenu()">${shelfTitle()} ▾</button>
-              <span class="bg-[#FFF3C4] text-[#7A5104] rounded-full px-2.5 py-0.5 text-xs font-black">🪙 ${state.coins}</span>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          ${shelfItems().map(tr => {
-                const owned = state.trophies.includes(tr.id);
-                return `
-                  <div class="rounded-2xl p-2.5 flex flex-col items-center text-center border-2 ${owned ? 'bg-[#8A5328] border-[#F5B73B]' : 'bg-[#422410]/80 border-[#6E4122]'}">
-                    <div class="trophy-icon ${owned ? '' : 'opacity-70'}" aria-hidden="true">${art(tr.id)}</div>
-                    <div class="text-xs font-black leading-tight mb-2 break-words">${tr.name[state.uiLang]}</div>
-                    ${owned
-                      ? `<span class="text-[11px] font-black text-[#8BFF9E]">${t('owned')}</span>`
-                      : `<button data-buy-trophy="${tr.id}" type="button" class="btn-gold rounded-xl px-2.5 py-1 text-[11px] font-black w-full">🪙 ${tr.price} · ${t('buy')}</button>`
-                    }
-                  </div>
-                `;
-              }).join('')}
-            </div>
+            ${showcase()}
           </div>
 
           <div class="space-y-2 md:col-span-5">
@@ -3669,24 +3662,10 @@
       pages(container.querySelector('.profile-pages'),{ru:['Трофеи','Статистика'],kk:['Олжалар','Статистика'],en:['Trophies','Stats']}[state.uiLang]);
       document.getElementById('btn-stats-help').addEventListener('click', openStatsHelpModal);
 
-      container.querySelectorAll('[data-buy-trophy]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-buy-trophy');
-          const tr=allItems().find(x=>x.id===id);
-          if(!tr||state.trophies.includes(id))return;
-          if (state.coins < tr.price) {
-            playTone('err');
-            showToast(t('not_enough'), 'error');
-            return;
-          }
-          playTone('coin');
-          state.coins -= tr.price;
-          state.trophies.push(tr.id);
-          saveState();
-          updateHUD();
-          renderMyShopView();
-        });
-      });
+      const tabs=container.querySelectorAll('.profile-pages .page-bar button');
+      tabs.forEach((b,i)=>b.addEventListener('click',()=>{showStats=i===1;layoutScreen()}));
+      if(showStats)tabs[1].click();
+      container.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>inspectItem(b.dataset.item));
 
     }
 
@@ -3770,6 +3749,7 @@
 
       body.innerHTML = `
         <div class="space-y-2 mb-4">
+        <label class="ui-language">${say("Язык интерфейса","Интерфейс тілі","Interface language")}<select id="ui-language">${[["kk","Қазақша"],["ru","Русский"],["en","English"]].map(([id,label])=>`<option value="${id}" ${id===state.uiLang?"selected":""}>${label}</option>`).join("")}</select></label>
           ${toggleRow('set-chk-sound', uiIcon(state.soundOn?'sound':'mute'), t('set_sound'), t('set_sound_sub'), state.soundOn)}
           <div class="rounded-2xl bg-[#FFF7E8] border border-[#E2C9A0] p-3 space-y-2">
             <div>
@@ -3828,6 +3808,7 @@
         </div>
       `;
 
+      el('ui-language').onchange=e=>{state.uiLang=state.tourLanguage=e.target.value;saveState();updateHUD();renderView();openSettingsModal()};
       document.getElementById('btn-pace-slow').addEventListener('click', () => {
         state.speechPace = 'slow';
         saveState();
@@ -3845,6 +3826,7 @@
         saveState();
         if (state.soundOn) playTone('click');
           else stopAllSpeech(); if(currentView==='prices')renderPrices();
+        if(currentView==='dalapay'){if(!state.soundOn)dalaState.audioOnly=false;renderDalaPayGame()}
         openSettingsModal();
       });
       const testVibe = document.getElementById('btn-test-vibe');
@@ -3888,6 +3870,7 @@
     function openStatsHelpModal() {
       document.getElementById('stats-help-title').textContent = t('stats_help_title');
       document.getElementById('stats-help-body').textContent = t('stats_help_text');
+      el('stats-help-body').textContent+=' '+say('В сейфе считаются выигранные и проигранные партии. Для первой попытки нужен один ход без помощи.','Сейфте жеңіс пен жеңіліс саналады. Бірінші әрекет — көмексіз бір жүріс.','The safe counts games won and lost. First try requires one move without help.');
       document.getElementById('modal-stats-help').classList.remove('hidden');
       document.getElementById('btn-close-stats-help').focus();
     }
@@ -3989,6 +3972,7 @@
       if (m2 && !m2.classList.contains('hidden')) { m2.classList.add('hidden'); return true; }
       if (m1 && !m1.classList.contains('hidden')) { m1.classList.add('hidden'); return true; }
       if (m3 && !m3.classList.contains('hidden')) { m3.classList.add('hidden'); return true; }
+      if(currentView==='shop'){navigate(shopOrigin);return true}
       if (typeof currentView !== 'undefined' && currentView !== 'map') { navigate(games.includes(currentView)||currentView==='prices'?'trainers':'map'); return true; }
       return false;
     };

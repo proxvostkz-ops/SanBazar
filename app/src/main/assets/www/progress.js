@@ -35,8 +35,8 @@ function savedGame(id){
   return Array.isArray(g.options)&&g.options.length&&Array.isArray(g.picked)&&Array.isArray(g.targetParts)?g:null;
 }
 function resumeGame(id,renew=false){
-  const g=!renew&&savedGame(id);
-  if(g){
+  const saved=savedGame(id),g=!renew&&saved;
+  if(g&&!doneGame(id,g)){
     g.since=Date.now();
     if(id==='shop_game')shopState=g;
     if(id==='receipt')receiptState=g;
@@ -44,8 +44,8 @@ function resumeGame(id,renew=false){
     if(id==='dalapay')dalaState=g;
     roundUsedHint=!!g.helped;
   }else{
-    if(id==='shop_game'){shopState.range='100';initShopRound()}
-    if(id==='receipt'){receiptState.mode='build';initReceiptRound(renew?null:state.lastReceipt||335525)}
+    if(id==='shop_game'){shopState.range=saved?.range||'100';initShopRound()}
+    if(id==='receipt'){receiptState.mode=saved?.mode||'build';initReceiptRound(renew||saved?null:state.lastReceipt||335525)}
     if(id==='safe')initSafeRound();
     if(id==='dalapay')initDalaPayRound();
   }
@@ -117,7 +117,12 @@ function gainXP(x){
   if(state.tasks>=(state.nextChest||5)){
     state.chests=(state.chests||0)+1;
     state.nextChest=state.tasks+5+Math.floor(Math.random()*6);
-    setTimeout(()=>{if(!document.querySelector('#journey'))showToast(say('Сундук ждёт на карте','Картада сандық бар','Chest ready on the map'))},450);
+    const message=say('Получен сундук','Сандық алдыңыз','Chest earned');
+    requestAnimationFrame(()=>{
+      const host=el('journey')?.querySelector('main');
+      if(!host)return showToast(message);
+      const badge=document.createElement('strong');badge.className='new-chest';badge.textContent='🎁 '+message;host.append(badge);fitSheet()
+    });
   }
 }
 function statsFor(lang){

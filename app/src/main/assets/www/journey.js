@@ -24,7 +24,7 @@ function sheet(title,body,actions=[],back=closePanel,footer='',layout=''){
   stopAllSpeech();panelBack=back;
   layer.ontouchstart=null;layer.ontouchend=null;
   layer.innerHTML=`<section role="dialog" aria-modal="true" aria-labelledby="journey-title" class="${layout}">
-    <header><button id="jback" aria-label="${t('back_map')}">‹</button><h2 id="journey-title">${title}</h2><button id="jclose" aria-label="${say('Закрыть','Жабу','Close')}">×</button></header>
+    <header><button id="jback" aria-label="${say('Назад','Артқа','Back')}">‹</button><h2 id="journey-title">${title}</h2><button id="jclose" aria-label="${say('Закрыть','Жабу','Close')}">×</button></header>
     <main>${body}</main>
     ${actions.length?'<div class="jactions">'+actions.map((a,i)=>`<button data-act="${i}" class="${a.kind||''}">${a.label}</button>`).join('')+'</div>':''}
     ${footer?'<footer>'+footer+'</footer>':''}</section>`;
@@ -63,8 +63,17 @@ function refreshPortal(){
   b.textContent=currentView==='guide'?dictTitle():
     currentView==='shop'?say('Профиль','Бейін','Profile'):
 
-    say('Помощь','Көмек','Help');
-  b.onclick=currentView==='guide'?()=>dictionary(0,0,closePanel):currentView==='shop'?collectionMenu:currentView==='prices'?priceHelp:helpMenu;
+    game?say('Сменить','Ауыстыру','New')+' ↻':say('Помощь','Көмек','Help');
+  b.onclick=currentView==='guide'?()=>dictionary(0,0,closePanel):currentView==='shop'?collectionMenu:currentView==='prices'?priceHelp:changeTask;
+}
+function changeTask(){
+  const renew=()=>{closePanel();resumeGame(currentView,true);renderView()};
+  const g=gameState();
+  if(!g)return;
+  if(!(g.picked?.length||g.input||g.history?.length||g.posInput||g.shown||roundUsedHint||g.step>(currentView==='receipt'?1:0)))return renew();
+  sheet(say('Сменить задание?','Тапсырманы ауыстыру керек пе?','Change exercise?'),'',[
+    act(mc(3),closePanel),act(say('Сменить','Ауыстыру','Change'),renew,'gold')
+  ])
 }
 function initPortal(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('journey'))panelBack()});
@@ -87,22 +96,22 @@ function helpMenu(){
   if(!g||doneGame(currentView,g))return;
   const tiles=currentView==='shop_game'||(currentView==='receipt'&&g.mode==='build');
   const phone=currentView==='dalapay';
-  const cost=state.hints?'💡 '+state.hints:'10 🪙';
-  sheet(say('Помощь','Көмек','Help'),banner(target()+' · '+state.coins+' 🪙',say('С правилом награда полная. С подсказкой — половина.','Ереже үшін толық, көмекпен жарты сыйлық.','Full reward with a rule, half with a hint.')),group(
+  const cost=state.hints?'1 💡':'10 🪙';
+  sheet(say('Помощь','Көмек','Help'),banner(target()+' · '+state.hints+' 💡 · '+state.coins+' 🪙',say('С правилом награда полная. С подсказкой — половина.','Ереже үшін толық, көмекпен жарты сыйлық.','Full reward with a rule, half with a hint.')),group(
     act(say('Вспомнить правило','Ережені еске түсіру','Show rule'),()=>rulePage(g)),
     tiles&&act(say('Значение слова','Сөз мағынасы','Word value')+' · 5 🪙',()=>wordPicker(g)),
     act((tiles?say('Следующее слово','Келесі сөз','Next word'):phone?say('Первая цифра','Бірінші цифр','First digit'):currentView==='safe'?say('Сузить диапазон','Аралықты азайту','Narrow range'):say('Две цифры','Екі цифр','Two digits'))+' · '+cost,()=>{
       closePanel();directHint=true;try{el('btn-game-hint')?.click()}finally{directHint=false;checkpoint()}
     },'gold'),
     act(say('Решение · без награды','Шешімі · сыйлықсыз','Solution · no reward'),()=>solution(g)),
-    act(say('Новое задание','Жаңа тапсырма','New round'),()=>{closePanel();resumeGame(currentView,true);renderView()}),
-    act(t('nav_guide'),()=>dictionary(0,0,helpMenu))
+
+    act(dictTitle(),()=>dictionary(0,0,helpMenu))
   ));
 }
 function rulePage(g){
   const kind=currentView==='dalapay'?9:currentView==='safe'?2:g.mode==='year'?10:currentView==='receipt'?6:g.targetNum>=100?4:3;
   const l=lessons()[kind];
-  sheet(l.name,banner(l.example,l.rule,'art/lessons.jpg'),[listen(l.word,'slow'),listen(l.word),act(t('nav_guide'),()=>dictionary(0,0,helpMenu)),act(mc(3),closePanel,'green')],helpMenu);
+  sheet(l.name,banner(l.example,l.rule,'art/lessons.jpg'),[listen(l.word,'slow'),listen(l.word),act(dictTitle(),()=>dictionary(0,0,helpMenu)),act(mc(3),closePanel,'green')],helpMenu);
 }
 function solution(g){
   g.shown=true;roundUsedHint=true;state.cleanStreak=0;checkpoint();
@@ -143,9 +152,15 @@ function wordPicker(g){
   }),helpMenu,0,6,banner('5 🪙',say('За одно слово','Бір сөз үшін','Per word')));
 }
 let statFilter='';
+let showStats=false,shopOrigin='map';
+function openStats(lang){
+  statFilter=lang;closePanel();
+  if(currentView!=='shop')navigate('shop');
+  document.querySelector('.profile-pages .page-bar button:last-child').click()
+}
 const filterLabel=()=>statFilter?code(statFilter):say('Все','Бәрі','All');
 function chooseStats(){
-  const view=lang=>{statFilter=lang;closePanel();renderMyShopView();document.querySelector('.profile-pages .page-bar button:last-child').click()};
+  const view=openStats;
   sheet(t('shop_mastery'),banner(filterLabel(),say('Ранние попытки входят только в общий итог.','Бұрынғы жауаптар жалпы есепте.','Earlier attempts are in All only.'),'art/languages.jpg'),
     ['', 'kk','ru','en'].map(l=>act(l?LANG_NAMES[l][state.uiLang]:say('Все','Бәрі','All'),()=>view(l),l===statFilter?'green':'' ))
       .concat(act(say('Подробно','Толығырақ','More'),()=>details(statFilter))));
@@ -160,5 +175,5 @@ function details(lang){
     `<p>${say('С первой попытки без помощи','Көмексіз бірден','First try without help')} · ${pct(first,ok)} (${first}/${ok})</p>
     <p>${say('С подсказкой','Көмекпен','With help')} · ${sum('help')}</p>
     <p>${say('Среднее время','Орташа уақыт','Average time')} · ${seconds?seconds+' '+say('сек','сек','sec'):'—'}</p><p>${say('Освоено примеров','Меңгерілгені','Mastered examples')} · ${words.filter(x=>x.level===5).length}</p>`,
-    [act(say('Мои ошибки','Қателерім','My mistakes')+' · '+target(),()=>reviewMenu()),act('ⓘ '+t('shop_mastery'),()=>{closePanel();openStatsHelpModal()})],chooseStats);
+    [...lang&&lang!==state.dstLang?[]:[act(say('Мои ошибки','Қателерім','My mistakes')+' · '+target(),()=>reviewMenu())],act('ⓘ '+t('shop_mastery'),()=>{closePanel();openStatsHelpModal()})],chooseStats);
 }

@@ -48,7 +48,7 @@ const url=require('url').pathToFileURL(__dirname+'/../app/src/main/assets/www/in
     await p.click('#btn-lang-pair');
     await p.click('[data-set-pair=en_ru]');
     assert.equal(await ev('state.uiLang'),lang);
-    await ev('openSettingsModal()');await p.click('#btn-set-replay-tour');await p.click('[data-language='+lang+']');
+    await ev('openSettingsModal()');await p.click('#btn-set-replay-tour');assert.equal(await ev('tourSlideIdx'),1);
     for(let i=1;i<=5;i++)await p.click('#btn-tour-next');
     assert.equal(await p.locator('[data-route]').count(),0);
     assert.ok(await ev('el("modal-tour").classList.contains("hidden")'));

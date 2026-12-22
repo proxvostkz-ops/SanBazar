@@ -160,7 +160,7 @@ for(const [width,height] of [...phones,...tablets,...windows]){
       modal.querySelector('.page-bar button:last-child').click();test('about',modal);
       if(!$('#btn-copy-card')||!$('.coffee-bank').textContent.includes('Freedom Bank'))bad.add('coffee-action');
     }
-    if(id==='tour'){modal.querySelector('[data-language='+pair.src+']').click();finishTour()}else modal.classList.add('hidden');
+    if(id==='tour'){if(tourSlideIdx!==1)bad.add('repeat-tour');finishTour()}else modal.classList.add('hidden');
   }
  }
  for(const [role,heights] of Object.entries(sizes)){

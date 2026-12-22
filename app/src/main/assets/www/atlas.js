@@ -35,7 +35,7 @@ function renderMapView(){
         <span class="tile-copy"><strong>${sections[i]()}</strong><small>${summaries[i]}</small></span>
       </button>`).join('')}
     </div></div>`;
-  el('prices-start').onclick=()=>shiftInfo().done===5?startPractice():startShift();
+  el('prices-start').onclick=()=>startShift();
   root.querySelectorAll('[data-section]').forEach(btn=>btn.onclick=()=>navigate(btn.dataset.section));
 }
 function trainingEntries(){
@@ -50,21 +50,25 @@ function trainingEntries(){
       open:()=>{resumeGame(id);navigate(id)}};
   });
   list.push({id:'prices',title:mc(0),img:'art/prices.jpg',subtitle:marketBook().run?'▶ '+mc(3):mc(6),open:startPractice});
+
+
   if(marketBook().missed.length&&!marketBook().run)list.push({title:mc(13),img:'art/missed.jpg',subtitle:String(marketBook().missed.length),open:()=>startPrices(true)});
   return list;
 }
 function sectionEntries(view){
   const d=profile();
+  const old=d.shift&&d.shift.slot!==shiftSlot()?d.shift:d.previous;
   switch(view){
     case 'school':return [
       {title:lessonsTitle(),subtitle:target()+' · '+d.passed.length+'/12',img:'art/lessons.jpg',open:()=>lessonList()},
       {title:say('Карточки','Карталар','Flashcards'),subtitle:target()+' · 0–10',img:'art/cards.jpg',open:()=>cards(range(11))},
-      {title:say('Избранное','Таңдаулы','Favourites'),subtitle:'★ '+d.stars.length,img:'art/favourites.jpg',open:()=>d.stars.length?cards(d.stars):dictionary()},
+      {title:say('Избранное','Таңдаулы','Favourites'),subtitle:'★ '+d.stars.length,img:'art/favourites.jpg',open:()=>d.stars.length?cards(d.stars):emptyFavourites()},
       {title:reviewTitle(),subtitle:say('На сегодня','Бүгін','Due today')+' · '+trouble(true).length,img:'art/repeat.jpg',open:()=>navigate('review')}
     ];
     case 'trainers':return trainingEntries();
     case 'stories':return scenes().map(([title,img],i)=>({title,img,subtitle:(d.quests[i]||0)+'/3',open:()=>story(i,(d.quests[i]||0)%3)}));
     case 'review':return [
+      ...(old?[{title:say('Прошлый квест','Өткен тапсырма','Previous quest'),img:'art/writing.jpg',subtitle:shiftTitle(old.kind)+' · '+old.index+'/5',open:()=>startShift(true)}]:[]),
       {title:say('На сегодня','Бүгін','Due today'),subtitle:String(trouble(true).length),img:'art/due.jpg',open:()=>reviewDrill(trouble(true))},
       {title:say('Работа над ошибками','Қатемен жұмыс','My mistakes'),subtitle:String(trouble().length),img:'art/detective.jpg',open:reviewMenu},
       {title:dictTitle(),subtitle:target(),img:'art/dictionary.jpg',open:()=>dictionary(0,0,closePanel)}
@@ -72,10 +76,10 @@ function sectionEntries(view){
     case 'treasure':return [
       {title:say('Бонусные задания','Бонустық тапсырмалар','Bonus games'),subtitle:say('Сундуки','Сандықтар','Chests')+' · '+(state.chests||0),img:'art/bonus.jpg',open:bonusMenu},
       {title:say('Альбом выражений','Тіркестер жинағы','Phrase album'),subtitle:target()+' · '+d.album.length,img:'art/album.jpg',open:album},
-      {title:say('Моя витрина','Менің сөрем','My display'),subtitle:state.trophies.length+'/30',img:'art/display.jpg',open:displayCase}
+      {title:say('Моя витрина','Менің сөрем','My display'),subtitle:state.trophies.length+'/'+allItems().length,img:'art/display.jpg',open:displayCase}
     ];
     case 'results':return [
-      {title:t('shop_mastery'),subtitle:'KZ · RU · EN',img:'art/hen.svg',open:()=>{statFilter='';navigate('shop');document.querySelector('.profile-pages .page-bar button:last-child').click()}},
+      {title:t('shop_mastery'),subtitle:'KZ · RU · EN',img:'art/hen.svg',open:()=>openStats('')},
       {title:say('Достижения','Жетістіктер','Achievements'),subtitle:(state.xp||0)+' XP',img:'art/badges.jpg',open:badges},
       {title:say('Выбрать язык статистики','Статистика тілін таңдаңыз','Results by language'),subtitle:filterLabel(),img:'art/languages.jpg',open:chooseStats}
     ];
@@ -103,9 +107,9 @@ function tourSlides(){
       'Сабақтан немесе карточкалардан бастаңыз. Жоғарыдан тіл жұбын таңдаңыз. Көрсеткі үйренетін тілді көрсетеді.',
       'Start with lessons or flashcards. Choose a language pair at the top. The arrow points to the language you’re learning.')],
     [ASSETS.leopard,trainerName(),say(
-      'Собирайте числа, слушайте цены и записывайте номера. Застряли? Нажмите «Помощь». Правила доступны бесплатно.',
-      'Сандарды құраңыз, бағаларды тыңдаңыз, нөмірлерді теріңіз. Қиналсаңыз, «Көмек» түймесін басыңыз. Ережелер тегін.',
-      'Build numbers, listen to prices and enter phone numbers. Tap Help to read the rules for free.')],
+      'Собирайте числа, слушайте цены и записывайте номера. Застряли? Нажмите 💡. Правила доступны бесплатно.',
+      'Сандарды құраңыз, бағаларды тыңдаңыз, нөмірлерді теріңіз. Қиналсаңыз, 💡 түймесін басыңыз. Ережелер тегін.',
+      'Build numbers, listen to prices and enter phone numbers. Tap 💡 to read the rules for free.')],
     [ASSETS.fox,t('nav_guide'),say(
       'Здесь есть переводчик, словарь и аудиоуроки. Вернитесь в «Тренажёры» и нажмите «Продолжить» на карточке своей игры.',
       'Мұнда аудармашы, сөздік және аудиосабақтар бар. «Жаттығуларға» оралып, ойын карточкасындағы «Жалғастыру» түймесін басыңыз.',
@@ -123,7 +127,7 @@ function tourSlides(){
 function openTourModal(automatic=false){
   closePanel();stopAllSpeech();clearIdleHintTimer();
   firstTour=automatic===true&&!state.tourComplete;
-  tourSlideIdx=firstTour&&state.tourLanguage?Math.min(6,state.tourStep||1):0;
+  tourSlideIdx=firstTour&&state.tourLanguage?Math.min(6,state.tourStep||1):firstTour?0:1;
   for(const sibling of el('app').children)if(sibling.id!=='modal-tour')sibling.inert=true;
   el('modal-tour').classList.remove('hidden');
   renderTourSlide();
@@ -140,10 +144,12 @@ function finishTour(route){
   navigate(route==='trainers'?'trainers':'school');
   if(route==='start')lesson(0);
   if(route==='basics')lessonList();
-  if(route==='test')lesson(11,2);
+  if(route==='test')placement();
 }
 function tourBack(){
+  if(!firstTour&&tourSlideIdx<=1)return finishTour();
   if(tourSlideIdx>0){tourSlideIdx--;renderTourSlide()}
+  else if(!firstTour)finishTour();
 }
 function renderTourSlide(){
   const body=el('tour-body'),slides=tourSlides(),last=tourSlideIdx===slides.length;
@@ -169,10 +175,10 @@ function renderTourSlide(){
     const [img,title,desc]=slides[tourSlideIdx-1];
     body.innerHTML=`<div class="intro-art"><img alt="" src="${img}"></div>
     <div class="intro-copy"><div class="tour-progress"><b>SanBazar · ${tourSlideIdx} / ${slides.length}</b>
-      <button id="btn-tour-close">${firstTour?say('Пропустить','Өткізу','Skip'):t('tour_skip')}</button></div>
+      <button id="btn-tour-close">${firstTour?say('Пропустить','Өткізу','Skip'):say('Закрыть','Жабу','Close')}</button></div>
       <h2 id="tour-heading">${title}</h2><p>${desc}</p>
       <div class="tour-links"><button id="btn-tour-prev" aria-label="${say('Назад','Артқа','Back')}">‹</button>
-      <button id="btn-tour-next">${last?(firstTour?say('Выбрать старт','Бастау','Get started'):t('tour_skip')):t('tour_next')}</button></div></div>`;
+      <button id="btn-tour-next">${last?(firstTour?say('Выбрать старт','Бастау','Get started'):say('Готово','Дайын','Done')):t('tour_next')}</button></div></div>`;
     el('btn-tour-prev').onclick=tourBack;
     el('btn-tour-close').onclick=()=>{if(!firstTour)return finishTour();tourSlideIdx=slides.length+1;renderTourSlide()};
     el('btn-tour-next').onclick=()=>{if(last&&!firstTour)return finishTour();tourSlideIdx++;renderTourSlide()};

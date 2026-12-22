@@ -29,9 +29,10 @@ const {chromium}=require('playwright');
  el('btn-rc-check').click()
  }`);
  assert.equal(await ev('receiptState.step'),3);
+ assert.equal(await ev("addReward(35,'tenge','receipt')"),0);
  assert.equal(await ev('state.coins'),824);
  await p.reload();await play('receipt');
- assert.equal(await ev("receiptState.step===3&&addReward(35,'tenge','receipt')===0"),true);
+ assert.equal(await ev('receiptState.step===1&&!receiptState.counted'),true);
  await play('shop_game');
  await ev("document.querySelector('[data-pick-opt]').click();navigate('guide')");
  const first=await ev("profile().games.shop_game.picked[0].id");
@@ -44,8 +45,8 @@ const {chromium}=require('playwright');
  await ev("navigate('map');startShift();closePanel()");
  const run=await ev("profile().shift.items");await p.reload();
  assert.deepEqual(await ev("profile().shift.items"),run);
- await ev("state.coins=100000;navigate('shop');for(shelf=0;shelf<5;shelf++){renderMyShopView();while(document.querySelector('[data-buy-trophy]'))document.querySelector('[data-buy-trophy]').click()}shelf=0");
- assert.equal(await ev('state.trophies.length'),30);
+ await ev("state.coins=100000;navigate('shop');for(const b of [...document.querySelectorAll('[data-item]:not(.collected)')]){inspectItem(b.dataset.item);el('journey').querySelector('.gold').click();closePanel()}");
+ assert.equal(await ev('state.trophies.length'),36);
  const bad=[];
  for(const [width,height] of [[320,520],[360,640],[390,780],[640,320],[800,1280],[1280,800],[960,528]]){
  await p.setViewportSize({width,height});
@@ -59,7 +60,7 @@ const {chromium}=require('playwright');
  const r=box.getBoundingClientRect();
  if(r.bottom>innerHeight+2||r.top<0||box.scrollWidth>box.clientWidth+3)failures.push([label,src,dst,Math.round(r.bottom),box.scrollWidth-box.clientWidth]);
  };
- for(const fn of [lessonList,dictionary,reviewMenu,bonusMenu,storyList,collectionMenu,displayCase,badges,chooseStats]){
+ for(const fn of [lessonList,dictionary,reviewMenu,bonusMenu,collectionMenu,badges,chooseStats]){
  fn();check(fn.name)
  }
  for(let i=0;i<12;i++){lesson(i);check('lesson'+i);lesson(i,1);check('words'+i);lesson(i,4);check('build'+i)}

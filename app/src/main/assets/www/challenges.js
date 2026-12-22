@@ -6,7 +6,8 @@ function markDay(){
 }
 function priceHelp(){
   const r=marketBook().run,item=r?.items[r.index];
-  if(!item||item.pick!=null)return reviewMenu();
+  if(!item)return reviewMenu();
+  if(item.pick!=null)return sheet(mc(9),banner(price(item.n),fmt(item.n)),[listen(fmt(item.n)),act(mc(3),closePanel)]);
   sheet(mc(0),banner(fmt(1250),'1 000 + 200 + 50'),group(
     act(dictTitle(),()=>dictionary(6,0,priceHelp)),
     !item.removed&&act(say('Убрать вариант','Біреуін алып тастау','Remove choice')+' · '+(state.hints?'💡':'10 🪙'),()=>{
@@ -17,6 +18,20 @@ function priceHelp(){
       item.shown=true;saveState();sheet(mc(0),banner(price(item.n),fmt(item.n)),[listen(fmt(item.n)),act(mc(3),closePanel)],priceHelp)
     })
   ));
+}
+// Always offer lower and higher distractors when the range permits.
+function nearby(n,step=1){
+  const choices=new Set();
+  const add=x=>{if(x>=0&&x<=999999&&x!==n)choices.add(x)};
+  if(n>0)add(n-Math.min(n,step*(1+Math.floor(Math.random()*3))));
+  if(n<999999)add(n+Math.min(999999-n,step*(1+Math.floor(Math.random()*3))));
+  for(const s of [step,1]){
+    for(const delta of shuffle([1,2,3,4,5])){
+      for(const sign of shuffle([-1,1]))add(n+sign*delta*s);
+      if(choices.size>=3)return [...choices].slice(0,3)
+    }
+  }
+  return [...choices]
 }
 function shiftSlot(now=new Date()){
   const date=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000;
@@ -31,7 +46,7 @@ function shiftTitle(kind){
   return [mc(0),say('Собери число','Сан құрастыр','Build a number'),t('cat_phones'),t('cat_years'),say('На слух','Тыңдау','Listen'),say('Как пишется?','Қалай жазылады?','Spelling'),say('Продолжи ряд','Жалғастыр','Sequence'),say('Большая сумма','Ірі сома','Big amounts'),reviewTitle(),say('Микс','Аралас','Mixed quiz')][kind]
 }
 function shiftInfo(){
-  const d=profile(),slot=shiftSlot(),run=d.shift;
+  const d=profile(),slot=shiftSlot(),run=d.shift?.slot===slot?d.shift:null;
   const kind=run?.kind??(slot%14===13?9:slot%9);
   return {slot,kind,title:shiftTitle(kind),done:run?.index??(d.shifts[slot]?5:0)}
 }
@@ -43,10 +58,18 @@ setInterval(()=>{
 },15000);
 function challengeMenu(){closePanel()}
 function startPractice(){closePanel();startPrices()}
-function startShift(){
+function startShift(previous=false){
+  const profileData=profile();
+  if(profileData.shift&&profileData.shift.slot!==shiftSlot()){
+    profileData.previous=profileData.shift;delete profileData.shift;saveState()
+  }
+  if(previous&&!profileData.previous)return;
+  if(!previous&&profileData.shifts[shiftSlot()]){
+    return sheet(dailyName(),banner('✓ 5 / 5',say('Следующий квест через ','Келесі тапсырмаға дейін ','Next quest in ')+shiftClock()),[act(t('back_map'),closePanel)])
+  }
   const d=profile(),{slot,kind}=shiftInfo();
-  if(!d.shift){
-    if(d.shifts[slot])return startPractice();
+  if(!previous&&!d.shift){
+
     const due=trouble(true).filter(w=>w.mode==='cardinal').map(w=>w.n);
     const last=d.recent||[];
     const items=[];
@@ -65,20 +88,21 @@ function startShift(){
     d.recent=[...last,...items.map(x=>x.n)].slice(-30);
     d.shift={slot,kind,index:0,items};saveState();
   }
-  const r=d.shift,step=r.index;
+  const key=previous?'previous':'shift';
+  const r=d[key],step=r.index;
   const next=()=>{
-    if(d.shift!==r||r.index!==step)return;
+    if(d[key]!==r||r.index!==step)return;
     r.index++;gainXP(10);markDay();
-    if(r.index<5){saveState();updateHUD();return startShift()}
+    if(r.index<5){saveState();updateHUD();return startShift(previous||r.slot!==shiftSlot())}
     const amount=d.shifts[r.slot]?0:50;
-    state.coins+=amount;d.shifts[r.slot]=true;delete d.shift;
-    saveState();updateHUD();renderMapView();playTone('coin');
-    sheet(shiftTitle(r.kind),banner('✓ 5 / 5 · +'+amount+' 🪙',shiftClock(),ASSETS.marmot),[act(t('back_map'),closePanel,'green')],closePanel);
+    state.coins+=amount;d.shifts[r.slot]=true;delete d[key];
+    saveState();updateHUD();renderView();playTone('coin');
+    sheet(shiftTitle(r.kind),banner('✓ 5 / 5 · +'+amount+' 🪙',shiftClock(),ASSETS.marmot),[act(t('back_map'),()=>navigate('map'),'green')],closePanel);
   };
   const {k,n}=r.items[step],title=shiftTitle(k)+' · '+(step+1)+'/5';
   if(k===1)return buildWords(title,fmt(n),next,challengeMenu);
   if(k===5)return spelling(title,n,next,challengeMenu);
-  const pool=[1,2,4].map(delta=>n+delta*(k===7?100:k===0?5:1));
+  const pool=nearby(n,k===7?100:k===0?5:1);
   if(k===6)return chooseOne(title,n-2+' · '+(n-1)+' · …',fmt(n),pool.map(x=>fmt(x)),next,challengeMenu);
   quiz(title,n,pool,k===4||k===2?'listen':k===7?'reverse':'read',next,challengeMenu,k===2?9:k===3?10:k===0?8:-1);
 }
@@ -101,7 +125,8 @@ function typing(title,n,next,exit){
   const check=()=>{
     const val=el('written').value.trim().toLowerCase().replace(/\s+/g,' ');
     if(!val)return;
-    const ok=w===val;remember(n,ok);saveState();
+    const normal=s=>state.dstLang==='en'?s.replace(/[-‐‑]/g,' '):s;
+    const ok=normal(w)===normal(val);remember(n,ok);saveState();
     const diff=[...w].findIndex((c,i)=>c!==val[i]);
     sheet(title,banner(ok?'✓ '+w:again(),ok?n:escapeText(val)+' → '+w+' · № '+(diff===-1?w.length+1:diff+1)),[listen(w),act(ok?nextText():again(),ok?next:()=>typing(title,n,next,exit),'green')],exit)
   };
@@ -124,6 +149,7 @@ function bonusMenu(){
   ],challengeMenu)
 }
 function album(){
+  if(!profile().album.length)return sheet(say('Альбом','Альбом','Album'),banner(say('Собирайте выражения','Тіркестерді жинаңыз','Collect expressions'),say('Вставьте число во фразу, чтобы сохранить её здесь.','Санды қойып, тіркесті осында сақтаңыз.','Complete a phrase to save it here.'),'art/album.jpg'),[act(say('Начать','Бастау','Start'),()=>bonus(0),'gold')]);
   pagesOf(say('Альбом','Альбом','Album'),profile().album,x=>act(x,()=>speakText(x,state.dstLang,'fast')),bonusMenu,0,4,banner('★ '+profile().album.length,target(),'art/album.jpg'))
 }
 function bonus(k){
@@ -150,8 +176,8 @@ function bonus(k){
   if(k===1)return typing(title,n,finish,bonusMenu);
   if(k===2)return spelling(title,n,finish,bonusMenu);
   if(k===3){const start=1+Math.floor(Math.random()*10),delta=1+Math.floor(Math.random()*3);
-    return chooseOne(title,[start,start+delta,start+2*delta].map(x=>fmt(x)).join(' · ')+' · …',fmt(start+3*delta),[1,2,3].map(v=>fmt(start+3*delta+v)),finish,bonusMenu)}
-  quiz(title,n,[n+1,n+10,n+20],'listen',finish,bonusMenu)
+    return chooseOne(title,[start,start+delta,start+2*delta].map(x=>fmt(x)).join(' · ')+' · …',fmt(start+3*delta),nearby(start+3*delta).map(v=>fmt(v)),finish,bonusMenu)}
+  quiz(title,n,nearby(n),'listen',finish,bonusMenu)
 }
 // All story dialogue is local. Numbers in these scenarios are fictional.
 function scenes(){
@@ -164,7 +190,7 @@ function scenes(){
   ]
 }
 function storyList(){
-  pagesOf(say('Сюжеты','Оқиғалар','Stories'),scenes(),([title],i)=>act((profile().quests[i]===3?'✓ ':'')+title,()=>story(i,profile().quests[i]%3||0)),challengeMenu)
+  closePanel();if(currentView!=='stories')navigate('stories')
 }
 function story(i,j,reveal=false){
   const [title,img,rows]=scenes()[i],row=rows[j],n=row[0],line=row[{kk:1,ru:2,en:3}[state.dstLang]].replace('□',fmt(n).toLowerCase());
@@ -172,12 +198,13 @@ function story(i,j,reveal=false){
   const choose=v=>{
     if(n!==v){remember(n,false);saveState();playTone('err');return story(i,j,true)}
     remember(n,true);
+  const earned=draft[i]!==3&&j===2;
     if(draft[i]!==3){draft[i]=j+1;gainXP(10);if(j===2)state.coins+=30}
     saveState();updateHUD();playTone('ok');
-    sheet(title,banner('✓ '+n,line,img),[listen(line),act(j===2?mc(11):nextText(),j===2?storyList:()=>story(i,j+1),'green')],storyList)
+    sheet(title,banner('✓ '+n+(j===2?' · 3/3':'')+(earned?' · +30 🪙':''),line,img),[listen(line),act(j===2?storyName():nextText(),j===2?storyList:()=>story(i,j+1),'green')],storyList)
   };
   const hidden=j>0&&state.soundOn&&!reveal;
-  sheet(title+' · '+(j+1)+'/3',banner(hidden?'♫  🔊':line,target(),img),shuffle([n,n+1,n+10,n+20]).map(v=>act(String(v),()=>choose(v))).concat(group(listen(line),hidden&&act(say('Текст','Мәтін','Text'),()=>story(i,j,true)))),storyList);
+  sheet(title+' · '+(j+1)+'/3',banner(hidden?'♫  🔊':line,target(),img),shuffle([n,...nearby(n)]).map(v=>act(String(v),()=>choose(v))).concat(group(listen(line),hidden&&act(say('Текст','Мәтін','Text'),()=>story(i,j,true)))),storyList);
   if(hidden)speakText(line,state.dstLang,'fast')
 }
 
