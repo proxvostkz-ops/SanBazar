@@ -51,6 +51,14 @@ for(const [width,height] of [...phones,...tablets,...windows]){
    layoutScreen();let el=host.firstElementChild,r=host.getBoundingClientRect(),a=el.getBoundingClientRect();
    let z=+el.style.zoom||1;min[name]=Math.min(min[name]||1,z);
    if(a.bottom>r.bottom+1||a.right>r.right+1||host.scrollHeight>host.clientHeight+1||host.scrollWidth>host.clientWidth+1)bad.add(name+'-extent');
+   const tray=host.querySelector('#shop-tray');
+   if(tray?.offsetHeight){
+     const bounds=tray.getBoundingClientRect();
+     for(const node of tray.querySelectorAll('.stall-source,.stall-response,button')){
+       const item=node.getBoundingClientRect();
+       if(item.top<bounds.top-1||item.bottom>bounds.bottom+1||item.left<bounds.left-1||item.right>bounds.right+1)bad.add(name+'-outside-tray')
+     }
+   }
    if(tablet&&host===main){
      if([...document.querySelectorAll('nav,aside')].filter(el=>el.offsetWidth).length!==1)bad.add('navigation');
      const rect=s=>host.querySelector(s)?.getBoundingClientRect();
