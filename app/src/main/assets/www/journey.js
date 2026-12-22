@@ -10,6 +10,8 @@ let panelBack=()=>{}, returnFocus;
 function closePanel(){
   if(!el('journey'))return;
   stopAllSpeech();el('journey').remove();el('app').removeAttribute('inert');
+  if(currentView==='map')renderMapView();
+  else if(sectionIds.includes(currentView))renderSection(currentView);
   returnFocus?.focus?.({preventScroll:true});refreshPortal();
 }
 function sheet(title,body,actions=[],back=closePanel,footer='',layout=''){
@@ -57,12 +59,12 @@ const nextText=()=>say('Дальше →','Келесі →','Next →');
 function refreshPortal(){
   const b=el('portal');if(!b)return;
   const game=gameState();
-  b.hidden=!!game&&doneGame(currentView,game);
-  b.textContent=currentView==='map'&&!state.onboarded&&!state.lastPlayDate?say('Старт','Бастау','Start'):currentView==='guide'?say('Академия','Академия','Academy'):
+  b.hidden=currentView==='map'||sectionIds.includes(currentView)||!!game&&doneGame(currentView,game);
+  b.textContent=currentView==='guide'?dictTitle():
     currentView==='shop'?say('Профиль','Бейін','Profile'):
-    currentView==='map'?(state.chests?'🎁 '+state.chests:say('Квесты','Квесттер','Quests')):
+
     say('Помощь','Көмек','Help');
-  b.onclick=currentView==='map'&&!state.onboarded&&!state.lastPlayDate?welcome:currentView==='guide'?studyMenu:currentView==='shop'?collectionMenu:currentView==='map'?challengeMenu:currentView==='prices'?priceHelp:helpMenu;
+  b.onclick=currentView==='guide'?()=>dictionary(0,0,closePanel):currentView==='shop'?collectionMenu:currentView==='prices'?priceHelp:helpMenu;
 }
 function initPortal(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('journey'))panelBack()});
@@ -78,10 +80,6 @@ function initPortal(){
     const layer=el('journey');if(!layer)return;
     layer.style.height=visualViewport.height+'px';layer.style.top=visualViewport.offsetTop+'px';fitSheet()
   });
-  if(!state.onboarded&&!state.lastPlayDate&&!safeGet('sanbazar_profile_v1_guest')){
-    // Keep first access non-blocking, including during the original app tour.
-    el('portal').textContent=say('Старт','Бастау','Start');el('portal').onclick=welcome;
-  }
 }
 let directHint=false;
 function helpMenu(){

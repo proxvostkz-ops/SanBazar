@@ -10,8 +10,9 @@ const {chromium}=require('playwright');
  await ev("localStorage.setItem(STORAGE_KEY_LOCAL,JSON.stringify({coins:812,stats:{basic:{ok:2,err:1}},trophies:['piala','asyk'],soundOn:false,vibrationOn:false}))");
  await ev('loadLocalState();saveState()');
  await p.reload();
+ await p.click('[data-language=ru]');await p.click('#btn-tour-close');await p.click('[data-route=trainers]');
  assert.equal(await ev("state.coins===812&&state.stats.basic.ok===2&&state.trophies.length===2"),true);
- const play=id=>ev(`navigate('map');document.querySelector('[data-open-game=${id}]').click()`);
+ const play=id=>ev(`navigate('map');document.querySelector('[data-section=trainers]').click();document.querySelector('[data-open-game=${id}]').click()`);
  await play('receipt');
  await ev(`initReceiptRound(335525);renderReceiptGame();
  const first=receiptState.options.find(x=>x.text==='үш');
@@ -58,7 +59,7 @@ const {chromium}=require('playwright');
  const r=box.getBoundingClientRect();
  if(r.bottom>innerHeight+2||r.top<0||box.scrollWidth>box.clientWidth+3)failures.push([label,src,dst,Math.round(r.bottom),box.scrollWidth-box.clientWidth]);
  };
- for(const fn of [studyMenu,lessonList,dictionary,reviewMenu,challengeMenu,bonusMenu,storyList,collectionMenu,displayCase,badges,chooseStats,welcome]){
+ for(const fn of [lessonList,dictionary,reviewMenu,bonusMenu,storyList,collectionMenu,displayCase,badges,chooseStats]){
  fn();check(fn.name)
  }
  for(let i=0;i<12;i++){lesson(i);check('lesson'+i);lesson(i,1);check('words'+i);lesson(i,4);check('build'+i)}
@@ -71,7 +72,7 @@ const {chromium}=require('playwright');
  if(result.length)bad.push([width,height,result.length,result.slice(0,3)]);
  if(width===390||width===1280){
  await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';navigate('map')");
- for(const [name,fn] of Object.entries({map:'',academy:'studyMenu()',dictionary:'dictionary()',quest:'challengeMenu()',lesson:'lesson(7)',display:'displayCase()',profile:'collectionMenu()',writing:'bonus(1)'})){
+ for(const [name,fn] of Object.entries({map:'',academy:'navigate("school")',dictionary:'dictionary()',quest:'navigate("stories")',lesson:'lesson(7)',display:'displayCase()',profile:'collectionMenu()',writing:'bonus(1)'})){
  if(fn)await ev(fn);
  await p.waitForTimeout(180);await p.screenshot({path:__dirname+'/v2-'+name+width+'.png'});
  }

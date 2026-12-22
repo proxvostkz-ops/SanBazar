@@ -6,6 +6,7 @@ const assert=require('node:assert/strict');
  const p=await b.newPage();
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto(require('url').pathToFileURL(__dirname+'/../app/src/main/assets/www/index.html').href);
+ await p.click('[data-language=ru]');await p.click('#btn-tour-close');await p.click('[data-route=trainers]');await p.evaluate(()=>navigate('map'));
  const res=await p.evaluate(()=>{
  state.soundOn=state.vibrationOn=false;
  const find=label=>{

@@ -502,6 +502,8 @@
 <link rel="stylesheet" href="screen.css">
 <link rel="stylesheet" href="tablet.css" media="(min-width:600px) and (min-height:581px), (min-width:800px) and (min-height:500px)">
 <script src="screen.js"></script><script src="trophy-icons.js"></script><script src="nav-art.js"></script>
+<link rel="stylesheet" href="atlas.css">
+
 <link rel="stylesheet" href="journey.css">
 <script defer src="progress.js"></script>
 <script defer src="journey.js"></script>
@@ -509,6 +511,7 @@
 <script defer src="challenges.js"></script>
 <script defer src="collection.js"></script>
 <script defer src="voice.js"></script>
+<script defer src="atlas.js"></script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -647,8 +650,8 @@
     </div>
 
     <!-- ONBOARDING TOUR MODAL -->
-    <div id="modal-tour" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-      <div class="wood-panel w-full max-w-[400px] p-4 pop-in">
+  <div id="modal-tour" class="hidden fixed inset-0 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="tour-heading">
+    <div class="tour-card">
         <div id="tour-body"></div>
       </div>
     </div>
@@ -966,7 +969,7 @@
       ru: {
         nav_map: 'Карта',
         nav_phone: 'ДалаПей',
-        nav_guide: 'Учёба',
+        nav_guide: 'Шпаргалка',
         nav_shop: 'Лавка',
         pair_title: 'Пара языков обучения',
         pair_desc: 'Первый язык — интерфейс и задание, второй — язык ответа. Переключай в любой момент.',
@@ -1074,7 +1077,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 2.0.0 · Алматы, Казахстан',
+        set_version: 'Версия 2.0.1 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1084,22 +1087,13 @@
         set_speech_mode_sub: 'Сначала по словам (медленно) или сразу как в жизни',
         tour_skip: 'Закрыть',
         tour_next: 'Далее →',
-        tour_start: 'Начать играть!',
-        tour_s1_t: '4 логические мини-игры',
-        tour_s1_d: 'Собирай числа и годы (1979, 2026) в «Степной лавке», диктуй номера в «ДалаПей», считай сотни тысяч теңге в «Большом чеке» и открывай «Горный сейф» барса.',
-        tour_s2_t: 'Любая пара RU ⇄ KZ ⇄ EN',
-        tour_s2_d: 'Переключай языки обучения сверху в один клик. А в «Шпаргалке» введи любое число, год или номер телефона — получишь разбор и озвучку на 3 языках.',
-        tour_s3_t: 'Умные подсказки и трофеи',
-        tour_s3_d: 'Задумался на 15 секунд — кнопка 💡 подсветится. Зарабатывай монеты, открывай трофеи на полку и восстанавливай лампочки сериями без ошибок.',
-        tour_s4_t: 'Всё локально и без регистрации',
-        tour_s4_d: 'Прогресс, монеты и статистика сохраняются прямо на твоём устройстве без аккаунтов. В «⚙️ Настройках» управляй звуком, вибрацией и темпом речи.',
         privacy_title: 'Политика конфиденциальности',
         privacy_body: 'Регистрация не нужна. Прогресс хранится на устройстве. Введённый номер используется в текущем сеансе. При запуске Google AdMob может показать одно объявление. Google может обрабатывать IP-адрес, идентификаторы устройства, взаимодействия и диагностические данные для показа рекламы, измерений и предотвращения мошенничества. Условия Google доступны на policies.google.com/privacy. Связь — proxvost@bk.ru.'
       },
       kk: {
         nav_map: 'Карта',
         nav_phone: 'ДалаПей',
-        nav_guide: 'Оқу',
+        nav_guide: 'Анықтама',
         nav_shop: 'Дүкенім',
         pair_title: 'Оқу тілдерінің жұбы',
         pair_desc: 'Бірінші тіл — интерфейс пен тапсырма, екіншісі — жауап тілі. Кез келген сәтте ауыстыр.',
@@ -1207,7 +1201,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '2.0.0 нұсқасы · Алматы, Қазақстан',
+        set_version: '2.0.1 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1217,22 +1211,13 @@
         set_speech_mode_sub: 'Алдымен сөзбе-сөз (баяу) не бірден өмірдегідей',
         tour_skip: 'Жабу',
         tour_next: 'Келесі →',
-        tour_start: 'Ойынды бастау!',
-        tour_s1_t: '4 логикалық мини-ойын',
-        tour_s1_d: '«Дала дүкенінде» сандар мен жылдарды (1979, 2026) құрастыр, «ДалаПейде» нөмір тер, «Үлкен чекте» теңге сана және ілбістің «Тау сейфін» аш.',
-        tour_s2_t: 'Кез келген жұп: RU ⇄ KZ ⇄ EN',
-        tour_s2_d: 'Жоғарыдан оқу тілдерін бір басумен ауыстыр. «Анықтама» бөлімінде кез келген санды, жылды не нөмірді 3 тілде тыңда.',
-        tour_s3_t: 'Ақылды көмек және олжалар',
-        tour_s3_d: '15 секунд ойлансаң, 💡 түймесі жанады. Тиын жинап, сөреге ұлттық олжалар сатып ал.',
-        tour_s4_t: 'Тіркелусіз, бәрі құрылғыда',
-        tour_s4_d: 'Прогресс, тиындар мен статистика аккаунтсыз тікелей құрылғыңда сақталады. «⚙️ Баптаулар» бөлімінен дыбыс пен дірілді бапта.',
         privacy_title: 'Құпиялылық саясаты',
         privacy_body: 'Тіркелу қажет емес. Нәтижелер құрылғыда сақталады. Енгізілген нөмір осы сеанста ғана қолданылады. Іске қосылғанда Google AdMob бір жарнама көрсетуі мүмкін. Google жарнама көрсету, өлшеу және алаяқтықтың алдын алу үшін IP мекенжайын, құрылғы идентификаторларын, әрекеттер мен диагностика деректерін өңдеуі мүмкін. policies.google.com/privacy · proxvost@bk.ru'
       },
       en: {
         nav_map: 'Map',
         nav_phone: 'DalaPay',
-        nav_guide: 'Study',
+        nav_guide: 'Guide',
         nav_shop: 'Shop',
         pair_title: 'Learning Language Pair',
         pair_desc: 'First language sets the UI & prompt, second is your answer. Switch anytime.',
@@ -1340,7 +1325,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 2.0.0 · Almaty, Kazakhstan',
+        set_version: 'Version 2.0.1 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -1350,15 +1335,6 @@
         set_speech_mode_sub: 'Word-by-word first or fluent natural speed',
         tour_skip: 'Close',
         tour_next: 'Next →',
-        tour_start: 'Start Playing!',
-        tour_s1_t: '4 Logic Mini-Games',
-        tour_s1_d: 'Build numbers & years (1979, 2026) in Steppe Stall, dial phone blocks in DalaPay, master large Tenge sums, and crack the Mountain Safe.',
-        tour_s2_t: 'Any RU ⇄ KZ ⇄ EN Pair',
-        tour_s2_d: 'Switch learning languages anytime from the top bar, or use the Live Guide to break down and listen to any number, year, or phone.',
-        tour_s3_t: 'Smart Hints & Trophy Shelf',
-        tour_s3_d: 'After 15s of thinking, 💡 glows to offer a gentle step hint. Earn coins to unlock Kazakh trophies on your stall shelf.',
-        tour_s4_t: 'Offline & No Account Needed',
-        tour_s4_d: 'Your coins, trophies, and accuracy stats stay strictly on your device with zero accounts. Customize sound, haptics, and speech pace in ⚙️ Settings.',
         privacy_title: 'Privacy Policy',
         privacy_body: 'No account is required. Progress stays on this device. A number you enter is used only during this session. Google AdMob may show one ad at launch. Google may process IP address, device identifiers, interactions and diagnostic data for ads, measurement and fraud prevention. See policies.google.com/privacy. Contact proxvost@bk.ru.'
       }
@@ -2083,7 +2059,7 @@
       // Active bottom nav highlight
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.getAttribute('data-nav') === currentView ||
-          (['prices','shop_game', 'dalapay', 'receipt', 'safe'].includes(currentView) && btn.getAttribute('data-nav') === 'map');
+          ([...sectionIds,'prices','shop_game', 'dalapay', 'receipt', 'safe'].includes(currentView) && btn.getAttribute('data-nav') === 'map');
         btn.setAttribute('aria-current',active?'page':'false');
         btn.classList.toggle('text-white', active);
         btn.classList.toggle('text-white/75', !active);
@@ -2106,59 +2082,6 @@
     /* =========================================================================
        7. VIEW 1: MAP HUB
        ========================================================================= */
-    function renderStars(count) {
-      let s = '';
-      for (let i = 0; i < 3; i++) {
-        s += i < count ? '⭐' : '<span class="opacity-30">⭐</span>';
-      }
-      return s;
-    }
-
-    function renderMapView() {
-      const container = document.getElementById('main-content');
-      container.innerHTML = `
-        <div class="hub pop-in">
-          ${marketBanner()}
-          <div class="locations">
-
-            ${makeLocationCard('shop_game', ASSETS.marmot, t('loc_shop_title'), mc(16), state.stars.shop, 'from-[#FFF4DC] to-[#FBE2B4]')}
-            ${makeLocationCard('dalapay', ASSETS.saiga, t('loc_phone_title'), mc(17), state.stars.dalapay, 'from-[#FFEBE2] to-[#FAD0BD]')}
-            ${makeLocationCard('receipt', ASSETS.fox, t('loc_receipt_title'), mc(18), state.stars.receipt, 'from-[#E9F8ED] to-[#CBEFD6]')}
-            ${makeLocationCard('safe', ASSETS.leopard, t('loc_safe_title'), mc(19), state.stars.safe, 'from-[#E5F2FF] to-[#C8E2FC]')}
-          </div>
-        </div>
-      `;
-      container.querySelector('#prices-start').onclick=()=>shiftInfo().done===5?startPrices():startShift();
-      if(marketBook().missed.length && !marketBook().run){
-        const review=document.createElement('button');review.className='review';
-        review.textContent=mc(13)+' · '+marketBook().missed.length+' →';
-        review.onclick=()=>startPrices(true);
-        container.querySelector('.market-hero').after(review);
-      }
-      container.querySelectorAll('[data-open-game]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = btn.getAttribute('data-open-game');
-          resumeGame(target);
-
-
-
-          navigate(target);
-        });
-      });
-    }
-
-    function makeLocationCard(gameId, imgSrc, title, sub, stars, gradClass) {
-      return `
-        <button data-open-game="${gameId}" type="button"
-          class="location">
-          <img src="${imgSrc}" alt=""/>
-          <div><h2>${title}</h2><p>${savedGame(gameId)&&!doneGame(gameId,savedGame(gameId))?'▶ '+mc(3):sub}</p>
-          <span class="stars" aria-label="${stars}/3">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></span></div>
-          <span class="arrow">›</span>
-
-        </button>
-      `;
-    }
 
     /* =========================================================================
        8. GAME 1: STEPPE STALL (1–99, 100–999, YEARS like 1979 / 2026)
@@ -3794,7 +3717,7 @@
           stopAllSpeech(); if(currentView==='prices')currentView='map';
           guideState.output=d;state.srcLang = s;
           state.dstLang = d;
-          state.uiLang = s; // Первый язык в паре автоматически становится языком интерфейса!
+          // Interface language is selected separately in the tour.
           saveState();
           document.getElementById('modal-pair').classList.add('hidden');
           // Refresh current active game with new pair
@@ -3983,81 +3906,13 @@
     }
 
 
-    let tourSlideIdx=0;
-
-    function openTourModal() {
-      tourSlideIdx = 0;
-
-      renderTourSlide();
-      document.getElementById('modal-tour').classList.remove('hidden');
-    }
-
-    function renderTourSlide() {
-      const slides = [
-        {img:ASSETS.gameLogo,title:mc(0),desc:{ru:'Выберите сумму по словам или на слух. После пяти цен можно повторить ошибки. Прерванное занятие сохраняется для вашей пары языков.',kk:'Соманы оқып немесе тыңдап таңдаңыз. Бес бағадан кейін қателерді қайталауға болады. Әр тіл жұбы үшін жаттығу сақталады.',en:'Read or listen and pick the price. Review mistakes after five amounts. Each language pair saves its own session.'}[state.uiLang]},
-        { img: ASSETS.marmot, title: t('tour_s1_t'), desc: t('tour_s1_d') },
-        { img: ASSETS.saiga, title: t('tour_s2_t'), desc: t('tour_s2_d') },
-        { img: ASSETS.fox, title: t('tour_s3_t'), desc: t('tour_s3_d') },
-        { img: ASSETS.leopard, title: t('tour_s4_t'), desc: t('tour_s4_d') }
-      ];
-      const cur = slides[tourSlideIdx];
-      const isLast = tourSlideIdx === slides.length - 1;
-      const body = document.getElementById('tour-body');
-
-      body.innerHTML = `
-        <div class="flex items-center justify-between mb-2">
-          <div class="flex gap-1.5">
-            ${slides.map((_, i) => `<span class="h-2 rounded-full transition-all ${i === tourSlideIdx ? 'w-6 bg-[#8A5328]' : 'w-2 bg-[#DFC6A0]'}"></span>`).join('')}
-          </div>
-          <button id="btn-tour-close" type="button" class="text-xs font-extrabold text-[#8A5328] px-2 py-1 rounded-lg hover:bg-[#F3E2C3]">${t('tour_skip')} ✕</button>
-        </div>
-
-        <div class="text-center py-2 space-y-2.5">
-          <img src="${cur.img}" alt="${cur.title}" class="w-28 h-28 mx-auto rounded-2xl object-cover border-2 border-[#8A5328] shadow-md" />
-          <h3 class="text-base sm:text-lg font-black text-[#3B2314]">${cur.title}</h3>
-          <p class="text-xs sm:text-sm font-bold text-[#6B4628] leading-snug px-1">${cur.desc}</p>
-        </div>
-
-        <div class="mt-3 flex gap-2">
-          ${tourSlideIdx > 0 ? `<button id="btn-tour-prev" type="button" class="btn-wood rounded-2xl px-4 py-2.5 text-xs font-black">←</button>` : ''}
-          <button id="btn-tour-next" type="button" class="flex-1 ${isLast ? 'btn-green' : 'btn-gold'} rounded-2xl py-2.5 text-sm font-black">
-            ${isLast ? t('tour_start') : t('tour_next')}
-          </button>
-        </div>
-      `;
-
-      function closeTour() {
-        playTone('click');
-
-
-        document.getElementById('modal-tour').classList.add('hidden');
-      }
-
-      document.getElementById('btn-tour-close').addEventListener('click', closeTour);
-      const prevBtn = document.getElementById('btn-tour-prev');
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-          playTone('click');
-          tourSlideIdx--;
-          renderTourSlide();
-        });
-      }
-      document.getElementById('btn-tour-next').addEventListener('click', () => {
-        if (isLast) {
-          closeTour();
-        } else {
-          playTone('click');
-          tourSlideIdx++;
-          renderTourSlide();
-        }
-      });
-    }
 
     /* =========================================================================
        15. MASTER RENDER & BOOTSTRAP
        ========================================================================= */
     function renderView() {
       if (currentView === 'map') renderMapView();
+      else if(sectionIds.includes(currentView))renderSection(currentView);
       else if(currentView==='prices')renderPrices();
       else if (currentView === 'shop_game') renderShopGame();
       else if (currentView === 'dalapay') renderDalaPayGame();
@@ -4068,7 +3923,7 @@
     }
 
     function bootstrap() {
-      loadLocalState();
+      if(!loadLocalState())state.newLearner=true;
       profile();initPortal();
 
       document.getElementById('btn-lang-pair').addEventListener('click', openPairModal);
@@ -4086,8 +3941,8 @@
         document.getElementById('modal-stats-help').classList.add('hidden');
       });
 
-      // Sync UI language with the first language in the selected pair
-      state.uiLang = state.srcLang || 'ru';
+
+      if(!['ru','kk','en'].includes(state.uiLang))state.uiLang=state.srcLang;
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -4109,6 +3964,7 @@
 
       updateHUD();
       renderView();
+      if(!state.tourComplete)openTourModal(true);
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           stopAllSpeech();
@@ -4128,11 +3984,11 @@
       const m3 = document.getElementById('modal-settings');
       const m4 = document.getElementById('modal-stats-help');
       if (m4 && !m4.classList.contains('hidden')) { m4.classList.add('hidden'); return true; }
-      if (mt && !mt.classList.contains('hidden')) { mt.classList.add('hidden'); return true; }
+      if (mt && !mt.classList.contains('hidden')) { tourBack();return true; }
       if (m2 && !m2.classList.contains('hidden')) { m2.classList.add('hidden'); return true; }
       if (m1 && !m1.classList.contains('hidden')) { m1.classList.add('hidden'); return true; }
       if (m3 && !m3.classList.contains('hidden')) { m3.classList.add('hidden'); return true; }
-      if (typeof currentView !== 'undefined' && currentView !== 'map') { navigate('map'); return true; }
+      if (typeof currentView !== 'undefined' && currentView !== 'map') { navigate(games.includes(currentView)||currentView==='prices'?'trainers':'map'); return true; }
       return false;
     };
 

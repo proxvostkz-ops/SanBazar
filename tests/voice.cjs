@@ -4,6 +4,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  try{
  const page=await b.newPage();
  await page.goto(require('url').pathToFileURL(__dirname+'/../app/src/main/assets/www/index.html').href);
+ await page.click('[data-language=ru]');await page.click('#btn-tour-close');await page.click('[data-route=trainers]');
  await page.click('#btn-lang-pair');
  const result=await page.evaluate(async()=>{
    ensureAudio();

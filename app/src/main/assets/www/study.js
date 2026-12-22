@@ -3,25 +3,9 @@ const range=(n,start=0,step=1)=>Array.from({length:n},(_,i)=>start+i*step);
 const lessonsTitle=()=>say('Уроки','Сабақтар','Lessons');
 const dictTitle=()=>say('Словарь','Сөздік','Dictionary');
 const reviewTitle=()=>say('Повторение','Қайталау','Review');
-function welcome(){
-  state.onboarded=true;saveState();refreshPortal();
-  sheet('SanBazar',banner(say('С чего начнём?','Неден бастаймыз?','Where to start?'),target(),ASSETS.marmot),[
-    act(say('С нуля','Басынан','From zero'),()=>lesson(0),'green'),
-    act(say('Знаю основы','Негізін білемін','I know the basics'),()=>lessonList()),
-    act(say('Проверить себя','Өзімді тексеру','Test my skills'),()=>lesson(11,2)),
-    act(mc(5),closePanel)
-  ])
-}
 function studyMenu(){
-  const d=profile();
-  sheet(say('Академия','Академия','Academy'),banner(target()+' · '+d.passed.length+' / 12',say('Учитесь в своём темпе','Өз қарқыныңызбен оқыңыз','Learn at your pace'),ASSETS.marmot),[
-    act('🎓 '+lessonsTitle(),()=>lessonList(),'green'),act('📚 '+dictTitle(),()=>dictionary(),'gold'),
-    act('★ '+say('Карточки','Карталар','Cards'),()=>cards(d.stars.length?d.stars:range(11))),
-    act('↻ '+reviewTitle()+' · '+trouble(true).length,reviewMenu),
-    act(say('Переводчик','Аудармашы','Translator'),()=>openGuideTab('calc')),
-    act(say('Аудиоурок','Аудиосабақ','Audio lesson'),()=>openGuideTab(state.dstLang)),
-    act(say('Выбрать уровень','Деңгей таңдау','Choose level'),welcome)
-  ])
+  closePanel();
+  if(currentView!=='school')navigate('school');
 }
 function openGuideTab(tab){closePanel();guideState.tab=tab;navigate('guide')}
 function lessons(){
@@ -76,7 +60,7 @@ function lesson(i,step=0){
   if(earned){d.passed.push(i);state.coins+=20;gainXP(25)}
   d.lesson[i]=0;saveState();updateHUD();
   sheet(title,banner('★ '+say('Урок пройден','Сабақ аяқталды','Lesson complete')+(earned?' · +20 🪙':''),l.example,ASSETS.marmot),group(
-    i<11&&act(nextText(),()=>lesson(i+1),'gold'),act(lessonsTitle(),exit),act(mc(5),()=>{closePanel();navigate('map')})
+    i<11&&act(nextText(),()=>lesson(i+1),'gold'),act(lessonsTitle(),exit),act(mc(5),()=>navigate('trainers'))
   ),exit);
 }
 function buildWords(title,phrase,next,exit,picked=[],tiles){
@@ -146,15 +130,17 @@ function cards(nums,i=0,exit=studyMenu,g=0,reveal=false){
   el('journey').ontouchstart=e=>x=e.touches[0].clientX;
   el('journey').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>75)cards(nums,Math.max(0,i+(dx<0?1:-1)),exit,g)};
 }
-function reviewMenu(){
-  const due=trouble(true),weak=trouble();
-  const drill=(list,i=0)=>{
+function reviewDrill(list,i=0){
+  if(!list.length)return sheet(reviewTitle(),banner(say('На сегодня всё','Бүгінге жеткілікті','All caught up'),say('Для практики откройте словарь.','Жаттығу үшін сөздікті ашыңыз.','Open the dictionary to practise.')),[act(dictTitle(),()=>dictionary(0,0,closePanel))]);
+
     if(i>=list.length)return reviewMenu();
     const w=list[i],n=w.n;
-    quiz(reviewTitle()+' · '+(i+1)+' / '+list.length,n,[n+1,n+10,n+2,n+5].map(v=>v>999999?v-100:v),'read',()=>drill(list,i+1),reviewMenu,w.mode==='year'?10:-1);
-  };
-  pagesOf(reviewTitle()+' · '+target(),weak,w=>act(fmt(w.n,state.dstLang,w.mode)+' ×'+w.fail,()=>drill([w])),studyMenu,0,4,
+    quiz(reviewTitle()+' · '+(i+1)+' / '+list.length,n,[n+1,n+10,n+2,n+5].map(v=>v>999999?v-100:v),'read',()=>reviewDrill(list,i+1),reviewMenu,w.mode==='year'?10:-1);
+}
+function reviewMenu(){
+  const due=trouble(true),weak=trouble();
+  pagesOf(reviewTitle()+' · '+target(),weak,w=>act(fmt(w.n,state.dstLang,w.mode)+' ×'+w.fail,()=>reviewDrill([w])),closePanel,0,4,
     banner(say('На сегодня','Бүгін','Due today')+' · '+due.length,'1 → 3 → 7 → 14 → 30 '+say('дней','күн','days')),[
-      act(due.length?mc(2):dictTitle(),()=>due.length?drill(due.slice(0,10)):dictionary(),'green')
+      act(due.length?mc(2):dictTitle(),()=>due.length?reviewDrill(due.slice(0,10)):dictionary(0,0,reviewMenu),'green')
     ]);
 }

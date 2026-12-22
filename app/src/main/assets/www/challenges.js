@@ -25,7 +25,7 @@ function shiftSlot(now=new Date()){
 function shiftClock(){
   const now=new Date(),end=new Date(now);end.setHours(now.getHours()<12?12:24,0,0,0);
   const minutes=Math.ceil((end-now)/60000);
-  return (now.getHours()<12?say('☀ Утро','☀ Таң','☀ Morning'):say('☾ Вечер','☾ Кеш','☾ Evening'))+' · '+Math.floor(minutes/60)+':'+String(minutes%60).padStart(2,'0')
+  return String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0')
 }
 function shiftTitle(kind){
   return [mc(0),say('Собери число','Сан құрастыр','Build a number'),t('cat_phones'),t('cat_years'),say('На слух','Тыңдау','Listen'),say('Как пишется?','Қалай жазылады?','Spelling'),say('Продолжи ряд','Жалғастыр','Sequence'),say('Большая сумма','Ірі сома','Big amounts'),reviewTitle(),say('Микс','Аралас','Mixed quiz')][kind]
@@ -41,17 +41,7 @@ setInterval(()=>{
   if(clockSlot!==undefined&&clockSlot!==shiftSlot())renderMapView();
   clockSlot=shiftSlot();el('shift-clock').textContent=shiftClock()
 },15000);
-function challengeMenu(){
-  const {title,done}=shiftInfo();
-  sheet(say('Приключения','Саяхат','Adventures'),banner(title+' · '+done+'/5',shiftClock(),ASSETS.saiga),[
-    act(done===5?'✓ '+title:profile().shift?mc(3):mc(2),()=>done===5?showShiftResult():startShift(),'green'),
-    act(mc(0)+(marketBook().run?' ▶':''),startPractice),
-    act(say('Сюжеты','Оқиғалар','Stories'),storyList),
-    act('🎁 '+say('Сундуки','Сандықтар','Chests')+' · '+(state.chests||0),bonusMenu,'gold'),
-    act(lessonsTitle(),studyMenu),act(reviewTitle(),reviewMenu)
-  ])
-  function showShiftResult(){sheet(title,banner('✓ 5 / 5',shiftClock()),[act(mc(0),startPractice),act(reviewTitle(),reviewMenu)],challengeMenu)}
-}
+function challengeMenu(){closePanel()}
 function startPractice(){closePanel();startPrices()}
 function startShift(){
   const d=profile(),{slot,kind}=shiftInfo();

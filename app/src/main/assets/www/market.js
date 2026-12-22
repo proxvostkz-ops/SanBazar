@@ -34,17 +34,6 @@ function startPrices(review=false) {
  const active=book.run?.items[book.run.index];
  if(active && !active.pick && state.listenPrices && !active.revealed)speakText(NumeralFormatter.format(active.n,state.dstLang),state.dstLang);
 }
-function marketBanner(){
- const info=shiftInfo(),done=info.done;
- const run=profile().shift;
- const action=run?3:2;
- return `<section class="market-hero" style="background-image:linear-gradient(90deg,#103e40 0%,rgba(16,62,64,.93) 31%,rgba(16,62,64,.08) 88%),url('${ASSETS.map}')">
- <small id="shift-clock">${shiftClock()}</small>
- <h1>${info.title}</h1>
- <div class="meter">${[0,1,2,3,4].map(i=>'<i class="'+(i<done?'filled':'')+'"></i>').join('')} ${done} / 5</div>
- <button id="prices-start">${done===5?'✓ '+mc(0):mc(action)} &nbsp; →</button></section>
- <div class="market-title"><h2>${mc(5)}</h2><span>★ ${Object.values(state.stars).reduce((x,y)=>x+y,0)} / 12</span></div>`;
-}
 function renderPrices(){
  const root=document.getElementById('main-content'),b=marketBook(),r=b.run || marketResult;
  if(!r)return navigate('map');

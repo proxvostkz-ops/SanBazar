@@ -2,6 +2,7 @@ const {chromium}=require('playwright'),assert=require('assert');
 (async()=>{const b=await chromium.launch({channel:'chrome',args:['--disable-gpu']});try{
 const p=await b.newPage({viewport:{width:390,height:844}}),errors=[];
 p.setDefaultTimeout(2800);p.on('pageerror',e=>errors.push(e.message));await p.goto(require('url').pathToFileURL(__dirname+'/../app/src/main/assets/www/index.html').href);
+await p.evaluate(()=>{el('tour-body').querySelector('[data-language=ru]').click();el('btn-tour-close').click();document.querySelector('[data-route=trainers]').click();navigate('map')});
 let shot=async name=>{await p.waitForTimeout(320);await p.screenshot({path:__dirname+'/'+name+'.png'})},click=s=>p.locator(s).first().click(),ev=s=>p.evaluate(s);
 p.setDefaultTimeout(12000);
 console.log(await p.evaluate(()=>{
@@ -119,7 +120,7 @@ for(const [width,height] of [...phones,...tablets,...windows]){
     run.index=run.items.length;renderPrices();test('summary');
     run.items=run.items.slice(0,1);run.index=1;renderPrices();test('single-summary');
   }
-  for(const id of ['shop_game','dalapay','receipt','safe']){navigate('map');$('[data-open-game='+id+']').click();test(id)}
+  for(const id of ['shop_game','dalapay','receipt','safe']){navigate('map');$('[data-section=trainers]').click();test('trainers');$('[data-open-game='+id+']').click();test(id)}
   safeState.history=Array(9).fill({guess:77,dir:'higher'});safeState.tensHintShown=true;renderSafeGame();test('history');
   $('.history-turn:last-child').click();test('history-older');
   if(historyPage!==1)bad.add('history-navigation');
@@ -159,7 +160,7 @@ for(const [width,height] of [...phones,...tablets,...windows]){
       modal.querySelector('.page-bar button:last-child').click();test('about',modal);
       if(!$('#btn-copy-card')||!$('.coffee-bank').textContent.includes('Freedom Bank'))bad.add('coffee-action');
     }
-    modal.classList.add('hidden');
+    if(id==='tour'){modal.querySelector('[data-language='+pair.src+']').click();finishTour()}else modal.classList.add('hidden');
   }
  }
  for(const [role,heights] of Object.entries(sizes)){
@@ -175,7 +176,7 @@ for(const [width,height] of [...phones,...tablets,...windows]){
    assert.equal(await ev('window.__copied'),true);await shot('about390');await ev('window.NativeBridge=window.__nativeBridge');
    await ev("document.querySelector('#modal-settings').classList.add('hidden');openSettingsModal()");await shot('settings390');await ev("document.querySelector('#modal-settings').classList.add('hidden')");
    for(const [id,name] of [['shop_game','trainer-shop390'],['dalapay','trainer-dalapay390'],['receipt','trainer-receipt390'],['safe','trainer-safe390']]){
-     await ev(`navigate('map');document.querySelector('[data-open-game=${id}]').click()`);await shot(name);
+     await ev(`navigate('map');document.querySelector('[data-section=trainers]').click();document.querySelector('[data-open-game=${id}]').click()`);await shot(name);
    }
  }
  if(width===320||width===640){await ev("state.uiLang=state.srcLang='ru';state.dstLang='kk';initReceiptRound(335525);navigate('receipt')");await shot('rc'+width);await ev("guideState.tab='kk';navigate('guide')");await shot('lesson'+width);await ev("navigate('map')");await shot('map'+width)}
