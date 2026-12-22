@@ -1088,7 +1088,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 2.0.8 · Алматы, Казахстан',
+        set_version: 'Версия 2.0.9 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1212,7 +1212,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '2.0.8 нұсқасы · Алматы, Қазақстан',
+        set_version: '2.0.9 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1336,7 +1336,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 2.0.8 · Almaty, Kazakhstan',
+        set_version: 'Version 2.0.9 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -3626,6 +3626,7 @@
        13. VIEW 4: MY SHOP (TROPHY SHELF + MASTERY + PROFILE SHORTCUT)
        ========================================================================= */
     function renderMyShopView() {
+      const visibleStats=statFilter?statsFor(statFilter):state.stats;
       const container = document.getElementById('main-content');
       const cats = [
         {key:'prices',label:mc(21)}, {key:'safe',label:mc(20)},
@@ -3653,7 +3654,7 @@
             </div>
             <div class="mastery grid grid-cols-2 gap-2.5">
               ${cats.map(c => {
-              const st=(statFilter?statsFor(statFilter):state.stats)[c.key]||{ok:0,err:0};
+              const st=visibleStats[c.key]||{ok:0,err:0};
                 const total = st.ok + st.err;
                 const okPct = total > 0 ? Math.round((st.ok / total) * 100) : 0;
                 const scene={prices:'prices',safe:'safe',basic:'scales',years:'due',phones:'phone',tenge:'receipt'}[c.key];
@@ -3727,6 +3728,7 @@
           stopAllSpeech(); if(currentView==='prices')currentView='map';
           guideState.output=d;state.srcLang = s;
           state.dstLang = d;
+          statFilter=d;
           // Interface language is selected separately in the tour.
           saveState();
           document.getElementById('modal-pair').classList.add('hidden');
@@ -3938,7 +3940,7 @@
 
     function bootstrap() {
       if(!loadLocalState())state.newLearner=true;
-      profile();initPortal();
+      profile();statFilter=state.dstLang;initPortal();
 
       document.getElementById('btn-lang-pair').addEventListener('click', openPairModal);
       el('top-settings').onclick=openSettingsModal;

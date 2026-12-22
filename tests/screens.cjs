@@ -201,12 +201,12 @@ for(const [width,height] of [[320,520],[390,780],[640,320],[960,528],[1280,800]]
    const header=$('header').getBoundingClientRect();
    const safe=toast.bottom<=$('main').getBoundingClientRect().top+1 &&
       (toast.top>=header.bottom-1||toast.left>=header.right-1);
-   const previous=state.stats;
+   const previous=state.stats,previousFilter=statFilter;
    state.stats={prices:{ok:4,err:1}};
-   navigate('shop');$('.profile-pages .page-bar button:last-child').click();layoutScreen();
+   openStats('');layoutScreen();
    const empty=document.querySelectorAll('.no-attempts').length;
    const score=$('.accuracy').textContent;
-   state.stats=previous;
+   state.stats=previous;statFilter=previousFilter;
    return {safe,empty,score,hidden:$('#toast').classList.contains('hidden')};
  });
  assert.deepStrictEqual(report,{safe:true,empty:5,score:'80%',hidden:true},width+'x'+height+JSON.stringify(report));

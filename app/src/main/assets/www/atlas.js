@@ -79,7 +79,7 @@ function sectionEntries(view){
       {title:say('Моя витрина','Менің сөрем','My display'),subtitle:state.trophies.length+'/'+allItems().length,img:'art/display.jpg',open:displayCase}
     ];
     case 'results':return [
-      {title:t('shop_mastery'),subtitle:'KZ · RU · EN',img:'art/hen.svg',open:()=>openStats('')},
+      {title:t('shop_mastery'),subtitle:'KZ · RU · EN',img:'art/hen.svg',open:()=>openStats(statFilter)},
       {title:say('Достижения','Жетістіктер','Achievements'),subtitle:(state.xp||0)+' XP',img:'art/badges.jpg',open:badges},
       {title:say('Выбрать язык статистики','Статистика тілін таңдаңыз','Results by language'),subtitle:filterLabel(),img:'art/languages.jpg',open:chooseStats}
     ];
@@ -168,7 +168,7 @@ function renderTourSlide(){
     body.querySelectorAll('[data-language]').forEach(btn=>btn.onclick=()=>{
       const lang=btn.dataset.language;
       if(firstTour&&state.newLearner){
-        state.srcLang=lang;state.dstLang=lang==='kk'?'ru':'kk';guideState.output=state.dstLang;
+        state.srcLang=lang;state.dstLang=lang==='kk'?'ru':'kk';guideState.output=state.dstLang;statFilter=state.dstLang;
       }
       state.uiLang=lang;state.tourLanguage=lang;updateHUD();renderView();
       tourSlideIdx=1;renderTourSlide()

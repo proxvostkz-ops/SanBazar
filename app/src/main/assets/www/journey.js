@@ -151,8 +151,14 @@ let statFilter='';
 let showStats=false,shopOrigin='map';
 function openStats(lang){
   statFilter=lang;closePanel();
-  if(currentView!=='shop')navigate('shop');
-  document.querySelector('.profile-pages .page-bar button:last-child').click()
+  if(currentView!=='shop'){
+    navigate('shop');
+    document.querySelector('.profile-pages .page-bar button:last-child').click();
+  }else{
+    // Switching pages alone leaves the previously rendered totals in the DOM.
+    showStats=true;
+    renderMyShopView();
+  }
 }
 const filterLabel=()=>statFilter?code(statFilter):say('Все','Бәрі','All');
 function chooseStats(){
