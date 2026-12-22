@@ -138,3 +138,100 @@
  #app .word-game:not(.finished) .game-body .answer-actions{align-self:center}
  #app .word-game:not(.finished) .game-body .tile-bank{align-self:stretch}
 }
+
+/* Exercise headers describe the action. The actual prompt belongs with the input. */
+.exercise-name,.exercise-note,.dictation-task,.receipt-total,.cash-task{line-height:1.2;text-wrap:balance}
+.exercise-name{font-weight:850;font-size:clamp(16px,4.3vw,23px);color:#11544b}
+.exercise-note{font-size:var(--body);font-weight:650;color:#694226;margin-top:4px}
+.dictation-task{font-weight:850;font-size:clamp(17px,4.7vw,24px);text-align:center;color:#963c22;padding:7px 6px 0}
+#app #btn-dp-listen-big,#app #btn-rc-speak{background:#fff2cb;color:#72390d;border:1px solid #ebad5a;border-radius:12px;min-height:var(--control);padding:3px 10px;font-size:var(--body)}
+#app #btn-rc-speak{min-width:var(--control);flex:none}
+.receipt-total{width:100%;font-size:clamp(20px,5.9vw,31px);font-weight:900;color:#10584e;font-variant-numeric:tabular-nums}
+#app #rc-tray .rc-instruction{font-size:var(--small);line-height:1.15}
+#app #rc-tray .slots{margin:2px 0}
+#app #rc-pos-display{flex-direction:column;justify-content:center;align-items:stretch;gap:7px;padding:10px 13px}
+.cash-task{font:800 clamp(16px,4.6vw,24px)/1.25 system-ui;letter-spacing:normal;text-align:center;color:#fff9dc}
+#app .cash-task .pv-word{color:inherit}
+.cash-input{line-height:1.2;text-align:right;border-top:1px solid #ffffff30;padding-top:5px}
+.lock-task{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.lock-task b{white-space:nowrap;color:#ffdf94}
+@media(orientation:portrait) and (max-width:599px){
+ #app :is(.phone-game,.receipt-screen):not(.finished) .question{min-height:0;padding:7px 10px}
+ #app :is(.phone-game,.receipt-screen):not(.finished) .question img{width:clamp(42px,8vh,72px);height:auto;aspect-ratio:1}
+ #app .phone-game:not(.finished) .question>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px}
+ #app .phone-game:not(.finished) .question .mb-1{display:contents}
+ #app .phone-game:not(.finished) .question .mb-1>div{grid-column:2;grid-row:1/3}
+ #app .phone-game:not(.finished) .question .exercise-note{margin:0}
+ #app .receipt-screen .rc-hero{flex:0 0 auto}
+ #app .receipt-screen #rc-pos-display{flex:1 0 auto}
+}
+@media(max-height:640px){
+ .exercise-note{font-size:12px;margin:0}
+ .exercise-name,.dictation-task{font-size:15px}
+ .dictation-task{padding-top:3px}
+ #app #rc-pos-display{padding:5px 8px;gap:3px}
+ .cash-task{font-size:14px}
+ .receipt-total{font-size:18px}
+}
+
+
+#app #top-settings{display:grid;place-items:center;background:#e3f1e9;border:1px solid #afcfba;min-height:36px;min-width:42px;border-radius:14px;padding:2px 8px;box-shadow:0 2px #97c4b1}
+#top-settings svg{width:30px;height:30px}
+#app .trainer #portal,#app .prices #portal{border-radius:12px;font-size:21px;line-height:1;min-width:var(--control);min-height:var(--control);padding:2px 5px}
+#app .catalog-head #portal{background:#fff0ce;color:#70411c;border:1px solid #f7bd56;font-size:var(--small);padding:3px 10px;min-height:32px}
+#app .pv-mi{color:#594ca1}
+#app .cash-task .pv-th{color:#9adeff}
+#app .cash-task .pv-hu{color:#9af3c4}
+#app .cash-task .pv-te{color:#ffda8b}
+#app .cash-task .pv-un{color:#ffb8bc}
+#app .mastery>div{background:linear-gradient(#fffdf8,#fff8ea);box-shadow:0 3px 0 #dfceb1;border:1px solid #d5be95;border-radius:17px;gap:5px;padding:7px;text-align:center;align-items:stretch;justify-content:center}
+#app .mastery>div>.stat-art{display:block;width:100%;object-fit:cover;object-position:center 40%;flex:1 0 34px;min-height:0;height:0;border-radius:11px}
+#app .mastery>div>.flex:nth-child(2){font-weight:850;align-items:center;font-size:clamp(14px,3.8vw,20px);justify-content:space-evenly;line-height:1.15;color:#154840}
+#app .mastery>div.no-attempts p{font-size:var(--small);color:#546458}
+#app .mastery>div>.h-2\.5{height:7px;flex:none}
+#app .mastery .accuracy{color:#106255}
+#app .mastery>div>.flex:last-child{justify-content:space-evenly}
+#app .mastery>div>.flex:last-child>span:last-child{color:#a43623}
+#journey section{border-radius:22px;background:#fffdf7;border-color:#dfc89d;box-shadow:0 4px #c5a67a,0 12px 36px #082c3533}
+#journey .jactions button:not(.gold,.green){background:linear-gradient(#fffefb,#fff6df);border-color:#ddc49a;box-shadow:0 3px #d8bc90;color:#254740}
+#journey .jbanner{background:linear-gradient(120deg,#113e40,#13675c)}
+#app .guide-tabs [data-g-tab=rules]{color:#15473d}
+@media(max-width:370px),(max-height:580px){
+ #app .trainer>div:first-child:has(#portal){gap:3px}
+ #app .trainer>div:first-child:has(#portal)>div{gap:3px}
+ #app .trainer #portal,#app .trainer #btn-game-hint{padding:2px 4px;min-width:31px}
+ #app .trainer #btn-back-map{padding-inline:5px}
+ #app .mastery>div{padding:4px;gap:3px}
+ #app .mastery>div>.stat-art{flex-basis:24px}
+ #app .mastery>div>.flex:nth-child(2){font-size:13px}
+}
+@media(max-height:460px) and (orientation:landscape){
+ #app .catalog-head #portal{min-height:26px}
+ #app .mastery>div>.stat-art{display:none}
+ #app .mastery>div{background:linear-gradient(120deg,#fff6e1,#eaf5e9)}
+}
+
+#app .mastery>div>.flex:last-child{align-items:center;flex-direction:row;justify-content:space-between;font-size:var(--small)}
+#app .mastery>div>.flex:last-child span:first-child{gap:4px}
+#app .mastery>div>.flex:nth-child(2){background:none;height:auto}
+#app .mastery .stat-track{flex:none}
+#app .mastery>div>.flex:nth-child(2)>span+span{color:#765335;font-size:var(--small)}
+@media(min-width:600px) and (min-height:580px){
+ #app .mastery>div{padding:10px;gap:9px}
+}
+@media(max-height:460px) and (orientation:landscape){
+ #app .mastery>div>.stat-art{display:block;max-height:48px;flex-basis:18px}
+}
+
+@media (max-height:460px) and (orientation:landscape){
+ #app .mastery>div{position:relative;padding-left:clamp(40px,7vw,70px)}
+ #app .mastery>div>.stat-art{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:clamp(32px,6vw,60px);height:auto;aspect-ratio:1;max-height:none}
+}
+@media(max-height:600px) and (orientation:portrait){
+ #app .mastery>div>.stat-art{object-position:50% 28%}
+}
+#journey .jlist button,#app .ui-language{border-radius:14px;box-shadow:0 2px #e2cb9f}
+#app .price-top #portal{background:#fff1c2;color:#734721;border:1px solid #ce9147;box-shadow:0 2px #b97727}
+#app .mastery>div>.stat-art{border:1px solid #f0dbb8}
+#app .exercise-name{color:#12594e}
+#app .guide-tabs:has([data-g-tab=rules]){background:#f4e5c8}

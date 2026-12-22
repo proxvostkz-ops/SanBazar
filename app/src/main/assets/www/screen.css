@@ -233,9 +233,9 @@ html,body,#app{height:100%;overflow:hidden;overscroll-behavior:none}
 #app .mastery>div>div{margin:0}
 #app .mastery>div>.flex:first-child{font-size:clamp(14px,4vw,18px);gap:3px;flex-wrap:wrap;line-height:1.18;overflow-wrap:anywhere}
 #app .mastery>div>.flex:first-child>span:last-child{font-size:var(--small);color:var(--muted)}
-#app .mastery>div>.flex:nth-child(2){height:clamp(9px,1.6vh,14px);background:#e7dfce}
-#app .mastery>div>.flex:nth-child(2)>div:first-child{background:#239173}
-#app .mastery>div>.flex:nth-child(2)>div:last-child{background:#d76242}
+#app .mastery>div>.stat-track{height:clamp(9px,1.6vh,14px);background:#e7dfce}
+#app .mastery>div>.stat-track>div:first-child{background:#239173}
+#app .mastery>div>.stat-track>div:last-child{background:#d76242}
 #app .mastery>div>.flex:last-child{flex-direction:column;align-items:start;font-size:var(--body);line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #app .mastery>div>.flex:last-child>span:first-child{color:#126649}
 #app .mastery>div>.flex:last-child>span:last-child{color:#a23420}
@@ -411,7 +411,7 @@ html,body,#app{height:100%;overflow:hidden;overscroll-behavior:none}
  #app header>div>div:last-child>span,#app header>div>div:first-child>span{display:none}
  #app #btn-lang-pair{padding:4px;font-size:12px;height:32px;width:80px}
  #app nav{display:none}
- #app aside{display:flex;width:90px;padding:96px 4px 5px;gap:2px}
+ #app aside{display:flex;width:90px;padding:132px 4px 5px;gap:2px}
  #app aside .nav-btn{padding:2px;min-height:0;flex:1;font-size:11px}
  #app aside .nav-btn svg{height:22px;width:22px}
  #main-content{padding:6px 9px 9px}

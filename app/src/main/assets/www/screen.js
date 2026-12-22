@@ -12,7 +12,7 @@ function emptySlots(game){
 }
 function rcPrompt(){
   const n=receiptState.step===1?receiptState.triad1*1000:receiptState.triad2;
-  const action={ru:'Соберите по порядку',kk:'Ретімен құраңыз',en:'Build in order'}[state.uiLang];
+  const action=say('Сейчас','Қазір','Now');
   return action+' · '+formatTenge(n);
 }
 function trimAnswer(game){
@@ -107,6 +107,7 @@ function fitStall(){
   task.style.top=Math.max(0,(1-used)*34)+'%';
 }
 function layoutScreen(){
+
   const main=document.getElementById('main-content');
   const app=document.getElementById('app');
   const visible=Math.round(window.visualViewport?.height||innerHeight);

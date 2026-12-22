@@ -23,7 +23,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
      }
    }
    await playKKStudioPhrase('үш жүз отыз бес мың бес жүз жиырма бес','fast');
-   const nodes=activeKKNodes.length;stopAllSpeech();
+   const nodes=activeKKNodes.length;
+     if(activeKKNodes.length!==1)throw Error('335525 must use a single recording');
+     stopAllSpeech();
+     await playKKStudioPhrase(fmt(335525,'kk')+' теңге','fast');
+     if(activeKKNodes.length!==1)throw Error('currency recording');
+     stopAllSpeech();
+     const calls=[];
+     window.NativeBridge={speakOfflineKazakh:t=>{calls.push(t);return true}};
+     for(const n of [1000000,1335525,335525000,999999999])speakText(fmt(n,'kk'),'kk','fast');
+     if(calls.length!==4||calls.some(t=>!t.includes('миллион'))||calls[1]!=='Бір миллион үш жүз отыз бес мың бес жүз жиырма бес')throw Error('million phrase');
+
+   stopAllSpeech();
    return [list.length,nodes,[...missing],activeKKNodes.length];
  });
  console.log('Kazakh speech',result);

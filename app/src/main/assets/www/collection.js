@@ -70,8 +70,8 @@ function enamel(svg,id){
 }
 
 function showcase(){
-  return `<div class="catalog-head"><strong>${say('Моя витрина','Менің сөрем','My display')}</strong><span>✓ ${state.trophies.length} / ${allItems().length}</span></div>
-    <div class="catalog">${allItems().map(({id,name,price})=>{
+  return `<div class="catalog-head"><strong>${say('Моя витрина','Менің сөрем','My display')}</strong><button type="button" id="portal">${say('Профиль','Бейін','Profile')}</button><span>✓ ${state.trophies.length} / ${allItems().length}</span></div>
+    <div class="catalog">${allItems().sort((a,b)=>a.price-b.price).map(({id,name,price})=>{
       const owned=state.trophies.includes(id);
       const label=name[state.uiLang]+' · '+(owned?t('owned'):price+' 🪙');
       return `<button class="collectible ${owned?'collected':''}" data-item="${id}" aria-label="${label}" title="${label}">

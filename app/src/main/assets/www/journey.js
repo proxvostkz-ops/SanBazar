@@ -12,7 +12,7 @@ function closePanel(){
   stopAllSpeech();el('journey').remove();el('app').removeAttribute('inert');
   if(currentView==='map')renderMapView();
   else if(sectionIds.includes(currentView))renderSection(currentView);
-  returnFocus?.focus?.({preventScroll:true});refreshPortal();
+  returnFocus?.focus?.({preventScroll:true});
 }
 function sheet(title,body,actions=[],back=closePanel,footer='',layout=''){
   let layer=el('journey');
@@ -56,15 +56,11 @@ function pagesOf(title,items,make,back,page=0,size=6,intro='',extra=[]){
 const listen=(phrase,mode='fast',lang=state.dstLang)=>act('🔊 '+(mode==='slow'?say('По словам','Сөзбен','Slow'):say('Послушать','Тыңдау','Listen')),()=>speakText(phrase,lang,mode));
 const again=()=>say('Ещё раз','Қайталау','Retry');
 const nextText=()=>say('Дальше →','Келесі →','Next →');
-function refreshPortal(){
-  const b=el('portal');if(!b)return;
-  const game=gameState();
-  b.hidden=currentView==='map'||sectionIds.includes(currentView)||!!game&&doneGame(currentView,game);
-  b.textContent=currentView==='guide'?dictTitle():
-    currentView==='shop'?say('Профиль','Бейін','Profile'):
-
-    game?say('Сменить','Ауыстыру','New')+' ↻':say('Помощь','Көмек','Help');
-  b.onclick=currentView==='guide'?()=>dictionary(0,0,closePanel):currentView==='shop'?collectionMenu:currentView==='prices'?priceHelp:changeTask;
+// Context actions stay inside their exercise or collection.
+function localAction(){
+  if(currentView==='shop')return collectionMenu();
+  if(currentView==='prices')return priceHelp();
+  changeTask();
 }
 function changeTask(){
   const renew=()=>{closePanel();resumeGame(currentView,true);renderView()};
@@ -84,7 +80,7 @@ function initPortal(){
       }
     }
   },true);
-  new MutationObserver(()=>{refreshPortal()}).observe(el('main-content'),{childList:true});
+  el('main-content').addEventListener('click',e=>{if(e.target.closest('#portal'))localAction()});
   window.visualViewport?.addEventListener('resize',()=>{
     const layer=el('journey');if(!layer)return;
     layer.style.height=visualViewport.height+'px';layer.style.top=visualViewport.offsetTop+'px';fitSheet()

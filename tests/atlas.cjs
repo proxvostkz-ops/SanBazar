@@ -36,7 +36,7 @@ const url=require('url').pathToFileURL(__dirname+'/../app/src/main/assets/www/in
     await p.click('[data-route=trainers]');
     assert.equal(await ev('currentView'),'trainers');
     await p.reload();
-    assert.ok(await ev('currentView==="map"&&el("modal-tour").classList.contains("hidden")&&el("portal").hidden'));
+    assert.ok(await ev('currentView==="map"&&el("modal-tour").classList.contains("hidden")&&!el("portal")&&!!el("top-settings")'));
     assert.equal(await ev('state.uiLang'),lang);
     const tiles=await p.locator('[data-section]').evaluateAll(list=>list.map(b=>b.dataset.section));
     assert.deepEqual(tiles,['school','trainers','stories','review','treasure','results']);

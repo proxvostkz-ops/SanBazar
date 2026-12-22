@@ -52,6 +52,15 @@ const assert=require('node:assert/strict');
     for(let n=1;n<100;n++){
       const a=nearby(n);check(a.length===3&&new Set(a).size===3&&a.some(x=>x<n)&&a.some(x=>x>n),'choices')
     }
+    navigate('shop');
+    const prices=[...document.querySelectorAll('[data-item]')].map(b=>allItems().find(x=>x.id===b.dataset.item).price);
+    check(prices.length===36&&prices.every((v,j)=>!j||v>=prices[j-1]),'trophy order');
+    check(document.querySelectorAll('header button').length===2&&!document.querySelector('header #portal'),'fixed header');
+    click('[data-nav=dictionary]');check(el('dcat')&&el('journey'),'dictionary shortcut');closePanel();
+    click('#top-settings');check(!el('modal-settings').classList.contains('hidden'),'settings');handleNativeBack();
+    navigate('guide');el('inp-guide').value='1335525';el('inp-guide').dispatchEvent(new Event('input'));
+    check(guideState.value==='1335525'&&document.querySelector('[data-output=kk]').textContent.includes('миллион'),'translator millions');
+    navigate('shop');
     navigate('shop');state.coins=1999;click('[data-item=altyn]');act(1);
     check(state.coins===1999&&!state.trophies.includes('altyn'),'overspend');closePanel();
     state.coins=2000;click('[data-item=altyn]');const buy=el('journey').querySelector('.gold');buy.click();buy.click();closePanel();
