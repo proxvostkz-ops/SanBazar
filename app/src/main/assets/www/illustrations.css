@@ -88,3 +88,29 @@
 #journey .item-preview+ .jbanner{justify-content:center;text-align:center}
 #journey .item-preview+ .jbanner h3{font-size:1.1em}
 #journey .item-preview+ .jbanner p:empty{display:none}
+
+/* Keep the prompt and response inside the existing assembly area. */
+.stall-name{color:#15564f;font-size:clamp(15px,4vw,22px);line-height:1.12}
+.stall-instruction{color:#71491e;font-size:var(--body);line-height:1.22;font-weight:600}
+#app .word-game #shop-tray{position:relative}
+.stall-task{position:absolute;inset:4px 6px auto;display:grid;gap:8px}
+.stall-source,.stall-response{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;min-width:0}
+.stall-source{line-height:1.15;color:#183f3c;flex-direction:column;gap:6px}
+.stall-source b{background:#fffcf1;color:#175d54;box-shadow:0 0 0 1px #d8bc89;padding:3px 8px;border-radius:10px;font-size:clamp(14px,4vw,22px)}
+.stall-source strong{font-size:clamp(17px,5vw,26px);text-wrap:balance}
+.stall-response .slots{margin:0}
+.stall-task[data-fit] .stall-source{display:block;line-height:1.18}
+.stall-task[data-fit] .stall-source b{margin-right:5px;font-size:15px;padding:1px 5px;white-space:nowrap}
+.stall-task[data-fit] .stall-source strong{font-size:16px}
+.stall-task[data-fit]{gap:6px}
+#app .stall-task[data-fit] [data-remove-picked]{min-height:27px;padding:2px 4px;font-size:14px}
+.stall-task[data-fit="dense"]{gap:3px}
+.stall-task[data-fit="dense"] .stall-source :is(strong,b){font-size:14px}
+.stall-task[data-fit="dense"] .stall-response{gap:2px}
+#app .stall-task[data-fit="dense"] [data-remove-picked]{min-height:22px;font-size:13px;padding:1px 3px}
+.stall-task[data-fit="dense"] button span{display:none}
+@media(max-height:600px){.stall-instruction{font-size:12px}.stall-name{font-size:14px}}
+
+@media(max-width:539px) and (max-height:580px){
+ #app .word-game #shop-tray{max-height:60px}
+}

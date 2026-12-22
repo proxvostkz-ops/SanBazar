@@ -87,6 +87,25 @@ function fitPanel(host,child,padding){
   }
   host.scrollTop=0;
 }
+// The assembly area keeps its original flex allocation even on long year prompts.
+function fitStall(){
+  const tray=document.getElementById('shop-tray');
+  if(!tray?.offsetHeight)return;
+  const task=tray.querySelector('.stall-task');
+  const room=tray.clientHeight-8;
+  task.style.zoom='';
+  delete task.dataset.fit;
+  for(const mode of ['inline','dense']){
+    if(task.offsetHeight<=room)break;
+    task.dataset.fit=mode;
+  }
+  const maxHeight=tray.getBoundingClientRect().height*room/tray.offsetHeight;
+  for(let scale=.96;task.getBoundingClientRect().height>maxHeight&&scale>.55;scale-=.04){
+    task.style.zoom=scale.toFixed(2);
+  }
+  const used=task.getBoundingClientRect().height/tray.getBoundingClientRect().height;
+  task.style.top=Math.max(0,(1-used)*34)+'%';
+}
 function layoutScreen(){
   const main=document.getElementById('main-content');
   const app=document.getElementById('app');
@@ -99,6 +118,7 @@ function layoutScreen(){
   updateHistory();
   const style=getComputedStyle(main);
   fitPanel(main,main.firstElementChild,parseFloat(style.paddingTop)+parseFloat(style.paddingBottom));
+  if(currentView==='shop_game')fitStall();
   for(const modal of document.querySelectorAll('[id^=modal-]:not(.hidden)'))fitPanel(modal,modal.firstElementChild,24);
 }
 document.addEventListener('DOMContentLoaded',()=>{

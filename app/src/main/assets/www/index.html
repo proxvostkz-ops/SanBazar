@@ -1078,7 +1078,7 @@
         set_colors_sub: 'Подсветка тысяч, сотен, десятков и единиц',
         set_about_title: 'О разработчике',
         set_dev_role: 'Автор и разработчик',
-        set_version: 'Версия 2.0.3 · Алматы, Казахстан',
+        set_version: 'Версия 2.0.4 · Алматы, Казахстан',
         set_copy_email: 'Почта скопирована!',
         set_replay_tour: 'Повторить тур по приложению',
         speak_slow: 'По словам',
@@ -1202,7 +1202,7 @@
         set_colors_sub: 'Мыңдық, жүздік, ондық және бірлік түстері',
         set_about_title: 'Әзірлеуші туралы',
         set_dev_role: 'Автор және әзірлеуші',
-        set_version: '2.0.3 нұсқасы · Алматы, Қазақстан',
+        set_version: '2.0.4 нұсқасы · Алматы, Қазақстан',
         set_copy_email: 'Пошта көшірілді!',
         set_replay_tour: 'Қолданба турын қайталау',
         speak_slow: 'Сөзбе-сөз',
@@ -1326,7 +1326,7 @@
         set_colors_sub: 'Highlight thousands, hundreds, tens, units',
         set_about_title: 'About Developer',
         set_dev_role: 'Author & Developer',
-        set_version: 'Version 2.0.3 · Almaty, Kazakhstan',
+        set_version: 'Version 2.0.4 · Almaty, Kazakhstan',
         set_copy_email: 'Email copied!',
         set_replay_tour: 'Replay app tour',
         speak_slow: 'Word by word',
@@ -2172,20 +2172,20 @@
 
           <div class="game-body">
             <div class="space-y-2 md:col-span-5">
-              <!-- Marmot Scene + Speech Bubble -->
+
               <div class="question wood-panel flex items-center">
                 <img src="art/scales.jpg" alt="" class="w-20 h-20 md:w-32 md:h-32 md:mx-auto rounded-2xl object-cover border-2 border-[#8A5328] shrink-0" />
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-1 mb-1">
-                    <span class="text-[11px] font-extrabold text-[#8A5328] uppercase tracking-wide">${LANG_NAMES[state.srcLang].code} · ${shopState.targetNum}</span>
+                <strong class="stall-name">${t('loc_shop_title')}</strong>
                     <div class="flex items-center gap-1">
                       <button id="btn-shop-speak-slow" type="button" class="px-2 py-0.5 rounded-full bg-[#FFF0D1] border border-[#D9A226] text-[11px] font-black" title="${t('speak_slow')}">${uiIcon('slow')}</button>
                       <button id="btn-shop-speak-fast" type="button" class="px-2 py-0.5 rounded-full bg-[#FFE2D6] border border-[#D9603B] text-[11px] font-black text-[#7A230C]" title="${t('speak_fast')}">${uiIcon('fast')}</button>
                     </div>
                   </div>
-                  <div class="speech-bubble p-2 min-h-[54px] block overflow-hidden text-sm sm:text-base font-black leading-snug break-words">
-                    ${promptHTML}
-                  </div>
+              <div class="stall-instruction">${shopState.solved?promptPlain:t('shop_slot_empty')}</div>
+
+
                 </div>
               </div>
 
@@ -2202,8 +2202,13 @@
             <div class="space-y-2 md:col-span-7">
               <!-- Assembly Tray -->
               <div id="shop-tray" class="assembly flex flex-wrap">
+              <div class="stall-task">
+                <div class="stall-source"><b>${LANG_NAMES[state.srcLang].code} · ${shopState.targetNum}</b>
+                  <strong>${promptHTML}</strong>
+                </div>
+                <div class="stall-response">
             ${shopState.picked.length === 0
-              ? `<span class="text-xs font-bold text-[#946B43] w-full text-center">${t('shop_slot_empty')}</span>${emptySlots(shopState)}`
+                ? emptySlots(shopState)
               : shopState.picked.map((item, idx) => `
                   <button data-remove-picked="${idx}" type="button"
                     class="px-2.5 py-1 rounded-xl bg-white border-2 border-[#8A5328] shadow-sm text-xs font-black text-[#3B2314] max-w-full break-words">
@@ -2211,6 +2216,8 @@
                   </button>
                 `).join('')
             }
+                </div>
+              </div>
           </div>
 
           <div class="tile-bank grid">

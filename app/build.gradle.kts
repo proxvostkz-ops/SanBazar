@@ -19,8 +19,8 @@ android {
         applicationId = "kz.sanbazar.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 17
-        versionName = "2.0.3"
+        versionCode = 18
+        versionName = "2.0.4"
     }
 
     buildTypes {
