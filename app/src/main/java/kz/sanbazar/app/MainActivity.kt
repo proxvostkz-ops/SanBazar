@@ -312,10 +312,6 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                     !it.features.orEmpty().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
             }?.maxWithOrNull(compareBy<Voice> { it.quality }.thenBy { it.name })
 
-        @JavascriptInterface
-        fun hasOfflineKazakh(): Boolean =
-            ttsReady && runCatching { tts?.let { offlineKazakh(it) } != null }.getOrDefault(false)
-
         // Called on the WebView bridge thread. Never send a practice phrase to a network voice.
         @JavascriptInterface
         fun speakOfflineKazakh(text: String): Boolean {
@@ -345,7 +341,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 var score = v.quality // QUALITY_VERY_HIGH (500) > QUALITY_HIGH (400) > QUALITY_NORMAL (300)
                 if (femaleHints.any { name.contains(it) }) score += 180
                 if (!v.isNetworkConnectionRequired) score += 1500
-                if (maleHints.any { name.contains(it) }) score -= 220
+                if (maleHints.any { name.replace("female", "").contains(it) }) score -= 220
                 score
             }
             if (best != null) {

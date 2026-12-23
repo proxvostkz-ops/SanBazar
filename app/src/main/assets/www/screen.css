@@ -590,3 +590,10 @@ html,body,#app{height:100%;overflow:hidden;overscroll-behavior:none}
 #app #settings-modal-body .vibe-row label{flex:1;min-width:0;background:none;border:0;padding:0}
 #app #settings-modal-body #btn-test-vibe{border:1px solid #96c6b5;border-radius:11px;background:var(--mint);color:var(--pine);padding-inline:10px;font-size:var(--small)}
 #app #settings-modal-body #btn-test-vibe:disabled{background:#eeeae0;border-color:#ded7c8;color:#655f50}
+
+#app #guide-limit:not([hidden]){color:#922910;background:#fff0df;border:1px solid #eeb084;border-radius:12px;padding:5px 8px;font-weight:800;font-size:var(--small);line-height:1.2}
+#app #inp-guide[aria-invalid="true"]{border-color:#af3717;color:#912508}
+#app [data-g-speak]:disabled{opacity:.52}
+
+#app #btn-lang-pair[aria-disabled="true"]{background:#e8ede8;color:#3a5651}
+#app #ui-language:disabled{opacity:.7}

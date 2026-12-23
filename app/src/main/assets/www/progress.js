@@ -6,10 +6,19 @@ const games=['shop_game','receipt','dalapay','safe'];
 const gameState=()=>({shop_game:shopState,receipt:receiptState,dalapay:dalaState,safe:safeState})[currentView];
 const doneGame=(id,g)=>!g||({shop_game:g.solved,receipt:g.step===3,dalapay:g.completed,safe:g.status!=='playing'})[id];
 const privateSessions={};
-function profile(){
+// Freeze the learning direction for the lifetime of a trainer, irrespective of UI locale.
+let trainerDirection=null;
+const inTrainer=()=>games.includes(currentView)||currentView==='prices';
+function languageLocked(){
+  return inTrainer()||!!el('journey')||!el('modal-tour').classList.contains('hidden');
+}
+function languageLockLabel(){
+  return say('Для смены языка выйдите из задания','Тілді өзгерту үшін тапсырмадан шығыңыз','Leave the task to change languages');
+}
+function profile(direction=pairKey()){
   state.schema=3;
   state.directions ||= {};
-  return state.directions[pairKey()] ||= {games:{},stats:{},words:{},passed:[],stars:[],album:[],quests:{},shifts:{}};
+  return state.directions[direction] ||= {games:{},stats:{},words:{},passed:[],stars:[],album:[],quests:{},shifts:{}};
 }
 function snapshot(){
   const game=gameState();
@@ -93,7 +102,7 @@ function trouble(onlyDue=false){
 }
 function noticeAttempt(cat,ok){
   const g=gameState();
-  const entry=profile().stats[cat]||={ok:0,err:0,first:0,help:0,ms:0};
+  const entry=profile(inTrainer()&&trainerDirection?trainerDirection:pairKey()).stats[cat]||={ok:0,err:0,first:0,help:0,ms:0};
   entry[ok?'ok':'err']++;
   if(!ok){state.cleanStreak=0;if(g)g.errors++}
   const item=currentView==='prices'?marketBook().run?.items[marketBook().run.index]:null;

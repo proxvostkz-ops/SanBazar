@@ -29,26 +29,31 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
      await playKKStudioPhrase(fmt(335525,'kk')+' теңге','fast');
      if(activeKKNodes.length!==1)throw Error('currency recording');
      stopAllSpeech();
-     const calls=[];
-     window.NativeBridge={speakOfflineKazakh:t=>{calls.push(t);return true}};
-     for(const n of [1000000,1335525,335525000,999999999])speakText(fmt(n,'kk'),'kk','fast');
-     if(calls.length!==4||calls.some(t=>!t.includes('миллион'))||calls[1]!=='Бір миллион үш жүз отыз бес мың бес жүз жиырма бес')throw Error('million phrase');
-
-   stopAllSpeech();
-   const spoken=[];
+   const calls=[];
    window.NativeBridge={
-     hasOfflineKazakh:()=>true,
-     speakWithMode:(text,lang,mode)=>spoken.push([text,lang,mode]),
-     speakOfflineKazakh:()=>{throw Error('unexpected alternate voice')}
+     speakWithMode:(...args)=>calls.push(args),
+     speakOfflineKazakh:(...args)=>calls.push(args)
    };
-   navigate('guide');
-   guideState.output='kk';
-   for(const n of [27,9999,10000,12345,335525,999999,1000000,1335525,999999999]){
+   navigate('guide');guideState.output='kk';
+   for(const n of [27,9999,10000,12345,335525,999999,1000000,1335525,12345678,49999999,50000000]){
      guideState.value=String(n);renderGuideView();
      for(const pace of ['fast','slow']){
        document.querySelector('[data-g-speak="kk"][data-g-pace="'+pace+'"]').click();
-       const call=spoken.shift();
-       if(!call||call[0]!==fmt(n,'kk')||call[1]!=='kk'||call[2]!==pace)throw Error(n+' '+pace);
+       await new Promise(resolve=>setTimeout(resolve,15));
+       if(!activeKKNodes.length||calls.length)throw Error('unexpected speaker '+n+' '+pace);
+       if(pace==='fast'&&n>=1000000&&activeKKNodes.some(node=>node.buffer!==kkAudioBuffers[3]))throw Error('mixed voice');
+       stopAllSpeech();
+     }
+   }
+   for(const lang of ['kk','ru','en']){
+     state.uiLang=lang;renderGuideView();
+     const input=el('inp-guide');
+     for(const n of ['50000001','1000000000','50000000']){
+       input.value=n;input.dispatchEvent(new Event('input'));
+       const invalid=Number(n)>50000000;
+       if(el('guide-limit').hidden===invalid||!el('guide-limit').textContent.includes({ru:'Введите',kk:'енгізіңіз',en:'Enter'}[lang]))throw Error(lang+' limit');
+       if([...document.querySelectorAll('[data-output]')].some(x=>!!x.textContent===invalid))throw Error('translation limit');
+       if([...document.querySelectorAll('[data-g-speak]')].some(x=>x.disabled!==invalid))throw Error('speech limit');
      }
    }
    return [list.length,nodes,[...missing],activeKKNodes.length];

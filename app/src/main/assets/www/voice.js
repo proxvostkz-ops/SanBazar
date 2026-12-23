@@ -1,6 +1,11 @@
 'use strict';
 // Prefer recorded phrases inside larger amounts, retaining slow word-by-word playback.
 function voiceUnits(words,fast){
+  // Use one tempo for the entire amount. Never splice an unbroken first
+  // phrase onto isolated dictionary words at the end of a large number.
+  if(fast&&words.length>1&&words.every(w=>KK_AMOUNT_MAP[w])){
+    return words.map(w=>({w,clip:KK_AMOUNT_MAP[w],boundary:w==='мың'||w==='миллион'}));
+  }
   const units=[];
   for(let i=0;i<words.length;){
     let count=1,w=words[i],clip=fast&&KK_FAST_WORD_MAP[w]||KK_SPRITE_MAP[w];

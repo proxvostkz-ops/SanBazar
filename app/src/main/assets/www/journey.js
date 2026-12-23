@@ -161,10 +161,14 @@ function openStats(lang){
   }
 }
 const filterLabel=()=>statFilter?code(statFilter):say('Все','Бәрі','All');
+function completedFor(lang){
+  const stats=lang?statsFor(lang):state.stats;
+  return Object.values(stats).reduce((sum,row)=>sum+(row.ok||0),0);
+}
 function chooseStats(){
   const view=openStats;
-  sheet(t('shop_mastery'),banner(filterLabel(),say('Ранние попытки входят только в общий итог.','Бұрынғы жауаптар жалпы есепте.','Earlier attempts are in All only.'),'art/languages.jpg'),
-    ['', 'kk','ru','en'].map(l=>act(l?LANG_NAMES[l][state.uiLang]:say('Все','Бәрі','All'),()=>view(l),l===statFilter?'green':'' ))
+  sheet(t('shop_mastery'),banner(say('Выполнено по языку изучения','Үйренетін тіл бойынша орындалғаны','Solved by learning language'),say('Ответы без языка учтены только в «Все».','Тілі белгісіз жауаптар тек «Бәрі» бөлімінде.','Answers without a language count only in All.'),'art/languages.jpg'),
+    ['', 'kk','ru','en'].map(l=>act((l?LANG_NAMES[l][state.uiLang]:say('Все','Бәрі','All'))+' · ✓ '+completedFor(l),()=>view(l),l===statFilter?'green':'' ))
       .concat(act(say('Подробно','Толығырақ','More'),()=>details(statFilter))));
 }
 function details(lang){
