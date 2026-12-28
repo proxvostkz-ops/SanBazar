@@ -20,7 +20,7 @@ function renderMapView(){
     say('Сундуки','Сандықтар','Chests')+' · '+(state.chests||0),
     (state.xp||0)+' XP'
   ];
-  const images=[ASSETS.marmot,ASSETS.leopard,ASSETS.saiga,ASSETS.fox,'art/treasure.jpg','art/results.jpg'];
+
   const root=el('main-content');
   root.innerHTML=`<div class="atlas">
     <button id="prices-start" class="daily" style="--scene:url('${ASSETS.map}')">
@@ -31,10 +31,11 @@ function renderMapView(){
     </button>
     <div class="atlas-grid">${sectionIds.map((id,i)=>`
       <button class="atlas-tile" data-section="${id}">
-          <span class="scene" aria-hidden="true"><img src="${images[i]}" alt=""></span>
+          <span class="scene" aria-hidden="true"><img alt=""></span>
         <span class="tile-copy"><strong>${sections[i]()}</strong><small>${summaries[i]}</small></span>
       </button>`).join('')}
     </div></div>`;
+  Heroes.tiles(root,sectionIds);
   el('prices-start').onclick=()=>startShift();
   root.querySelectorAll('[data-section]').forEach(btn=>btn.onclick=()=>navigate(btn.dataset.section));
 }
@@ -90,11 +91,13 @@ function renderSection(view){
   root.innerHTML=`<div class="atlas inside">
     <div class="atlas-heading"><button id="atlas-back">${t('back_map')}</button><h2>${sections[sectionIds.indexOf(view)]()}</h2></div>
     <div class="section-list" data-view="${view}" data-size="${rows.length}">${rows.map(r=>`<button ${r.id?'data-open-game="'+r.id+'"':''}>
-          <span class="row-art" aria-hidden="true"><img src="${r.img}" alt=""></span>
+          <span class="row-art" aria-hidden="true"><img alt=""></span>
       <span><strong>${r.title}</strong><small>${r.subtitle}</small></span><b>›</b></button>`).join('')}</div>
   </div>`;
+  const topics=rows.map(r=>Heroes.topicOf(r.img));
+  Heroes.tiles(root,topics);
   el('atlas-back').onclick=()=>navigate('map');
-  root.querySelectorAll('.section-list button').forEach((btn,i)=>btn.onclick=rows[i].open);
+  root.querySelectorAll('.section-list button').forEach((btn,i)=>btn.onclick=()=>{Heroes.select(topics[i]);rows[i].open()});
 }
 
 // The language gate is independent of the exercise direction. Only save completion
@@ -115,9 +118,9 @@ function tourSlides(){
       '«Анықтамада» аудармашы мен аудиосабақтар бар. «Сөздікті» төменгі мәзірден ашыңыз. Жаттығуды тоқтаған жеріңізден жалғастыра аласыз.',
       'Open Guide for the translator and audio lessons. Tap Dictionary in the bottom menu to look up a number without losing your place.')],
     [ASSETS.saiga,dailyName(),say(
-      'Новый квест появляется в полдень и в полночь. Первый пройденный квест за день приносит 20 монет. Время занятий видно на карте.',
-      'Жаңа квест күндізгі сағат 12-де және түн ортасында ашылады. Күннің алғашқы квестін орындап, 20 монета алыңыз. Жаттығу уақыты картада көрсетіледі.',
-      'A new quest opens at noon and midnight. Earn 20 coins for the first quest you finish each day. Track your practice time on the map.')],
+      'Квесты открываются в полночь и в полдень. За первый квест дня получите 20 монет, за второй — 15. На карте видно время до награды.',
+      'Квесттер түн ортасында және түсте ашылады. Күннің алғашқы квестіне 20, екіншісіне 15 монета аласыз. Уақыт картада көрсетіледі.',
+      'Quests open at midnight and noon. Earn 20 coins for the first and 15 for the second each day. The map shows time to your next reward.')],
     ['art/results.jpg',resultsName(),say(
       'Сравнивайте результаты по языкам и повторяйте сложные числа. За 5, 10, 15 и 20 минут занятий вы получаете монеты на трофеи.',
       'Әр тілдегі нәтижеңізді салыстырып, қиын сандарды қайталаңыз. 5, 10, 15 және 20 минут жаттыққанда монета аласыз. Оған сыйлық сатып алыңыз.',
@@ -128,6 +131,7 @@ function openTourModal(automatic=false){
   closePanel();stopAllSpeech();clearIdleHintTimer();
   firstTour=automatic===true&&!state.tourComplete;
   // The tour follows the interface language, independently of the learning pair.
+  Heroes.startTour();
   const selected=['ru','kk','en'].includes(state.tourLanguage);
   if(firstTour&&selected&&state.uiLang!==state.tourLanguage){
     state.uiLang=state.tourLanguage;updateHUD();renderView();
@@ -198,6 +202,7 @@ function renderTourSlide(){
     el('btn-tour-close').onclick=()=>{if(!firstTour)return finishTour();tourSlideIdx=slides.length+1;renderTourSlide()};
     bindStep('btn-tour-next',()=>{if(last&&!firstTour)return finishTour();tourSlideIdx=from+1;renderTourSlide()});
   }
+  Heroes.slide(body,tourSlideIdx);
   el('tour-heading').tabIndex=-1;el('tour-heading').focus({preventScroll:true});
   layoutScreen();
 }

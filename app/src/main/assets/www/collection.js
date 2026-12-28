@@ -69,13 +69,18 @@ function enamel(svg,id){
   return result.replace('</svg>','<defs>'+defs+'</defs></svg>')
 }
 
+const shelfArt=new Map();
+function shelfIcon(id){
+  if(!shelfArt.has(id))shelfArt.set(id,art(id));
+  return shelfArt.get(id);
+}
 function showcase(){
   return `<div class="catalog-head"><strong>${say('Моя витрина','Менің сөрем','My display')}</strong><button type="button" id="portal">${say('Профиль','Бейін','Profile')}</button><span>✓ ${state.trophies.length} / ${allItems().length}</span></div>
     <div class="catalog">${allItems().sort((a,b)=>a.price-b.price).map(({id,name,price})=>{
       const owned=state.trophies.includes(id);
       const label=name[state.uiLang]+' · '+(owned?t('owned'):price+' 🪙');
       return `<button class="collectible ${state.goal===id?'saving ':''}${owned?'collected':''}" data-item="${id}" aria-label="${label}" title="${label}">
-        ${art(id)}<b>${owned?'✓':price}</b></button>`
+        ${shelfIcon(id)}<b>${owned?'✓':price}</b></button>`
     }).join('')}</div>`;
 }
 
@@ -94,7 +99,7 @@ function inspectItem(id){
       if(state.trophies.includes(id)||state.coins<cost)return;
       if(tracking)state.goal=null;
       state.coins-=cost;state.trophies.push(id);
-      saveState();updateHUD();playTone('coin');renderMyShopView();inspectItem(id)
+      saveState();updateHUD();playTone('coin');renderMyShopView();inspectItem(id);rewardPulse()
     },'gold'),goal]],closePanel);
   if(!owned&&state.coins<cost)el('journey').querySelector('.gold').disabled=true;
 }

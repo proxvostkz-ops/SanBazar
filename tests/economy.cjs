@@ -28,7 +28,7 @@ const assert=require('node:assert/strict');
   return {idle,active,awards,points,first,repeat,days:state.wallet.days}
  });
  assert.ok(result.active>=15000&&result.active<20000);delete result.active;
- assert.deepEqual(result,{idle:0,awards:[30,65,105,160,160],points:[59,1,1,0],first:20,repeat:0,days:1});
+ assert.deepEqual(result,{idle:0,awards:[20,45,75,120,120],points:[74,1,1,0],first:20,repeat:0,days:1});
  await p.reload();await p.waitForSelector('#prices-start');
  assert.deepEqual(await p.evaluate(()=>{
    const res=[state.goal,trainerReward(45),dailyQuestReward(),dailyWallet().ms];

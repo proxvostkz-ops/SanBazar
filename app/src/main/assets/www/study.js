@@ -66,7 +66,7 @@ function lesson(i,step=0){
   }
   if(step===4)return buildWords(title,studyWord(samples[3],i),advance,exit);
   const earned=!d.passed.includes(i);
-  if(earned){d.passed.push(i);state.coins+=20;gainXP(25)}
+  if(earned){d.passed.push(i);state.coins+=20;gainXP(25);requestAnimationFrame(rewardPulse)}
   d.lesson[i]=0;saveState();updateHUD();
   sheet(title,banner('★ '+say('Урок пройден','Сабақ аяқталды','Lesson complete')+(earned?' · +20 🪙':''),l.example,'art/lessons.jpg'),group(
     i<11&&act(nextText(),()=>lesson(i+1),'gold'),act(lessonsTitle(),exit),act(mc(5),()=>navigate('trainers'))

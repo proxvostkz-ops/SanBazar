@@ -9,7 +9,7 @@ function voiceUnits(words,fast){
   const units=[];
   for(let i=0;i<words.length;){
     let count=1,w=words[i],clip=fast&&KK_FAST_WORD_MAP[w]||KK_SPRITE_MAP[w];
-    if(fast&&kkAudioBuffers[2]){
+    if(fast){
       for(let j=words.length;j>i+1;j--){
         const phrase=words.slice(i,j).join(' ');
         if(KK_FLUENT_MAP[phrase]){clip=[2,...KK_FLUENT_MAP[phrase]];count=j-i;break}

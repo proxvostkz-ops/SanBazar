@@ -52,7 +52,7 @@ function shiftInfo(){
 }
 let clockSlot;
 setInterval(()=>{
-  if(!el('shift-clock')||currentView!=='map')return;
+  if(document.hidden||!el('shift-clock')||currentView!=='map')return;
   if(clockSlot!==undefined&&clockSlot!==shiftSlot())renderMapView();
   clockSlot=shiftSlot();el('shift-clock').textContent=shiftClock()
 },15000);
@@ -95,10 +95,10 @@ function startShift(previous=false){
     if(d[key]!==r||r.index!==step)return;
     r.index++;gainXP(10);markDay();
     if(r.index<5){saveState();updateHUD();return startShift(previous||r.slot!==shiftSlot())}
-    const amount=d.shifts[r.slot]?0:dailyQuestReward();
-    state.coins+=amount;d.shifts[r.slot]=true;delete d[key];
+    const amount=d.shifts[r.slot]?0:dailyQuestReward(r.slot);
+    state.coins+=amount;if(amount)requestAnimationFrame(rewardPulse);d.shifts[r.slot]=true;delete d[key];
     saveState();updateHUD();renderView();playTone('coin');
-    sheet(shiftTitle(r.kind),banner('✓ 5 / 5'+(amount?' · +20 🪙':''),shiftClock(),ASSETS.marmot),[act(t('back_map'),()=>navigate('map'),'green')],closePanel);
+    sheet(shiftTitle(r.kind),banner('✓ 5 / 5'+(amount?' · +'+amount+' 🪙':''),shiftClock(),ASSETS.marmot),[act(t('back_map'),()=>navigate('map'),'green')],closePanel);
   };
   const {k,n}=r.items[step],title=shiftTitle(k)+' · '+(step+1)+'/5';
   if(k===1)return buildWords(title,fmt(n),next,challengeMenu);
@@ -154,12 +154,11 @@ function album(){
   pagesOf(say('Альбом','Альбом','Album'),profile().album,x=>act(x,()=>speakText(x,state.dstLang,'fast')),bonusMenu,0,4,banner('★ '+profile().album.length,target(),'art/album.jpg'))
 }
 function bonus(k){
-  const title=target()+' · '+(state.chests?'2 🪙':mc(5)),d=profile();
+  const title=target()+' · '+(state.chests?chestLabel(nextPrize()):mc(5)),d=profile();
   const n=1+Math.floor(Math.random()*100);
   let expression;
   const finish=()=>{
-    const prize=state.chests?2:0;
-    if(prize){state.chests--;state.coins+=prize;state.xp=(state.xp||0)+15}
+    const prize=claimPrize();
     if(expression&&!d.album.includes(expression))d.album.push(expression);
     saveState();updateHUD();playTone('ok');
     sheet(title,banner('✓ '+(prize?'+'+prize+' 🪙':mc(8)),expression||target()),[act(again(),()=>bonus(k)),act('🎁',bonusMenu)],bonusMenu)

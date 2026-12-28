@@ -24,7 +24,7 @@ function snapshot(){
   const game=gameState();
   if(!game)return;
   const data=profile().games;
-  const record={...game,helped:roundUsedHint};
+  const record={...game,helped:roundUsedHint,portrait:el('app').dataset.hero};
   if(currentView==='dalapay'){
     if(game.privateNumber){
       privateSessions[pairKey()]=record;
@@ -46,6 +46,7 @@ function savedGame(id){
 function resumeGame(id,renew=false){
   const saved=savedGame(id),g=!renew&&saved;
   if(g&&!doneGame(id,g)){
+    Heroes.resume(id,g.portrait);
     g.since=Date.now();
     if(id==='shop_game')shopState=g;
     if(id==='receipt')receiptState=g;
@@ -76,13 +77,15 @@ function restoreJSON(){
     }catch{}
   }
 }
+let lastWritten;
 function persist(){
   const value=JSON.stringify({...state,customPhone:''});
-  if(value===safeGet(STORAGE_KEY_LOCAL))return;
+  const before=safeGet(STORAGE_KEY_LOCAL);
+  if(value===before)return;
   try{
-    const before=safeGet(STORAGE_KEY_LOCAL);
-    if(before&&before===restoreJSON())safeSet(STORAGE_KEY_LOCAL+'.bak',before);
+    if(before&&(before===lastWritten||before===restoreJSON()))safeSet(STORAGE_KEY_LOCAL+'.bak',before);
     localStorage.setItem(STORAGE_KEY_LOCAL,value);
+    lastWritten=value;
   }catch{showToast(say('Нет места для сохранения','Сақтауға орын жоқ','Storage full'),'error')}
 }
 const fmt=(n,lang=state.dstLang,mode='cardinal')=>NumeralFormatter.format(n,lang,mode);
@@ -124,9 +127,12 @@ function gainXP(x){
   state.xp=(state.xp||0)+x;
   state.tasks=(state.tasks||0)+1;
   if(state.tasks>=(state.nextChest||5)){
+    state.prizes||=Array(state.chests||0).fill(5);
+    const value=chestValue();
+    state.prizes.push(value);
     state.chests=(state.chests||0)+1;
     state.nextChest=state.tasks+5+Math.floor(Math.random()*6);
-    const message=say('Получен сундук','Сандық алдыңыз','Chest earned');
+    const message=say('Получен сундук','Сандық алдыңыз','Chest earned')+' · '+chestLabel(value);
     requestAnimationFrame(()=>{
       const host=el('journey')?.querySelector('main');
       if(!host)return showToast(message);

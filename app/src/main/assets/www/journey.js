@@ -9,6 +9,7 @@ const group=(...a)=>a.filter(Boolean);
 let panelBack=()=>{}, returnFocus;
 function closePanel(){
   if(!el('journey'))return;
+  Heroes.clearPanel();
   stopAllSpeech();el('journey').remove();el('app').removeAttribute('inert');
   if(currentView==='map')renderMapView();
   else if(sectionIds.includes(currentView))renderSection(currentView);
@@ -28,6 +29,7 @@ function sheet(title,body,actions=[],back=closePanel,footer='',layout=''){
     <main>${body}</main>
     ${actions.length?'<div class="jactions">'+actions.map((a,i)=>`<button data-act="${i}" class="${a.kind||''}">${a.label}</button>`).join('')+'</div>':''}
     ${footer?'<footer>'+footer+'</footer>':''}</section>`;
+  Heroes.decorate(layer);
   el('jclose').onclick=closePanel;el('jback').onclick=back;
   layer.onclick=e=>{if(e.target===layer)closePanel()};
   layer.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{if(b.isConnected)actions[+b.dataset.act].run()});
@@ -120,7 +122,7 @@ function wordValue(text){
   const normalize=s=>s.toLowerCase().replace(/[ -]/g,'');
   const match=normalize(text);
   const basic=[...Array.from({length:100},(_,i)=>i),...Array.from({length:9},(_,i)=>(i+1)*100),1000];
-  const alt={'жүз':100,'мың':1000,'тысяча':1000,'тысячи':1000,'тысяч':1000,'hundred':100,'thousand':1000,'одна':1,'две':2,'жыл':say('год','жыл','year'),'год':say('год','жыл','year')};
+  const alt={'бірмың':1000,'жүз':100,'мың':1000,'тысяча':1000,'тысячи':1000,'тысяч':1000,'hundred':100,'thousand':1000,'одна':1,'две':2,'жыл':say('год','жыл','year'),'год':say('год','жыл','year')};
   if(alt[match])return alt[match];
   for(const n of [1000,2000,3000,4000,5000,6000,7000,8000,9000]){
     for(const mode of ['cardinal','year'])if(NumeralFormatter.formatParts(n,state.dstLang,mode)[0]?.text.toLowerCase().replaceAll(' ','')===match)return n;
