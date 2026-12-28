@@ -1,6 +1,20 @@
-# SanBazar 1.2.10 · Android
+# SanBazar 2.0.10 · Android
 
-This is the public Android source project. Google Play release preparation is described in [PUBLISHING.md](PUBLISHING.md). All games are free. The Android app can request one Google App Open ad at a cold launch when production AdMob IDs are configured.
+![SanBazar — числа на трёх языках](store/feature.png)
+
+**Закрытое тестирование Google Play · версия 2.0.10 (24)**
+
+Учитесь понимать цены, суммы и телефонные номера на казахском, русском и английском. Начните с короткого урока, соберите из слов 335 525 теңге или попробуйте открыть «Горный сейф» за десять попыток.
+
+| Карта | Горный сейф | Большой чек |
+| --- | --- | --- |
+| ![Карта](store/ru/phone/01-map.png) | ![Сейф](store/ru/phone/02-safe.png) | ![Чек](store/ru/phone/05-receipt.png) |
+
+В версии 2.0 появились школа, карточки, сюжетные квесты, словарь и коллекция из 36 трофеев. Статистика ведётся отдельно по изучаемым языкам. Для смены языка выйдите из задания. Переводчик поддерживает числа до 50 миллионов.
+
+[Описание на трёх языках](store/descriptions.txt) · [Скриншоты](store/) · [Конфиденциальность](privacy-policy.html) · [Сборка и публикация](PUBLISHING.md)
+
+SanBazar helps you practice numbers in Kazakh, Russian and English. This repository contains the Android source and localized store materials.
 
 Все режимы бесплатны. Трофеи открываются за игровые монеты, покупок за деньги нет. Внутри занятий и при возврате из фона рекламы нет.
 
